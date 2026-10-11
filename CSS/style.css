@@ -1,0 +1,11 @@
+/* Header: search bar with navigation to its right */
+header {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+}
+
+header nav {
+	display: flex;
+	gap: 0.5rem;
+}
