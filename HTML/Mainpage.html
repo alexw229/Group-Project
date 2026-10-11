@@ -10,8 +10,10 @@
 	<header>
 		<form role="search" action="#" method="get">
 			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search...">
+			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
+			<datalist id="country-suggestions"></datalist>
 			<button type="submit">Search</button>
+			<p id="search-message" role="status"></p>
 		</form>
 		<details>
 			<summary>Navigation</summary>
@@ -43,5 +45,7 @@
 		<p>Contact us: marceldidallthework@gcu.ac.uk</p>
 		<p>&copy; 2026 Main Map Page</p>
 	</footer>
+	<script src="../js/data.js"></script>
+	<script src="../js/search.js"></script>
 </body>
 </html>

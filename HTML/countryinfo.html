@@ -14,8 +14,10 @@
 	<header>
 		<form role="search" action="#" method="get">
 			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search...">
+			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
+			<datalist id="country-suggestions"></datalist>
 			<button type="submit">Search</button>
+			<p id="search-message" role="status"></p>
 		</form>
 
 		<details>
@@ -66,5 +68,6 @@
 	</footer>
 	<script src="../js/data.js"></script>
 	<script src="../js/countryinfo.js"></script>
+	<script src="../js/search.js"></script>
 </body>
 </html>

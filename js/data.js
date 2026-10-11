@@ -10,6 +10,9 @@
  * getCountry(countryCode) returns a Promise that resolves to:
  *   { countryCode: string, countryName: string, capital: string, climate: string }
  * or null when the country isn't found.
+ *
+ * getCountryList() returns a Promise that resolves to every country, for search:
+ *   [{ countryCode: "BRA", countryName: "Brazil" }, ...]
  */
 
 // MOCK DATA: to be replaced by API calls. Keyed by countryCode.
@@ -32,5 +35,19 @@ async function getCountry(countryCode) {
 	const response = await fetch(`https://example-api/countries/${encodeURIComponent(countryCode)}`);
 	if (!response.ok) return null;
 	return toCountry(countryCode, await response.json());
+	*/
+}
+
+async function getCountryList() {
+	return Object.keys(mockCountries).map(countryCode => ({
+		countryCode: countryCode,
+		countryName: mockCountries[countryCode].countryName
+	}));
+
+	/* API version will look roughly like:
+	const response = await fetch("https://example-api/countries");
+	if (!response.ok) return [];
+	const rawList = await response.json();
+	return rawList.map(raw => ({ countryCode: raw.code, countryName: raw.name }));
 	*/
 }
