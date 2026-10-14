@@ -9,3 +9,11 @@ header nav {
 	display: flex;
 	gap: 0.5rem;
 }
+
+
+#world-map {
+    display: block;
+    width: 100%;
+    height: min(70vh, 700px);
+    border: 0;
+}
