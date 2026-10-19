@@ -8,4 +8,36 @@ header {
 header nav {
 	display: flex;
 	gap: 0.5rem;
+	
+}
+.AboutH {
+
+	font-size: 2em;
+	margin-bottom: 20px;
+}
+
+.image_left {
+    float: left;
+    position: relative;
+    height: 220px;
+    width: 300px;
+    margin: 8px;
+	border-radius: 5px;
+	font-size: small;
+  }
+
+  footer#contact {
+    clear: both; /* Forces footer below floated elements */
+    width: 100%;
+    margin-top: 20px;
+}
+
+.intro {
+	font-style: bold;
+	gap: 1rem;
+}
+
+#contact {
+	text-align: center;
+	padding: 20px;
 }
