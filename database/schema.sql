@@ -1,8 +1,10 @@
-CREATE DATABASE IF NOT EXISTS group8;
+CREATE DATABASE IF NOT EXISTS climatedata;
 
 CREATE TABLE IF NOT EXISTS country (
   iso_code  VARCHAR(3) PRIMARY KEY,
+  iso2      VARCHAR(2),
   name      VARCHAR(100) NOT NULL,
+  capital   VARCHAR(100),
   region    VARCHAR(100),
   latitude  FLOAT,
   longitude FLOAT
@@ -36,7 +38,6 @@ CREATE TABLE IF NOT EXISTS energy (
   recorded_year INTEGER NOT NULL,
   primary_energy DOUBLE,
   renewable_share FLOAT,
-  energy_waste DOUBLE,
   UNIQUE KEY uq_energy (iso_code, recorded_year),
   CONSTRAINT fk_country_energy FOREIGN KEY (iso_code) REFERENCES country(iso_code)
 );
