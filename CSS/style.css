@@ -27,7 +27,7 @@ header nav {
   }
 
   footer#contact {
-    clear: both; /* Forces footer below floated elements */
+    clear: both;
     width: 100%;
     margin-top: 20px;
 }
@@ -40,4 +40,10 @@ header nav {
 #contact {
 	text-align: center;
 	padding: 20px;
+}
+
+.team {
+	
+	text-align: center;
+	
 }
