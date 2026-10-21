@@ -1,10 +1,10 @@
-// Fills countryinfo.html with the country whose code is in the URL, e.g. countryinfo.html?code=BRA
+// Fills countryinfo.html with the country whose code is in the URL, e.g. countryinfo.html?code=br
 // Data comes from getCountry() in data.js; this file only handles displaying it.
 
 async function showCountry() {
 	const nameEl = document.getElementById("country-name");
 	const detailsEl = document.getElementById("CountryInfo");
-	const countryCode = (new URLSearchParams(window.location.search).get("code") || "").toUpperCase();
+	const countryCode = (new URLSearchParams(window.location.search).get("code") || "").toLowerCase();
 
 	nameEl.textContent = "Loading…";
 	detailsEl.hidden = true;

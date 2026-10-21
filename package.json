@@ -1,0 +1,28 @@
+{
+  "name": "group-project",
+  "version": "1.0.0",
+  "description": "This is our repository that we will use to create a climate change web based application",
+  "main": "index.js",
+  "scripts": {
+    "setup": "node database/setup.js",
+    "load": "node database/load-data.js",
+    "export": "node database/export-snapshot.js",
+    "test": "node tests/validate-data.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexw229/Group-Project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/alexw229/Group-Project/issues"
+  },
+  "homepage": "https://github.com/alexw229/Group-Project#readme",
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "mysql2": "^3.24.6"
+  }
+}

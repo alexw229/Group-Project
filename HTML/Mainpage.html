@@ -23,9 +23,9 @@
 					<details>
 						<summary>Countries</summary>
                     	<nav aria-label="Country navigation">
-                    	    <a href="countryinfo.html?code=BRA">Brazil</a>
-                    	    <a href="countryinfo.html?code=JPN">Japan</a>
-                    	    <a href="countryinfo.html?code=CAN">Canada</a>
+						<a href="countryinfo.html?code=br">Brazil</a>
+						<a href="countryinfo.html?code=jp">Japan</a>
+						<a href="countryinfo.html?code=ca">Canada</a>
                     	</nav>
 					</details>
 				<a href="newspage.html">News</a>
@@ -37,7 +37,9 @@
 	<main id="MainPage">
 		<h1>Map</h1>
 		<section id="Map">
-			<p>(MAP WILL BE IN THIS SECTION)</p>
+			<object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
+				<p>Map unavailable. Use the country links in the navigation instead.</p>
+			</object>
 		</section>
 	</main>
 
@@ -46,6 +48,7 @@
 		<p>&copy; 2026 Main Map Page</p>
 	</footer>
 	<script src="../js/data.js"></script>
+	<script src="../js/map.js"></script>
 	<script src="../js/search.js"></script>
 </body>
 </html>

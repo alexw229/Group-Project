@@ -47,3 +47,11 @@ header nav {
 	text-align: center;
 	
 }
+
+
+#world-map {
+    display: block;
+    width: 100%;
+    height: min(70vh, 700px);
+    border: 0;
+}
