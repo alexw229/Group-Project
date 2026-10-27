@@ -55,3 +55,8 @@ header nav {
     height: min(70vh, 700px);
     border: 0;
 }
+
+body{
+    width: 60%;
+    margin: auto;
+}
