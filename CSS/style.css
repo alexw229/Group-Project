@@ -47,22 +47,33 @@ header nav {
 	text-align: center;
     width: 60%;
     margin: auto;
-    animation-name: fade;
+   
+    animation-name: fadeinout;
     animation-timeline: view();
 	
 }
 
-@keyframes fade
+@keyframes fadeinout
 {
     0%{
-        opacity: 0.8;
-        scale: 0.8;
+        opacity: 0.6;
+        scale: 0.6;
     }
-    100%{
+    20%{
         opacity: 1;
         scale: 1;
     }
+    80%{
+        opacity: 1;
+        scale: 1;
+    }
+    100%{
+        opacity: 0.6;
+        scale: 0.6;
+    }
 }
+
+
 
 
 #world-map {
