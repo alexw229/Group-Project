@@ -14,14 +14,14 @@ header nav {
 
 	font-size: 2em;
 	margin-bottom: 20px;
+    text-align: center;
 }
 
 .image_left {
-    float: left;
-    position: relative;
+    display: block;
+    margin: auto;
     height: 220px;
     width: 300px;
-    margin: 8px;
 	border-radius: 5px;
 	font-size: small;
   }
@@ -45,7 +45,23 @@ header nav {
 .team {
 	
 	text-align: center;
+    width: 60%;
+    margin: auto;
+    animation-name: fade;
+    animation-timeline: view();
 	
+}
+
+@keyframes fade
+{
+    0%{
+        opacity: 0.8;
+        scale: 0.8;
+    }
+    100%{
+        opacity: 1;
+        scale: 1;
+    }
 }
 
 
