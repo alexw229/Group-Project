@@ -81,9 +81,21 @@ header nav {
     width: 100%;
     height: min(70vh, 700px);
     border: 0;
+    
 }
 
 body{
     width: 60%;
     margin: auto;
+}
+
+#tool-tip {
+    position: absolute;
+    display: none;
+    pointer-events: none; /* Prevents flickering when hover lands directly over the tooltip */
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    z-index: 1000;
 }
