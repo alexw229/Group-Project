@@ -6,13 +6,15 @@ const mapCountries = {
 
 const mapObject = document.getElementById("world-map");
 
+
+// loads all the paths for all the countries if the SVG document doesn't exist then it will prompt an error within the webpage console
 mapObject.addEventListener("load", () => {
 	const svgDocument = mapObject.contentDocument;
 	if (!svgDocument) {
 		console.error("Couldn't access the map SVG. Serve the project from a local web server.");
 		return;
 	}
-
+// gets the ID and country up
 	for (const [svgId, country] of Object.entries(mapCountries)) {
 		const path = svgDocument.getElementById(svgId);
 		if (!path) {
