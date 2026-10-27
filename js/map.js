@@ -14,6 +14,9 @@ mapObject.addEventListener("load", () => {
 	if (!svgDocument) {
 		console.error("Couldn't access the map SVG. Serve the project from a local web server.");
 		return;
+
+    // 3. Append that style element into the SVG's root <svg> tag
+    svgDoc.querySelector("svg").appendChild(styleElement);
 	}
 	// gets the ID and country from all paths and a saftey handler 
 	for (const [svgId, country] of Object.entries(mapCountries)) {
