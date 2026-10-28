@@ -14,14 +14,14 @@ header nav {
 
 	font-size: 2em;
 	margin-bottom: 20px;
+    text-align: center;
 }
 
 .image_left {
-    float: left;
-    position: relative;
+    display: block;
+    margin: auto;
     height: 220px;
     width: 300px;
-    margin: 8px;
 	border-radius: 5px;
 	font-size: small;
   }
@@ -45,8 +45,35 @@ header nav {
 .team {
 	
 	text-align: center;
+    width: 60%;
+    margin: auto;
+   
+    animation-name: fadeinout;
+    animation-timeline: view();
 	
 }
+
+@keyframes fadeinout
+{
+    0%{
+        opacity: 0.6;
+        scale: 0.6;
+    }
+    20%{
+        opacity: 1;
+        scale: 1;
+    }
+    80%{
+        opacity: 1;
+        scale: 1;
+    }
+    100%{
+        opacity: 0.6;
+        scale: 0.6;
+    }
+}
+
+
 
 
 #world-map {
@@ -54,4 +81,21 @@ header nav {
     width: 100%;
     height: min(70vh, 700px);
     border: 0;
+    
+}
+
+body{
+    width: 60%;
+    margin: auto;
+}
+
+#tool-tip {
+    position: absolute;
+    display: none;
+    pointer-events: none; /* Prevents flickering when hover lands directly over the tooltip */
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    z-index: 1000;
 }
