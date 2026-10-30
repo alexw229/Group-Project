@@ -13,11 +13,16 @@ function normalise(text) {
 
 // Fill the dropdown suggestions shown while typing
 async function loadSuggestions() {
-	const countries = await getCountryList();
-	for (const country of countries) {
-		const option = document.createElement("option");
-		option.value = country.countryName;
-		suggestionList.appendChild(option);
+	try {
+		const countries = await getCountryList();
+		for (const country of countries) {
+			const option = document.createElement("option");
+			option.value = country.countryName;
+			suggestionList.appendChild(option);
+		}
+	} catch (error) {
+		console.error("Couldn't load country search suggestions:", error);
+		searchMessage.textContent = "Country search is unavailable.";
 	}
 }
 
@@ -27,13 +32,18 @@ searchForm.addEventListener("submit", async (event) => {
 	const searchText = normalise(searchInput.value);
 	if (!searchText) return;
 
-	const countries = await getCountryList();
-	const match = countries.find(country => normalise(country.countryName) === searchText);
+	try {
+		const countries = await getCountryList();
+		const match = countries.find(country => normalise(country.countryName) === searchText);
 
-	if (match) {
-		window.location.href = "countryinfo.html?code=" + encodeURIComponent(match.countryCode);
-	} else {
-		searchMessage.textContent = `No country called "${searchInput.value.trim()}"`;
+		if (match) {
+			window.location.href = "countryinfo.html?code=" + encodeURIComponent(match.countryCode);
+		} else {
+			searchMessage.textContent = `No country called "${searchInput.value.trim()}"`;
+		}
+	} catch (error) {
+		console.error("Couldn't search countries:", error);
+		searchMessage.textContent = "Country search is unavailable.";
 	}
 });
 

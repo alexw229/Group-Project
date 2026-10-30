@@ -42,7 +42,24 @@
 	<main id="RankingPage">
 		<h1>Rankings</h1>
 		<section id="Ranking">
-			<p>Country rankings will go here.</p>
+			<p>Scores compare countries by CO₂ emissions per person for the selected year. Higher scores indicate lower emissions per person.</p>
+			<label for="ranking-year">Year</label>
+			<select id="ranking-year"></select>
+			<p id="ranking-message" role="status" aria-live="polite">Loading rankings…</p>
+			<div class="table-scroll">
+				<table id="ranking-table">
+					<caption>Country CO₂ emissions rankings</caption>
+					<thead>
+						<tr>
+							<th scope="col">Rank</th>
+							<th scope="col">Country</th>
+							<th scope="col">Score</th>
+							<th scope="col">Rating</th>
+						</tr>
+					</thead>
+					<tbody id="ranking-rows"></tbody>
+				</table>
+			</div>
 		</section>
 	</main>
 
@@ -57,7 +74,9 @@
 		<p>Contact us: marceldidallthework@gcu.ac.uk</p>
 		<p>&copy; 2026 Main Map Page</p>
 	</footer>
+	<script src="../js/climate-data.js"></script>
 	<script src="../js/data.js"></script>
+	<script src="../js/ranking.js"></script>
 	<script src="../js/search.js"></script>
 </body>
 </html>

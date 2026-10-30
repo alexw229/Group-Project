@@ -19,8 +19,37 @@ async function showCountry() {
 
 		document.title = country.countryName;
 		nameEl.textContent = country.countryName;
-		document.getElementById("country-capital").textContent = country.capital;
-		document.getElementById("country-climate").textContent = country.climate;
+		document.getElementById("country-capital").textContent = country.capital || "Not available";
+		document.getElementById("country-region").textContent = country.region || "Not available";
+		document.getElementById("country-climate").textContent = country.climate
+			? `${country.climate.rating} — score ${country.climate.score}/100`
+			: "Not available";
+		document.getElementById("climate-year").textContent = country.climate
+			? `Latest climate rating: ${country.climate.recorded_year}`
+			: "No climate rating available";
+
+		document.getElementById("emissions-year").textContent = country.emission
+			? `Latest emissions data: ${country.emission.recorded_year}`
+			: "No emissions data available";
+		document.getElementById("emissions-per-capita").textContent = country.emission?.co2_per_capita == null
+			? "Not available"
+			: `${country.emission.co2_per_capita} tonnes per person`;
+		document.getElementById("emissions-total").textContent = country.emission?.co2_total == null
+			? "Not available"
+			: `${country.emission.co2_total} million tonnes`;
+		document.getElementById("emissions-land-use").textContent = country.emission?.land_use_co2 == null
+			? "Not available"
+			: `${country.emission.land_use_co2} million tonnes`;
+
+		document.getElementById("energy-year").textContent = country.energy
+			? `Latest energy data: ${country.energy.recorded_year}`
+			: "No energy data available";
+		document.getElementById("primary-energy").textContent = country.energy?.primary_energy == null
+			? "Not available"
+			: `${country.energy.primary_energy} TWh`;
+		document.getElementById("renewable-share").textContent = country.energy?.renewable_share == null
+			? "Not available"
+			: `${country.energy.renewable_share}%`;
 		detailsEl.hidden = false;
 	} catch (error) {
 		console.error(error);

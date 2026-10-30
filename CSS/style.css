@@ -55,3 +55,23 @@ header nav {
     height: min(70vh, 700px);
     border: 0;
 }
+
+.table-scroll {
+	overflow-x: auto;
+}
+
+#ranking-table {
+	border-collapse: collapse;
+	width: 100%;
+}
+
+#ranking-table th,
+#ranking-table td {
+	border-bottom: 1px solid #ccc;
+	padding: 0.6rem;
+	text-align: left;
+}
+
+#ranking-table tbody tr:hover {
+	background: #f2f7f3;
+}

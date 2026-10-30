@@ -50,8 +50,30 @@
 		<section id="CountryInfo">
 			<h2>Capital</h2>
 			<p id="country-capital"></p>
-			<h2>Climate</h2>
+			<h2>Region</h2>
+			<p id="country-region"></p>
+			<h2>Climate rating</h2>
+			<p>Scores compare countries' CO₂ emissions per person; higher scores indicate lower emissions.</p>
 			<p id="country-climate"></p>
+			<p id="climate-year"></p>
+			<h2>Emissions</h2>
+			<p id="emissions-year"></p>
+			<dl>
+				<dt>CO₂ per person</dt>
+				<dd id="emissions-per-capita"></dd>
+				<dt>Total CO₂</dt>
+				<dd id="emissions-total"></dd>
+				<dt>Land-use CO₂</dt>
+				<dd id="emissions-land-use"></dd>
+			</dl>
+			<h2>Energy</h2>
+			<p id="energy-year"></p>
+			<dl>
+				<dt>Primary energy</dt>
+				<dd id="primary-energy"></dd>
+				<dt>Renewable share</dt>
+				<dd id="renewable-share"></dd>
+			</dl>
 		</section>
 	</main>
 
@@ -66,6 +88,7 @@
 		<p>Contact us: marceldidallthework@gcu.ac.uk</p>
 		<p>&copy; 2026 Main Map Page</p>
 	</footer>
+	<script src="../js/climate-data.js"></script>
 	<script src="../js/data.js"></script>
 	<script src="../js/countryinfo.js"></script>
 	<script src="../js/search.js"></script>
