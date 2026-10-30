@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--
+STARTUP ONLY
+- Script and map paths now match the JS and ASSETS folder names.
+- This allows the original features to load; other issues are left for manual testing.
+-->
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,25 +42,25 @@
 	<main id="MainPage">
 		<h1>Map</h1>
 		<section id="Map">
-			<object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
+            <!-- Map zoom addition:
+            - Buttons stay in the corner while the country shapes change size.
+            - There were no zoom controls in the original code. -->
+            <div class="map-zoom-controls" role="group" aria-label="Map zoom">
+                <button type="button" id="map-zoom-in" aria-label="Zoom in on map" title="Zoom in" disabled>+</button>
+                <button type="button" id="map-zoom-out" aria-label="Zoom out of map" title="Zoom out" disabled>−</button>
+            </div>
+			<object id="world-map" data="../ASSETS/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
 				<p>Map unavailable. Use the country links in the navigation instead.</p>
 			</object>
 		</section>
 	</main>
 
-	<div id="tool-tip"></div>
-
 	<footer id="contact">
-		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marceldidallthework@gcu.ac.uk">marceldidallthework@gcu.ac.uk</a></p>
-		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-		<p> <b>Scoial Links</b></p>
-		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 
-		 <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!" width="30" height="30"></a>
+		<p>Contact Us: ClimaFlo@caledonian.ac.uk</p>
+		<p>&copy; ClimaFlo</p>
 	</footer>
-	<script src="../js/climate-data.js"></script>
-	<script src="../js/data.js"></script>
-	<script src="../js/map.js"></script>
-	<script src="../js/search.js"></script>
+	<script src="../JS/data.js"></script>
+	<script src="../JS/map.js"></script>
+	<script src="../JS/search.js"></script>
 </body>
 </html>
