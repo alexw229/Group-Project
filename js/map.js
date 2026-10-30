@@ -1,206 +1,277 @@
-const mapObject = document.getElementById("world-map");
-const tooltip = document.getElementById("tool-tip");
-const zoomInButton = document.getElementById("map-zoom-in");
-const zoomOutButton = document.getElementById("map-zoom-out");
+// Wait until the page is ready before setting up the map.
+function startMap() {
+    const mapObject = document.getElementById("world-map");
+    const zoomInButton = document.getElementById("map-zoom-in");
+    const zoomOutButton = document.getElementById("map-zoom-out");
 
-const initializedDocuments = new WeakSet();
-const zoomedDocuments = new WeakSet();
-
-function initializeMap() {
     if (!mapObject) return;
 
-    const svgDocument = mapObject.contentDocument;
-    const svg = svgDocument?.querySelector("svg");
+    const initializedDocuments = new WeakSet();
 
-    if (!svg) return;
-    if (initializedDocuments.has(svgDocument)) return;
+    // Create the black country-name tooltip.
+    const tooltip = document.getElementById("tool-tip")
+        || document.createElement("div");
 
-    initializedDocuments.add(svgDocument);
+    tooltip.id = "tool-tip";
+    document.body.appendChild(tooltip);
 
-    // Add hover styling inside the SVG so it affects the countries. (Denver)
-    const style = svgDocument.createElementNS(
-        "http://www.w3.org/2000/svg",
-        "style"
-    );
+    // Semi-transparent information box.
+	Object.assign(tooltip.style, {
+    	position: "fixed",
+    	display: "none",
+    	visibility: "visible",
+    	opacity: "1",
+    	backgroundColor: "rgba(0, 0, 0, 0.8)",
+    	color: "#fff",
+    	padding: "12px 16px",
+    	borderRadius: "8px",
+    	fontSize: "14px",
+    	fontFamily: "Arial, sans-serif",
+    	lineHeight: "1.6",
+    	whiteSpace: "pre-line",
+    	maxWidth: "240px",
+    	boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)",
+    	pointerEvents: "none",
+    	zIndex: "9999"
+	});
 
-    style.textContent = `
-        path.map-country {
-            cursor: pointer;
-        }
-
-        path.map-country:hover,
-        path.map-country:focus {
-            fill: #a8c77b;
-            stroke: #000000;
-            stroke-width: 2;
-            vector-effect: non-scaling-stroke;
-        }
-    `;
-
-    svg.appendChild(style);
-
-    // Convert country codes such as "ca" into names such as "Canada".
     const countryNames = new Intl.DisplayNames(["en"], {
         type: "region"
     });
 
-    const countries = svg.querySelectorAll("path[id]");
+    function hideTooltip() {
+        tooltip.style.display = "none";
+    }
 
-    countries.forEach(path => {
-        // Ignore paths used for SVG definitions rather than countries.
-        if (path.closest("defs, clipPath, mask, pattern, marker, symbol")) {
-            return;
-        }
-
-        const code = path.id.toLowerCase();
-        let countryName = path.getAttribute("name") || code.toUpperCase();
-
-        // Most countries in this map use two-letter country codes.
-        if (/^[a-z]{2}$/.test(code)) {
-            countryName = countryNames.of(code.toUpperCase()) || countryName;
-        }
-
-        path.classList.add("map-country");
-        path.setAttribute("tabindex", "0");
-        path.setAttribute("role", "link");
-        path.setAttribute(
-            "aria-label",
-            `${countryName}: open country information`
+    function positionTooltip(x, y) {
+        // Keep the label inside the browser window.
+        const left = Math.max(
+            8,
+            Math.min(x + 16, window.innerWidth - tooltip.offsetWidth - 8)
         );
 
-        // A native SVG tooltip displays the name when the mouse rests here. (Denver)
-        let title = path.querySelector("title");
+        const top = Math.max(
+            8,
+            Math.min(y + 16, window.innerHeight - tooltip.offsetHeight - 8)
+        );
 
-        if (!title) {
-            title = svgDocument.createElementNS(
-                "http://www.w3.org/2000/svg",
-                "title"
-            );
-            path.prepend(title);
-        }
+        tooltip.style.left = `${left}px`;
+        tooltip.style.top = `${top}px`;
+    }
 
-        title.textContent = countryName;
+    function moveTooltip(event) {
+        // Mouse coordinates are measured inside the embedded SVG.
+        const mapPosition = mapObject.getBoundingClientRect();
 
-        // Open the selected country's information page. (Denver)
-function openCountryInfo() {
-    window.location.href =
-        `countryinfo.html?code=${encodeURIComponent(code)}`;
-}
+        positionTooltip(
+            mapPosition.left + event.clientX,
+            mapPosition.top + event.clientY
+        );
+    }
 
-path.addEventListener("click", openCountryInfo);
+    function showTooltip(event, countryName) {
+        tooltip.textContent = countryName;
+        tooltip.style.display = "block";
+        moveTooltip(event);
+    }
 
-        // Allow keyboard users to select a country with Enter. (Denver)
-        path.addEventListener("keydown", event => {
-            if (event.key === "Enter") {
-                event.preventDefault();
-                openCountryInfo();
+    function setupMap() {
+        hideTooltip();
+
+        const svgDocument = mapObject.contentDocument;
+        const svg = svgDocument?.querySelector("svg");
+
+        if (!svg) return;
+        if (initializedDocuments.has(svgDocument)) return;
+
+        // Add country hover and keyboard-focus styling.
+        const style = svgDocument.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "style"
+        );
+
+        style.textContent = `
+            path.map-country {
+                cursor: pointer;
             }
+
+            path.map-country:focus {
+                outline: none;
+            }
+
+            path.map-country:hover,
+            path.map-country:focus {
+                fill: #a8c77b;
+                stroke: #000000;
+                stroke-width: 2;
+                vector-effect: non-scaling-stroke;
+            }
+        `;
+
+        svg.appendChild(style);
+
+        // Select every country path, excluding SVG definitions.
+        const paths = [...svg.querySelectorAll("path[id]")].filter(
+            path => !path.closest(
+                "defs, clipPath, mask, pattern, marker, symbol"
+            )
+        );
+
+        paths.forEach(path => {
+            const code = path.id.toLowerCase();
+
+            let countryName =
+                path.getAttribute("name") || code.toUpperCase();
+
+            if (/^[a-z]{2}$/.test(code)) {
+                countryName =
+                    countryNames.of(code.toUpperCase()) || countryName;
+            }
+
+            path.classList.add("map-country");
+            path.setAttribute("tabindex", "0");
+            path.setAttribute("role", "link");
+            path.setAttribute(
+                "aria-label",
+                `${countryName}: open country information`
+            );
+
+            // Remove the native tooltip to avoid showing two labels.
+            path.querySelectorAll("title").forEach(title => {
+                title.remove();
+            });
+
+            // Show and move the black tooltip when hovering.
+            // Information shown when hovering over a country.
+			const countrySummary =
+				`${countryName}\n` +
+				`Country code: ${code.toUpperCase()}\n` +
+				`Click to view climate information`;
+
+			path.addEventListener("mouseenter", event => {
+				showTooltip(event, countrySummary);
+			});
+
+            path.addEventListener("mousemove", moveTooltip);
+            path.addEventListener("mouseleave", hideTooltip);
+
+            // Show the name for keyboard users too.
+            path.addEventListener("focus", () => {
+                tooltip.textContent = countrySummary;
+                tooltip.style.display = "block";
+
+                const mapPosition = mapObject.getBoundingClientRect();
+                const countryPosition = path.getBoundingClientRect();
+
+                positionTooltip(
+                    mapPosition.left + countryPosition.left,
+                    mapPosition.top + countryPosition.top
+                );
+            });
+
+            path.addEventListener("blur", hideTooltip);
+
+            function openCountryInfo() {
+                hideTooltip();
+
+                window.location.href =
+                    `countryinfo.html?code=${encodeURIComponent(code)}`;
+            }
+
+            path.addEventListener("click", openCountryInfo);
+
+            path.addEventListener("keydown", event => {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    openCountryInfo();
+                }
+
+                if (event.key === "Escape") {
+                    hideTooltip();
+                }
+            });
         });
 
-    }); // Finish setting up each country. (Denver)
-} // Finish the initializeMap function. (Denver)
+        prepareMapZoom(svgDocument, svg);
+        initializedDocuments.add(svgDocument);
+    }
 
+    // Zoom the country shapes while keeping the background still.
+    function prepareMapZoom(svgDocument, svg) {
+        if (!zoomInButton || !zoomOutButton) return;
 
+        const box = svg.viewBox.baseVal;
+        const width = box.width || svg.width.baseVal.value;
+        const height = box.height || svg.height.baseVal.value;
 
-function setupMap() {
-	hideTooltip();
-	prepareMapZoom();
-	initializeMap();
+        if (!(width > 0 && height > 0)) return;
+
+        const centreX = box.x + width / 2;
+        const centreY = box.y + height / 2;
+
+        let countries = svgDocument.getElementById("zoom-countries");
+
+        if (!countries) {
+            countries = svgDocument.createElementNS(
+                "http://www.w3.org/2000/svg",
+                "g"
+            );
+
+            countries.setAttribute("id", "zoom-countries");
+
+            const paths = [...svg.querySelectorAll("path")].filter(
+                path => !path.closest(
+                    "defs, clipPath, mask, pattern, marker, symbol"
+                )
+            );
+
+            if (!paths.length) return;
+
+            paths.forEach(path => countries.appendChild(path));
+            svg.appendChild(countries);
+        }
+
+        svg.style.overflow = "hidden";
+
+        let zoom = 1;
+
+        function updateZoom() {
+            countries.setAttribute(
+                "transform",
+                `translate(${centreX} ${centreY}) scale(${zoom}) translate(${-centreX} ${-centreY})`
+            );
+
+            zoomInButton.disabled = zoom >= 3;
+            zoomOutButton.disabled = zoom <= 1;
+
+            hideTooltip();
+        }
+
+        zoomInButton.onclick = () => {
+            zoom = Math.min(3, zoom + 0.25);
+            updateZoom();
+        };
+
+        zoomOutButton.onclick = () => {
+            zoom = Math.max(1, zoom - 0.25);
+            updateZoom();
+        };
+
+        updateZoom();
+    }
+
+    // Hide the label when leaving the map or moving the page.
+    mapObject.addEventListener("mouseleave", hideTooltip);
+    window.addEventListener("scroll", hideTooltip, true);
+    window.addEventListener("resize", hideTooltip);
+
+    // Handle both newly loaded and already-loaded maps.
+    mapObject.addEventListener("load", setupMap);
+    setupMap();
 }
 
-if (mapObject) {
-	mapObject.addEventListener("load", setupMap);
-
-	if (mapObject.contentDocument?.querySelector("svg")) {
-		setupMap();
-	}
-}
-
-function showTooltip(event, countryName) {
-	if (!tooltip) return;
-
-	tooltip.textContent = countryName;
-	tooltip.style.display = "block";
-	moveTooltip(event);
-}
-
-function moveTooltip(event) {
-	if (!tooltip) return;
-
-	tooltip.style.left = `${event.clientX + 16}px`;
-	tooltip.style.top = `${event.clientY + 16}px`;
-}
-
-function hideTooltip() {
-	if (!tooltip) return;
-
-	tooltip.style.display = "none";
-}
-
-// Zoom only the country shapes; the background and page stay still. (Denver)
-function prepareMapZoom() {
-	if (!mapObject || !zoomInButton || !zoomOutButton) return;
-
-	const svgDocument = mapObject.contentDocument;
-	const svg = svgDocument?.documentElement;
-
-	if (!svg || svg.localName !== "svg") return;
-	if (zoomedDocuments.has(svgDocument)) return;
-
-	const box = svg.viewBox.baseVal;
-
-	// Use the SVG dimensions if it does not have a viewBox.
-	const width = box.width || svg.width.baseVal.value;
-	const height = box.height || svg.height.baseVal.value;
-
-	if (!(width > 0 && height > 0)) return;
-
-	const centreX = box.x + width / 2;
-	const centreY = box.y + height / 2;
-
-	const countries = svgDocument.createElementNS(
-		"http://www.w3.org/2000/svg",
-		"g"
-	);
-	countries.setAttribute("id", "zoom-countries");
-
-	const paths = [...svg.querySelectorAll("path")].filter(
-		path => !path.closest("defs, clipPath, mask, pattern, marker, symbol")
-	);
-
-	if (!paths.length) return;
-
-	for (const path of paths) {
-		countries.appendChild(path);
-	}
-
-	svg.appendChild(countries);
-	svg.style.overflow = "hidden";
-	zoomedDocuments.add(svgDocument);
-
-	let zoom = 1;
-
-	function updateZoom() {
-		countries.setAttribute(
-			"transform",
-			`translate(${centreX} ${centreY}) scale(${zoom}) translate(${-centreX} ${-centreY})`
-		);
-
-		zoomInButton.disabled = zoom >= 3;
-		zoomOutButton.disabled = zoom <= 1;
-
-		hideTooltip();
-	}
-
-	zoomInButton.onclick = () => {
-		zoom = Math.min(3, zoom + 0.25);
-		updateZoom();
-	};
-
-	zoomOutButton.onclick = () => {
-		zoom = Math.max(1, zoom - 0.25);
-		updateZoom();
-	};
-
-	updateZoom();
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startMap, { once: true });
+} else {
+    startMap();
 }
