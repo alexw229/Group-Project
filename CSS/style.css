@@ -61,11 +61,39 @@ header nav {
     border: 0;
 }
 
+/* Black border separates the blue map area from the page. */
+/* Extend the map area to both edges of the page. */
+/*#Map {
+    background-color: #b9dced;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #000;
+    box-sizing: border-box;
+    margin-left: -8px;
+    margin-right: -8px;
+}*/
+
+/* Centre the blue box and size it to the map's proportions. */
 #Map {
     background-color: #b9dced;
     position: relative;
     overflow: hidden;
+    border: 1px solid #000;
+    box-sizing: border-box;
+
+    width: min(100%, 130vh, 1300px);
+    margin: 0 auto;
 }
+
+/* Match the SVG proportions to remove the extra blue side space. */
+#world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2000 / 1001;
+    border: 0;
+}
+
 
 .map-zoom-controls {
     position: absolute;
@@ -90,3 +118,10 @@ header nav {
 .map-zoom-controls button:hover:not(:disabled) { background: #eee; }
 .map-zoom-controls button:focus-visible { outline: 3px solid #2463a0; outline-offset: 2px; }
 .map-zoom-controls button:disabled { color: #999; cursor: default; }
+
+.map-title {
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    margin: 16px 0;
+}
