@@ -102,7 +102,6 @@ path.addEventListener("click", openCountryInfo);
 
 
 
-// Set up links and zoom separately so zoom does not depend on the API response. (Denver)
 function setupMap() {
 	hideTooltip();
 	prepareMapZoom();

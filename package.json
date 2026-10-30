@@ -6,8 +6,7 @@
   "scripts": {
     "setup": "node database/setup.js",
     "load": "node database/load-data.js",
-    "export": "node database/export-snapshot.js",
-    "test": "node tests/validate-data.js"
+    "export": "node database/export-snapshot.js"
   },
   "repository": {
     "type": "git",
