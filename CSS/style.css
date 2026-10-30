@@ -82,3 +82,14 @@ header nav {
     height: min(70vh, 700px);
     border: 0;
 }
+
+#tool-tip {
+	display: none;
+	position: fixed;
+	z-index: 1;
+	pointer-events: none;
+	padding: 0.4rem 0.6rem;
+	background: #fff;
+	border: 1px solid #ccc;
+	border-radius: 0.25rem;
+}
