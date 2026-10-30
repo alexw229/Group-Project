@@ -43,8 +43,43 @@
 		<h1>Rankings</h1>
 		<section id="Ranking">
 			<p>Scores compare countries by CO₂ emissions per person for the selected year. Higher scores indicate lower emissions per person.</p>
-			<label for="ranking-year">Year</label>
-			<select id="ranking-year"></select>
+			<div class="ranking-controls">
+				<label for="ranking-year">Year</label>
+				<select id="ranking-year"></select>
+				<details id="ranking-filter" class="ranking-menu">
+					<summary>Filter</summary>
+					<div class="ranking-menu-panel">
+						<fieldset id="region-filters" class="filter-group">
+							<legend>Region</legend>
+						</fieldset>
+						<fieldset id="rating-filters" class="filter-group">
+							<legend>Rating</legend>
+							<label><input type="checkbox" value="Good"> Good</label>
+							<label><input type="checkbox" value="Fair"> Fair</label>
+							<label><input type="checkbox" value="Poor"> Poor</label>
+						</fieldset>
+						<fieldset class="filter-group">
+							<legend>Score</legend>
+							<p id="score-range-label"></p>
+							<div id="score-slider" class="score-slider">
+								<input type="range" id="score-low" min="0" max="100" step="1" value="0" aria-label="Lowest score">
+								<input type="range" id="score-high" min="0" max="100" step="1" value="100" aria-label="Highest score">
+							</div>
+						</fieldset>
+						<button type="button" id="clear-filters">Clear filters</button>
+					</div>
+				</details>
+				<details id="ranking-sort" class="ranking-menu">
+					<summary>Sort by</summary>
+					<fieldset class="ranking-menu-panel">
+						<legend>Sort rankings by</legend>
+						<label><input type="checkbox" value="score-desc" checked> Score: high to low</label>
+						<label><input type="checkbox" value="score-asc"> Score: low to high</label>
+						<label><input type="checkbox" value="name-asc"> Country: A to Z</label>
+						<label><input type="checkbox" value="name-desc"> Country: Z to A</label>
+					</fieldset>
+				</details>
+			</div>
 			<p id="ranking-message" role="status" aria-live="polite">Loading rankings…</p>
 			<div class="table-scroll">
 				<table id="ranking-table">
@@ -72,7 +107,7 @@
 
 	<footer id="contact">
 		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marceldidallthework@gcu.ac.uk">marceldidallthework@gcu.ac.uk</a></p>
+		<p>Get in contanct With the Team: <a href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a></p>
 		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
 		<p> <b>Scoial Links</b></p>
 		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 

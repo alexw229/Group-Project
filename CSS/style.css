@@ -125,3 +125,147 @@ header nav {
     font-weight: bold;
     margin: 16px 0;
 }
+
+/* Ranking page: year selector, filter and sort menus sit side by side above the table. */
+.ranking-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+.ranking-menu {
+    position: relative;
+}
+.ranking-menu summary {
+    padding: 2px 10px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: white;
+    cursor: pointer;
+}
+.ranking-menu summary:hover { background: #eee; }
+.ranking-menu summary:focus-visible { outline: 3px solid #2463a0; outline-offset: 2px; }
+.ranking-menu-panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 3;
+    min-width: 190px;
+    margin: 4px 0 0;
+    padding: 8px 12px;
+    border: 1px solid #777;
+    border-radius: 4px;
+    background: white;
+}
+.ranking-menu legend {
+    float: left;
+    width: 100%;
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: bold;
+}
+.ranking-menu label {
+    display: block;
+    clear: both;
+    padding: 4px 0;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.filter-group {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+}
+.filter-group p {
+    clear: both;
+    margin: 0 0 4px;
+}
+
+/* Score filter: two range inputs stacked on one track. Only the handles take clicks. */
+.score-slider {
+    --low: 0;
+    --high: 100;
+    position: relative;
+    clear: both;
+    height: 20px;
+}
+.score-slider::before,
+.score-slider::after {
+    content: "";
+    position: absolute;
+    top: 8px;
+    height: 4px;
+    border-radius: 2px;
+}
+.score-slider::before {
+    left: 0;
+    right: 0;
+    background: #ccc;
+}
+/* The handles are 16px wide, so their centres travel 16px less than the full width. */
+.score-slider::after {
+    left: calc(8px + (100% - 16px) * var(--low) / 100);
+    right: calc(8px + (100% - 16px) * (100 - var(--high)) / 100);
+    background: #2463a0;
+}
+.score-slider input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 20px;
+    margin: 0;
+    background: none;
+    appearance: none;
+    -webkit-appearance: none;
+    pointer-events: none;
+}
+.score-slider input::-webkit-slider-runnable-track { background: none; }
+.score-slider input::-moz-range-track { background: none; }
+.score-slider input::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #2463a0;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    pointer-events: auto;
+    -webkit-appearance: none;
+}
+.score-slider input::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 16px;
+    height: 16px;
+    border: 1px solid #2463a0;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    pointer-events: auto;
+}
+.score-slider input:focus-visible { outline: none; }
+.score-slider input:focus-visible::-webkit-slider-thumb { outline: 3px solid #2463a0; }
+.score-slider input:focus-visible::-moz-range-thumb { outline: 3px solid #2463a0; }
+
+.table-scroll {
+    overflow-x: auto;
+}
+#ranking-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+#ranking-table caption {
+    margin-bottom: 8px;
+    font-weight: bold;
+    text-align: left;
+}
+#ranking-table th,
+#ranking-table td {
+    padding: 8px 12px;
+    border: 1px solid #777;
+    text-align: left;
+}
+#ranking-table thead th { background: #b9dced; }
+#ranking-table tbody tr:nth-child(even) { background: #f2f2f2; }
+#ranking-table .region-row th { background: #dcdcdc; }

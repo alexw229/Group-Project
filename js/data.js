@@ -76,6 +76,7 @@ function getRankings(year) {
 			return {
 				countryCode: country.iso2.toLowerCase(),
 				countryName: country.name,
+				region: country.region,
 				score: record.score,
 				rating: record.rating
 			};
