@@ -73,16 +73,24 @@ header nav {
     margin-right: -8px;
 }*/
 
-/* Centre the blue box and size it to the map's proportions. */
+/* Centre the map panel and size it to the map's proportions. */
 #Map {
-    background-color: #b9dced;
     position: relative;
-    overflow: hidden;
-    border: 1px solid #000;
     box-sizing: border-box;
-
     width: min(100%, 130vh, 1300px);
     margin: 0 auto;
+    padding: 16px 24px 24px;
+    overflow: hidden;
+    border: 1px solid #d0d0d0;
+    border-radius: 2px;
+    background-color: #ddd;
+}
+
+/* Use a lighter blue background for the inner map without an outer frame. */
+#Map #world-map {
+    box-sizing: border-box;
+    border: 0;
+    background-color: #006b8e;
 }
 
 /* Match the SVG proportions to remove the extra blue side space. */
@@ -97,8 +105,8 @@ header nav {
 
 .map-zoom-controls {
     position: absolute;
-    top: 12px;
-    right: 12px;
+    top: 76px;
+    right: 36px;
     z-index: 1;
     display: flex;
     flex-direction: column;
@@ -120,10 +128,12 @@ header nav {
 .map-zoom-controls button:disabled { color: #999; cursor: default; }
 
 .map-title {
+    margin: 0 0 16px;
     text-align: center;
+    font-family: Arial, sans-serif;
     font-size: 32px;
-    font-weight: bold;
-    margin: 16px 0;
+    font-weight: normal;
+    text-transform: uppercase;
 }
 
 /* Ranking page: year selector, filter and sort menus sit side by side above the table. */

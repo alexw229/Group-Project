@@ -95,6 +95,14 @@ function startMap() {
                 cursor: pointer;
             }
 
+            svg.zoomed-map path.map-country {
+                cursor: grab;
+            }
+
+            svg.zoomed-map.is-panning path.map-country {
+                cursor: grabbing;
+            }
+
             path.map-country:focus {
                 outline: none;
             }
@@ -234,18 +242,104 @@ function startMap() {
         svg.style.overflow = "hidden";
 
         let zoom = 1;
+        let panX = 0;
+        let panY = 0;
+        let dragging = false;
+        let dragStart = null;
+        let suppressClickUntil = 0;
+
+        function clampPan() {
+            const maxPanX = width * (zoom - 1) / 2;
+            const maxPanY = height * (zoom - 1) / 2;
+
+            panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+            panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+        }
 
         function updateZoom() {
+            if (zoom === 1) {
+                panX = 0;
+                panY = 0;
+            }
+
+            clampPan();
+
             countries.setAttribute(
                 "transform",
-                `translate(${centreX} ${centreY}) scale(${zoom}) translate(${-centreX} ${-centreY})`
+                `translate(${centreX + panX} ${centreY + panY}) scale(${zoom}) translate(${-centreX} ${-centreY})`
             );
 
+            svg.classList.toggle("zoomed-map", zoom > 1);
             zoomInButton.disabled = zoom >= 3;
             zoomOutButton.disabled = zoom <= 1;
 
             hideTooltip();
         }
+
+        function svgPoint(event) {
+            const point = svg.createSVGPoint();
+            point.x = event.clientX;
+            point.y = event.clientY;
+
+            const matrix = svg.getScreenCTM();
+            return matrix ? point.matrixTransform(matrix.inverse()) : point;
+        }
+
+        svg.addEventListener("pointerdown", event => {
+            if (zoom <= 1 || event.button !== 0) return;
+
+            const point = svgPoint(event);
+            dragging = true;
+            dragStart = {
+                x: point.x,
+                y: point.y,
+                panX,
+                panY
+            };
+
+            hideTooltip();
+            svg.classList.add("is-panning");
+            svg.setPointerCapture(event.pointerId);
+        });
+
+        svg.addEventListener("pointermove", event => {
+            if (!dragging || !dragStart) return;
+
+            const point = svgPoint(event);
+            const deltaX = point.x - dragStart.x;
+            const deltaY = point.y - dragStart.y;
+
+            if (Math.hypot(deltaX, deltaY) > 2) {
+                suppressClickUntil = performance.now() + 250;
+            }
+
+            panX = dragStart.panX + deltaX;
+            panY = dragStart.panY + deltaY;
+            updateZoom();
+        });
+
+        function stopPanning(event) {
+            if (!dragging) return;
+
+            dragging = false;
+            svg.classList.remove("is-panning");
+
+            if (svg.hasPointerCapture(event.pointerId)) {
+                svg.releasePointerCapture(event.pointerId);
+            }
+
+            dragStart = null;
+        }
+
+        svg.addEventListener("pointerup", stopPanning);
+        svg.addEventListener("pointercancel", stopPanning);
+
+        svg.addEventListener("click", event => {
+            if (performance.now() < suppressClickUntil) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        }, true);
 
         zoomInButton.onclick = () => {
             zoom = Math.min(3, zoom + 0.25);
