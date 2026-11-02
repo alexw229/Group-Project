@@ -91,6 +91,7 @@ function renderRankings(year) {
 		countryCell.appendChild(link);
 		scoreCell.textContent = `${country.score}/100`;
 		ratingCell.textContent = country.rating;
+		ratingCell.classList.add(`rating-${country.rating.toLowerCase()}`);
 		row.append(rankCell, countryCell, scoreCell, ratingCell);
 		rankingRows.appendChild(row);
 	}

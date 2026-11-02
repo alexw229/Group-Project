@@ -94,9 +94,9 @@ header nav {
 /* Use a lighter blue background for the inner map without an outer frame. */
 #Map #world-map {
     box-sizing: border-box;
-    border: 0;
+    border: 3px solid #bcbcbc;
     border-radius: 6px;
-    background-color: #006b8e;
+    background-color: #b9dced;
     overflow: hidden;
 }
 
@@ -143,60 +143,180 @@ header nav {
     text-transform: uppercase;
 }
 
+/* Ranking page: matching raised panel containing the controls and table. */
+#RankingPage {
+    width: min(100%, 1300px);
+    margin: 0 auto;
+}
+
+#Ranking > h1 {
+    margin: 0 0 6px;
+    color: #009688;
+    font-family: Arial, sans-serif;
+    font-size: 32px;
+    font-weight: bold;
+    text-align: center;
+}
+
+#Ranking > p:not(#ranking-message) {
+    margin: 0 auto 14px;
+    color: #555;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+#ranking-message {
+    margin: 0 0 10px;
+    color: #333;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+#Ranking {
+    box-sizing: border-box;
+    position: relative;
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid #bcbcbc;
+    border-radius: 6px;
+    background: linear-gradient(145deg, #e9e9e9, #cccccc);
+    box-shadow:
+        8px 8px 18px rgba(0, 0, 0, 0.28),
+        -3px -3px 8px rgba(255, 255, 255, 0.75),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.08);
+}
+
 /* Ranking page: year selector, filter and sort menus sit side by side above the table. */
 .ranking-controls {
-    display: flex;
-    flex-wrap: wrap;
+    display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
+    width: fit-content;
     margin: 1rem 0;
+    vertical-align: top;
 }
+.ranking-control-section {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px;
+    border: 0;
+    border-radius: 12px;
+    background: #dfe0e0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12), inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+.ranking-year-control {
+    display: flex;
+    align-items: center;
+   gap: 0;
+}
+.ranking-year-control label {
+   min-width: 82px;
+   padding: 9px 14px;
+   border-radius: 8px 0 0 8px;
+   background: #009688;
+   color: white;
+   font-weight: bold;
+   text-align: center;
+}
+.ranking-year-control select {
+   min-height: 38px;
+   min-width: 100px;
+   padding: 6px 32px 6px 12px;
+   border: 0;
+   border-radius: 0 8px 8px 0;
+   background: white;
+   color: #222;
+   font-weight: bold;
+   box-shadow: inset 0 0 0 1px #d0d0d0;
+   cursor: pointer;
+}
+.ranking-year-control select:focus-visible {
+   outline: 3px solid rgba(0, 150, 136, 0.35);
+   outline-offset: 3px;
+}
+.ranking-menu-panel button {
+  width: calc(100% - 32px);
+  margin: 12px 16px 16px;
+  padding: 9px 12px;
+   border: 0;
+   border-radius: 8px;
+   background: #009688;
+   color: white;
+   font-weight: bold;
+   cursor: pointer;
+}
+.ranking-menu-panel button:hover { background: #007f73; }
 .ranking-menu {
     position: relative;
 }
 .ranking-menu summary {
-    padding: 2px 10px;
-    border: 1px solid #777;
-    border-radius: 4px;
-    background: white;
+    min-width: 82px;
+    padding: 9px 14px;
+    border-radius: 8px;
+    background: #009688;
+    color: white;
+    font-weight: bold;
+    text-align: center;
     cursor: pointer;
 }
-.ranking-menu summary:hover { background: #eee; }
-.ranking-menu summary:focus-visible { outline: 3px solid #2463a0; outline-offset: 2px; }
+.ranking-menu summary:hover { background: #007f73; }
+.ranking-menu summary:focus-visible { outline: 3px solid rgba(0, 150, 136, 0.35); outline-offset: 3px; }
 .ranking-menu-panel {
     position: absolute;
     top: 100%;
     left: 0;
     z-index: 3;
-    min-width: 190px;
-    margin: 4px 0 0;
-    padding: 8px 12px;
-    border: 1px solid #777;
-    border-radius: 4px;
-    background: white;
+    min-width: 220px;
+    margin: 8px 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #e9e9e9, #cccccc);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    font-family: Arial, sans-serif;
 }
 .ranking-menu legend {
     float: left;
     width: 100%;
-    margin-bottom: 4px;
-    padding: 0;
+    box-sizing: border-box;
+    margin-bottom: 0;
+    padding: 12px 16px;
+    background: #009688;
+    color: white;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
     font-weight: bold;
 }
 .ranking-menu label {
     display: block;
     clear: both;
-    padding: 4px 0;
+    padding: 8px 16px;
+    border-bottom: 1px solid #e2e5e5;
+    font-family: Arial, sans-serif;
+    font-size: 18px;
     white-space: nowrap;
     cursor: pointer;
 }
+.ranking-menu label:hover { background: #f7f9f9; }
+.ranking-menu label:last-child { border-bottom: 0; }
 .filter-group {
-    margin: 0 0 12px;
-    padding: 0;
+    margin: 0;
+    padding: 8px 16px 12px;
     border: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.18);
 }
 .filter-group p {
     clear: both;
     margin: 0 0 4px;
+   font-family: Arial, sans-serif;
+   font-size: 18px;
 }
 
 /* Score filter: two range inputs stacked on one track. Only the handles take clicks. */
@@ -224,7 +344,7 @@ header nav {
 .score-slider::after {
     left: calc(8px + (100% - 16px) * var(--low) / 100);
     right: calc(8px + (100% - 16px) * (100 - var(--high)) / 100);
-    background: #2463a0;
+    background: #009688;
 }
 .score-slider input {
     position: absolute;
@@ -267,22 +387,72 @@ header nav {
 
 .table-scroll {
     overflow-x: auto;
+   border-radius: 12px;
+   background: white;
+   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
 }
 #ranking-table {
     width: 100%;
     border-collapse: collapse;
+   overflow: hidden;
+   background: white;
+   font-family: Arial, sans-serif;
 }
 #ranking-table caption {
-    margin-bottom: 8px;
-    font-weight: bold;
-    text-align: left;
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   padding: 0;
+   margin: -1px;
+   overflow: hidden;
+   clip: rect(0, 0, 0, 0);
+   white-space: nowrap;
+   border: 0;
 }
 #ranking-table th,
 #ranking-table td {
-    padding: 8px 12px;
-    border: 1px solid #777;
-    text-align: left;
+   padding: 20px 28px;
+   border: 0;
+   text-align: left;
 }
-#ranking-table thead th { background: #b9dced; }
-#ranking-table tbody tr:nth-child(even) { background: #f2f2f2; }
-#ranking-table .region-row th { background: #dcdcdc; }
+#ranking-table thead th {
+   padding-top: 22px;
+   padding-bottom: 22px;
+   background: #009688;
+   color: white;
+   font-size: 20px;
+   font-weight: bold;
+}
+#ranking-table thead th:first-child {
+   border-radius: 12px 0 0;
+}
+#ranking-table thead th:last-child {
+   border-radius: 0 12px 0 0;
+}
+#ranking-table tbody tr:nth-child(even) { background: #f7f9f9; }
+#ranking-table tbody td {
+   border-bottom: 1px solid #d8d8d8;
+   font-size: 18px;
+}
+#ranking-table tbody tr:last-child td {
+   border-bottom: 4px solid #009688;
+}
+#ranking-table tbody td a {
+   color: inherit;
+   text-decoration: none;
+}
+#ranking-table tbody td.rating-good { background: #a8d5a2; }
+#ranking-table tbody td.rating-fair { background: #f2d675; }
+#ranking-table tbody td.rating-poor { background: #df9b9b; }
+#ranking-table tbody td.rating-good,
+#ranking-table tbody td.rating-fair,
+#ranking-table tbody td.rating-poor {
+   font-weight: bold;
+   text-align: center;
+}
+#ranking-table .region-row th {
+   padding: 12px 28px;
+   background: #dcdcdc;
+   border-bottom: 1px solid #c6c6c6;
+   text-align: left;
+}
