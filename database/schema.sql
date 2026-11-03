@@ -41,3 +41,12 @@ CREATE TABLE IF NOT EXISTS energy (
   UNIQUE KEY uq_energy (iso_code, recorded_year),
   CONSTRAINT fk_country_energy FOREIGN KEY (iso_code) REFERENCES country(iso_code)
 );
+
+CREATE TABLE IF NOT EXISTS population (
+  id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  iso_code VARCHAR(3) NOT NULL,
+  recorded_year INTEGER NOT NULL,
+  population BIGINT,
+  UNIQUE KEY uq_population (iso_code, recorded_year),
+  CONSTRAINT fk_country_population FOREIGN KEY (iso_code) REFERENCES country(iso_code)
+);

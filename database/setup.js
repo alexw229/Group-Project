@@ -14,7 +14,7 @@ const fs = require('fs');
 
   // Create the database if needed, switch to it, and remove any old tables.
   // Child tables are dropped before "country" because they depend on it (foreign keys).
-  await db.query('CREATE DATABASE IF NOT EXISTS climatedata; USE climatedata; DROP TABLE IF EXISTS climate, emission, energy, country;');
+  await db.query('CREATE DATABASE IF NOT EXISTS climatedata; USE climatedata; DROP TABLE IF EXISTS climate, emission, energy, population, country;');
 
   // Build the tables from schema file.
   await db.query(fs.readFileSync(__dirname + '/schema.sql', 'utf8'));

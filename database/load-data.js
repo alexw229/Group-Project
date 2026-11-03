@@ -56,6 +56,9 @@ async function main() {
     ...e, co2_per_capita: e.co2_per_capita === null ? null : Number(e.co2_per_capita),
   }));
   const energy = readCsv('energy_clean.csv');
+  const population = readCsv('population_clean.csv').map(p => ({
+    ...p, population: p.population === null ? null : Number(p.population),
+  }));
   const climate = climateRatings(emission);
 
   const db = await mysql.createConnection({
@@ -67,12 +70,13 @@ async function main() {
 
   // Empty the tables so running this twice doesn't duplicate rows.
   // Child tables first, then country, so the foreign keys never complain.
-  for (const t of ['climate', 'emission', 'energy', 'country']) await db.query(`DELETE FROM ${t}`);
+  for (const t of ['climate', 'emission', 'energy', 'population', 'country']) await db.query(`DELETE FROM ${t}`);
 
   // Country first, because every other row points at a country's iso_code.
   await insert(db, 'country', country);
   await insert(db, 'emission', emission);
   await insert(db, 'energy', energy);
+  await insert(db, 'population', population);
   await insert(db, 'climate', climate);
 
   await db.end();
