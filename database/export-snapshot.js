@@ -4,7 +4,7 @@ const fs = require('fs');
 (async () => {
   const db = await mysql.createConnection({ host: '127.0.0.1', user: 'root', password: '', database: 'climatedata' });
   const out = { exportedAt: new Date().toISOString() };
-  for (const tb of ['country', 'climate', 'emission', 'energy']) {
+  for (const tb of ['country', 'climate', 'emission', 'energy', 'population']) {
     [out[tb]] = await db.query('SELECT * FROM ' + tb + (tb === 'country' ? '' : ' ORDER BY iso_code, recorded_year'));
   }
   fs.writeFileSync(__dirname + '/../js/climate-data.js', 'window.CLIMATE_DATA = ' + JSON.stringify(out) + ';\n');
