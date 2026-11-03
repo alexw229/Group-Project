@@ -47,16 +47,40 @@ header nav {
 .team {
 	
 	text-align: center;
+
     width: 60%;
     margin: auto;
     font-size: 1.2em;
     font-weight: 500;
     scale: 0.9;
+    box-sizing: border-box;
+    position: relative;
+    margin-bottom: 24px;
+    padding: 24px;
+    border: 1px solid gold;
+    border-radius: 6px;
+    background: linear-gradient(145deg, black);
+    box-shadow:
+        8px 8px 18px rgba(0, 0, 0, 0.28),
+        -3px -3px 8px rgba(255, 255, 255, 0.75),
+        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.08);
     animation-name: fadeInRight;
     animation-timeline: view();
     
 	
 }
+.team p,
+.team h1,
+.team h2,
+.team h3 {
+    
+    color: white;
+    
+}
+
+
+
 
 
 
