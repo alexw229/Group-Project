@@ -24,10 +24,12 @@ header nav {
 .image_left {
     display: block;
     margin: auto;
-    height: 220px;
-    width: 300px;
+    height: 777px;
+    width: 1183px;
 	border-radius: 5px;
 	font-size: small;
+    animation-name: fadeInFromLeft;
+    animation-timeline: view();
   }
 
   footer#contact {
@@ -51,11 +53,15 @@ header nav {
 	text-align: center;
     width: 60%;
     margin: auto;
-   
-    animation-name: fadeinout;
+    font-size: 1.2em;
+    font-weight: 500;
+    animation-name: fadeInFromLeft;
     animation-timeline: view();
 	
 }
+
+
+
 
 @keyframes fadeinout
 {
