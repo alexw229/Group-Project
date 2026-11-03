@@ -21,15 +21,11 @@ header nav {
     text-align: center;
 }
 
-.image_left {
+.fotimg {
     display: block;
     margin: auto;
-    height: 777px;
-    width: 1183px;
-	border-radius: 5px;
-	font-size: small;
-    animation-name: fadeInFromLeft;
-    animation-timeline: view();
+    height: 477px;
+    width: 900px;
   }
 
   footer#contact {
@@ -55,34 +51,18 @@ header nav {
     margin: auto;
     font-size: 1.2em;
     font-weight: 500;
-    animation-name: fadeInFromLeft;
+    scale: 0.9;
+    animation-name: fadeInRight;
     animation-timeline: view();
+    
 	
 }
 
 
 
 
-@keyframes fadeinout
-{
-    0%{
-        opacity: 0.6;
-        scale: 0.6;
-    }
-    20%{
-        opacity: 1;
-        scale: 1;
-    }
-    80%{
-        opacity: 1;
-        scale: 1;
-    }
-    100%{
-        opacity: 0.6;
-        scale: 0.6;
-    }
-}
-@keyframes fadeInFromLeft {
+
+@keyframes fadeInRight {
   0% {
     opacity: 0;
     transform: translateX(-100px);
@@ -92,7 +72,7 @@ header nav {
     transform: translateX(0);
   }
 }
-@keyframes fadeInFromRight {
+@keyframes fadeInLeft {
   0% {
     opacity: 0;
     transform: translateX(+100px);
@@ -103,9 +83,7 @@ header nav {
   }
 }
 
-.fade-in-left {
-  animation: fadeInFromLeft 0.8s ease-out forwards;
-}
+
 
 
 #world-map {
