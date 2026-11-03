@@ -296,10 +296,7 @@ function startMap() {
                 panX,
                 panY
             };
-
             hideTooltip();
-            svg.classList.add("is-panning");
-            svg.setPointerCapture(event.pointerId);
         });
 
         svg.addEventListener("pointermove", event => {
@@ -311,6 +308,10 @@ function startMap() {
 
             if (Math.hypot(deltaX, deltaY) > 2) {
                 suppressClickUntil = performance.now() + 250;
+                if (!svg.hasPointerCapture(event.pointerId)) {
+                    svg.classList.add("is-panning");
+                    svg.setPointerCapture(event.pointerId);
+                }
             }
 
             panX = dragStart.panX + deltaX;
