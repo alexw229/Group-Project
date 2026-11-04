@@ -1,69 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>News</title>
-	<link rel="stylesheet" href="../CSS/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#14294c">
+    <title>ClimaFlo | News</title>
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
-	<header>
-		<form role="search" action="#" method="get">
-			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
-			<datalist id="country-suggestions"></datalist>
-			<button type="submit">Search</button>
-			<p id="search-message" role="status"></p>
-		</form>
-		<details>
-			<summary>Navigation</summary>
-			<nav aria-label="Main navigation">
-				<a href="Mainpage.html">Home</a>
-				<a href="Rank.html">Ranking Page</a>
-					<details>
-						<summary>Countries</summary>
-                    	<nav aria-label="Country navigation">
-						<a href="countryinfo.html?code=br">Brazil</a>
-						<a href="countryinfo.html?code=jp">Japan</a>
-						<a href="countryinfo.html?code=ca">Canada</a>
-                    	</nav>
-					</details>
-				<a href="newspage.html">News</a>
-                <a href="Aboutus.html">About Us</a>
-			</nav>
-		</details>
-	</header>
+<body class="climaflo-home cf-news-page">
+    <header class="cf-header">
+        <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+            <img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
+        </a>
+        <nav class="cf-nav" aria-label="Main navigation">
+            <a href="Mainpage.html">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+                    <p class="cf-dropdown-status" role="status">Loading countries…</p>
+                </div>
+            </details>
+            <a href="Rank.html">Rankings</a>
+            <a href="VisualComparisions.html">Comparisons</a>
+            <a href="newspage.html" aria-current="page">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+        <form class="cf-search" role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
 
+    <main id="NewsPage" class="cf-main cf-news-page-main">
+        <section class="cf-news-page-hero">
+            <p class="cf-eyebrow">CLIMAFLO NEWS</p>
+            <h1>Climate news and updates</h1>
+            <p>This page supplies the articles displayed in the homepage carousel. The stories below are placeholders for development, not current news reports.</p>
+            <span id="cf-news-page-updated">Sample content · Live publisher integration not connected</span>
+        </section>
+        <section class="cf-directory" aria-label="Featured climate stories">
+            <div class="cf-directory-heading">
+                <h2>Featured stories</h2>
+                <p>Three sample stories · News page is the single source</p>
+            </div>
+            <!--
+                NEWS CONTENT: Edit, add, or remove these article cards to change the
+                homepage carousel. The homepage reads these cards every two minutes.
+                Keep a unique id and the .cf-news-entry class on every article.
+                The pictures already exist in this project's images folder.
+            -->
+            <div class="cf-news-list" id="cf-news-list">
+                <article class="cf-directory-card cf-news-entry" id="story-ice" data-tag="Climate science · Sample">
+                    <a class="cf-directory-photo-link" href="#story-ice" aria-label="View melting ice story">
+                        <div class="cf-news-image-box">
+                            <img class="cf-news-image" src="../images/Ice_melt.avif" alt="Ice floating on cold water" loading="lazy">
+                            <span class="cf-image-credit">Illustrative image</span>
+                        </div>
+                    </a>
+                    <span class="cf-page-tag">Climate science · Sample</span>
+                    <h3><a class="cf-entry-title" href="#story-ice">Why melting ice matters</a></h3>
+                    <p class="cf-news-summary">A sample topic exploring ice loss, changing ecosystems and why long-term observations matter for understanding climate trends.</p>
+                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                </article>
+                <article class="cf-directory-card cf-news-entry" id="story-energy" data-tag="Renewable energy · Sample">
+                    <a class="cf-directory-photo-link" href="#story-energy" aria-label="View renewable energy story">
+                        <div class="cf-news-image-box">
+                            <img class="cf-news-image" src="../images/why we do this.jpg" alt="Environmental awareness illustration" loading="lazy">
+                            <span class="cf-image-credit">Illustrative image</span>
+                        </div>
+                    </a>
+                    <span class="cf-page-tag">Renewable energy · Sample</span>
+                    <h3><a class="cf-entry-title" href="#story-energy">Understanding renewable energy</a></h3>
+                    <p class="cf-news-summary">A sample introduction to energy sources and how changes in energy generation can be explored using country-level statistics.</p>
+                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                </article>
+                <article class="cf-directory-card cf-news-entry" id="story-emissions" data-tag="Emissions · Sample">
+                    <a class="cf-directory-photo-link" href="#story-emissions" aria-label="View emissions story">
+                        <div class="cf-news-image-box">
+                            <img class="cf-news-image" src="../images/industrial_Pollution.avif" alt="Industrial activity with air emissions" loading="lazy">
+                            <span class="cf-image-credit">Illustrative image</span>
+                        </div>
+                    </a>
+                    <span class="cf-page-tag">Emissions · Sample</span>
+                    <h3><a class="cf-entry-title" href="#story-emissions">Exploring changes in emissions</a></h3>
+                    <p class="cf-news-summary">A sample story on comparing emissions measurements between countries and why the year, units and data source are important.</p>
+                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                </article>
+            </div>
+        </section>
+    </main>
 
-
-
-
-
-	<main id="NewsPage">
-		<h1>News</h1>
-		<section id="News">
-			<p>Latest news will go here.</p>
-		</section>
-	</main>
-
-
-
-
-
-
-
-
-	<footer id="contact">
-		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a></p>
-		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-		<p> <b>Scoial Links</b></p>
-		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 
-		 <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!" width="30" height="30"></a>
-		 <p>&copy; ClimaFlo</p>
-	</footer>
-	<script src="../js/climate-data.js"></script>
-	<script src="../js/data.js"></script>
-	<script src="../js/search.js"></script>
+    <footer id="contact" class="cf-footer">
+        <div class="cf-footer-brand">
+            <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+            <span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+        </div>
+        <div class="cf-footer-links">
+            <a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+            <a href="Aboutus.html">About us</a>
+            <a href="newspage.html">News</a>
+        </div>
+    </footer>
+    <script src="../js/climate-data.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/search.js"></script>
 </body>
 </html>

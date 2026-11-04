@@ -833,11 +833,10 @@ body.climaflo-home {
     color: #274c91;
 }
 /* Compact vector icons: crisp at small sizes, without glossy effects. */
-.climaflo-home .cf-feature-symbol img {
+.climaflo-home .cf-feature-symbol svg {
     display: block;
-    width: 25px;
-    height: 25px;
-    object-fit: contain;
+    width: 24px;
+    height: 24px;
 }
 .climaflo-home .cf-feature span:nth-child(2) { min-width: 0; }
 .climaflo-home .cf-feature strong {
@@ -1064,8 +1063,7 @@ body.climaflo-home {
     .climaflo-home .cf-carousel-controls button { transition: none; }
 }
 
-/* Live carousel images: publisher artwork where available, clearly labelled
-   local illustrative photographs otherwise. Keeps the original navy style. */
+/* Carousel pictures come from News-page cards; current images are illustrative. */
 .climaflo-home .cf-story { animation: cfStoryEnter .35s ease-out; }
 .climaflo-home .cf-story-photo-link,
 .climaflo-home .cf-directory-photo-link { display: block; text-decoration: none; }
@@ -1085,8 +1083,8 @@ body.climaflo-home {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    animation: cfImageDrift 7.5s ease-out both;
 }
+.climaflo-home .cf-story .cf-news-image { animation: cfImageDrift 7.5s ease-out both; }
 .climaflo-home .cf-story-photo-link:hover .cf-news-image,
 .climaflo-home .cf-directory-photo-link:hover .cf-news-image { filter: brightness(1.09); }
 .climaflo-home .cf-image-credit {
@@ -1106,7 +1104,7 @@ body.climaflo-home {
 @keyframes cfStoryEnter { from {opacity: .3; transform: translateY(5px);} to {opacity:1; transform:translateY(0);} }
 @keyframes cfImageDrift { from { transform: scale(1.025); } to { transform: scale(1.09); } }
 
-/* News page starter — both pages share /api/climate-news and article IDs. */
+/* News-page cards are the source read by the homepage carousel. */
 .cf-news-page .cf-news-page-main { max-width: 1410px; }
 .cf-news-page .cf-news-page-hero {
     margin: 0 0 22px;
@@ -1256,3 +1254,17 @@ body.climaflo-home {
 @media (prefers-reduced-motion: reduce) {
     .climaflo-home .cf-feature { transition: none; }
 }
+
+/* News-page cards are the single editable source for homepage stories. */
+.cf-news-page .cf-directory-card.cf-news-entry { scroll-margin-top: 18px; }
+.cf-news-page .cf-directory-card.cf-news-entry:target {
+    border-color: #a6c8ff;
+    box-shadow: 0 0 0 2px rgba(146, 182, 239, .35), 0 12px 22px rgba(6,22,42,.24);
+}
+.cf-news-page .cf-news-entry .cf-story-meta {
+    display: block;
+    margin: 12px 0 0;
+    color: #c2d3ed;
+    font-size: 11px;
+}
+.cf-news-page .cf-directory-photo-link { display: block; }
