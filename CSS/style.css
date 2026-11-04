@@ -59,16 +59,14 @@ header nav {
     padding: 24px;
     border: 1px solid gold;
     border-radius: 6px;
-    background: grey;
+    background: linear-gradient(145deg, black);
     box-shadow:
         8px 8px 18px rgba(0, 0, 0, 0.28),
         -3px -3px 8px rgba(255, 255, 255, 0.75),
         inset 1px 1px 0 rgba(255, 255, 255, 0.85),
         inset -1px -1px 0 rgba(0, 0, 0, 0.08);
-         animation: fadeInRight linear both;
+    animation-name: fadeInRight;
     animation-timeline: view();
-    animation-range: entry 0% entry 100%;
-    
     
 	
 }
@@ -90,14 +88,22 @@ header nav {
 
 @keyframes fadeInRight {
   0% {
-    scale: 0.9;
     opacity: 0;
-    
+    transform: translateX(-100px);
   }
   100% {
-    scale: 0.9;
     opacity: 1;
-    
+    transform: translateX(0);
+  }
+}
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(+100px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -157,29 +163,6 @@ header nav {
     height: auto;
     aspect-ratio: 2000 / 1001;
     border: 0;
-}
-
-.comparison-country-controls {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 12px;
-    margin: 16px 0;
-}
-
-.comparison-country-controls > div {
-    display: grid;
-    gap: 4px;
-}
-
-.comparison-country-controls input {
-    box-sizing: border-box;
-    width: 100%;
-}
-
-.visual-comparison-chart {
-    position: relative;
-    min-height: 320px;
-    height: min(60vh, 500px);
 }
 
 
@@ -533,6 +516,1494 @@ header nav {
    background: #dcdcdc;
    border-bottom: 1px solid #c6c6c6;
    text-align: left;
+}
+
+/* =====================================================================
+   CLIMAFLO HOMEPAGE – NAVY / ROYAL BLUE EDITION
+   All homepage-only rules stay together here. Other pages remain unchanged.
+   Colours can be adjusted using the variables directly below.
+   ===================================================================== */
+body.climaflo-home {
+    --cf-navy: #14294c;
+    --cf-deep: #0b1c3b;
+    --cf-panel: #18345c;
+    --cf-accent: #92b6ef;
+    --cf-ink: #1c365c;
+    --cf-muted: #697f9e;
+    --cf-soft-border: rgba(139, 169, 219, .32);
+    --cf-shadow: 0 20px 42px rgba(9, 31, 47, .24), 0 4px 10px rgba(8, 28, 46, .10);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cf-ink);
+    background: linear-gradient(180deg, #e9eef7 0%, #f3f6fb 53%, #e9eef7 100%);
+}
+.climaflo-home *,
+.climaflo-home *::before,
+.climaflo-home *::after { box-sizing: border-box; }
+.climaflo-home a:focus-visible,
+.climaflo-home button:focus-visible,
+.climaflo-home summary:focus-visible,
+.climaflo-home input:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 3px;
+}
+
+/* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
+.climaflo-home .cf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 26px;
+    min-height: 82px;
+    padding: 13px clamp(20px, 3vw, 54px);
+    position: relative;
+    z-index: 10;
+    color: #f4f7ff;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    border-bottom: 1px solid rgba(153, 180, 231, .35);
+    box-shadow: 0 6px 22px rgba(6, 30, 48, .26);
+}
+.climaflo-home .cf-logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+/* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
+.climaflo-home .cf-logo {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: transform .2s ease, filter .2s ease;
+}
+.climaflo-home .cf-logo:hover {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 6px 16px rgba(0, 8, 24, .20));
+}
+.climaflo-home .cf-header-logo-img {
+    display: block;
+    width: 120px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .18));
+}
+.climaflo-home .cf-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.5vw, 26px);
+}
+.climaflo-home .cf-nav a,
+.climaflo-home .cf-country-menu > summary {
+    color: #e4ecff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+.climaflo-home .cf-nav > a[aria-current="page"],
+.climaflo-home .cf-nav a:hover,
+.climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
+.climaflo-home .cf-country-menu { position: relative; }
+.climaflo-home .cf-country-menu > summary { list-style: none; }
+.climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
+.climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
+.climaflo-home .cf-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: -12px;
+    z-index: 30;
+    display: block;
+    width: 260px;
+    max-width: calc(100vw - 30px);
+    max-height: min(65vh, 480px);
+    padding: 9px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #becde8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(8, 31, 47, .28);
+}
+.climaflo-home .cf-dropdown-status {
+    position: sticky;
+    top: -9px;
+    z-index: 1;
+    margin: -9px -9px 5px;
+    padding: 13px 18px 10px;
+    border-bottom: 1px solid #dce5f5;
+    background: #f3f6fc;
+    color: #3a5680;
+    font-size: 12px;
+    font-weight: 700;
+}
+.climaflo-home .cf-dropdown a {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #29456c;
+    font-size: 13px;
+    text-decoration: none;
+}
+.climaflo-home .cf-dropdown a:hover,
+.climaflo-home .cf-dropdown a:focus-visible {
+    outline: none;
+    background: #edf2ff;
+    color: #294e9d;
+    box-shadow: inset 0 0 0 2px #b8cbed;
+}
+.climaflo-home .cf-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 1 290px;
+    min-width: 190px;
+    gap: 7px;
+}
+.climaflo-home .cf-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.climaflo-home .cf-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(188, 208, 242, .68);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .97);
+    color: #1d3356;
+    font-size: 13px;
+}
+.climaflo-home .cf-search button {
+    padding: 11px 15px;
+    border: 1px solid #7e9fda;
+    border-radius: 8px;
+    background: #2d56a2;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.climaflo-home .cf-search button:hover { background: #23478c; }
+.climaflo-home #search-message {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin: 5px 0 0;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #fff;
+    color: #922828;
+    font-size: 12px;
+}
+.climaflo-home #search-message:empty { display: none; }
+
+/* HOME 02 – Navy / royal-blue hero, with restrained highlights and text depth */
+.climaflo-home .cf-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1860px;
+    margin: 0 auto;
+    padding: 34px clamp(18px, 3vw, 58px) 48px;
+}
+.climaflo-home .cf-hero {
+    position: relative;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    margin-bottom: 27px;
+    padding: 30px clamp(24px, 3vw, 48px);
+    border: 1px solid rgba(133, 162, 225, .41);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(91, 128, 214, .27), transparent 36%),
+        linear-gradient(111deg, #0e2346 0%, #183762 65%, #2b528d 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.12);
+}
+/* Text depth: tinted label fill and delicate highlight rather than extra wording. */
+.climaflo-home .cf-eyebrow,
+.climaflo-home .cf-section-label {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(116, 155, 232, .22), rgba(116, 155, 232, .07));
+    color: #d0e1ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-shadow: 0 1px 2px rgba(2, 19, 30, .52);
+}
+.climaflo-home .cf-hero h1 {
+    margin: 0 0 10px;
+    color: #f8faff;
+    font-size: clamp(28px, 2.7vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+    /* Thin dark keyline plus a short, defined drop shadow: clear but not theatrical. */
+    -webkit-text-stroke: 0.55px rgba(5, 26, 39, .75);
+    text-shadow: 1px 2px 0 rgba(4, 22, 33, .84), 2px 4px 6px rgba(3, 18, 30, .51);
+}
+.climaflo-home .cf-hero-intro {
+    max-width: 680px;
+    margin: 0;
+    color: #d1dcf1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+/* HOME 03 – Three-column cards. Deep outlines and layered drop shadows. */
+.climaflo-home .cf-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, .94fr) minmax(0, 3.42fr) minmax(230px, 1.03fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.climaflo-home .cf-layout > * { min-width: 0; }
+.climaflo-home .cf-panel,
+.climaflo-home #Map {
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 17px;
+    box-shadow: var(--cf-shadow);
+}
+.climaflo-home .cf-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 21px 23px;
+    color: #f1f5ff;
+    background: linear-gradient(165deg, #1a3764 0%, #172e54 75%, #102542 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.climaflo-home .cf-panel h2 {
+    margin: 0 0 12px;
+    color: #f8faff;
+    font-size: 23px;
+    line-height: 1.2;
+    -webkit-text-stroke: 0.35px rgba(3, 24, 37, .70);
+    text-shadow: 1px 2px 0 rgba(4, 21, 33, .77), 2px 4px 6px rgba(0, 16, 26, .39);
+}
+.climaflo-home .cf-muted {
+    margin: 0 0 23px;
+    color: #d2def0;
+    font-size: 13px;
+    line-height: 1.65;
+}
+/* Left – action tiles with a soft royal-blue accent */
+.climaflo-home .cf-feature-list { display: grid; gap: 11px; }
+.climaflo-home .cf-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 11px;
+    border: 1px solid rgba(177, 198, 235, .35);
+    border-radius: 11px;
+    background: rgba(234, 241, 255, .10);
+    color: #f5f7ff;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.climaflo-home .cf-feature:hover,
+.climaflo-home .cf-feature:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(116, 153, 227, .22);
+    box-shadow: 0 7px 16px rgba(0,0,0,.13);
+}
+.climaflo-home .cf-feature-symbol {
+    display: grid;
+    flex: 0 0 33px;
+    place-items: center;
+    height: 33px;
+    border-radius: 9px;
+    background: #e7eefb;
+    border: 1px solid rgba(132, 164, 218, .55);
+    box-shadow: 0 1px 3px rgba(8, 24, 45, .12);
+    color: #274c91;
+}
+/* Compact vector icons: crisp at small sizes, without glossy effects. */
+.climaflo-home .cf-feature-symbol img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+.climaflo-home .cf-feature span:nth-child(2) { min-width: 0; }
+.climaflo-home .cf-feature strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgba(0, 24, 33, .38);
+}
+.climaflo-home .cf-feature small {
+    display: block;
+    margin-top: 4px;
+    color: #cddbf0;
+    font-size: 10px;
+    line-height: 1.4;
+}
+/* Decorative footer, deliberately NOT a map tip */
+.climaflo-home .cf-explore-foot {
+    margin-top: auto;
+    padding-top: 28px;
+    color: #abc0e7;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    line-height: 1.8;
+}
+.climaflo-home .cf-foot-line {
+    display: block;
+    width: 42px;
+    height: 2px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    background: #8eaef4;
+}
+
+/* Centre – preserve #Map, #world-map and zoom IDs used by js/map.js */
+.climaflo-home #Map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 19px;
+    overflow: hidden;
+    border-color: rgba(106, 137, 191, .40);
+    background: #fff;
+    box-shadow: 0 22px 46px rgba(12, 36, 51, .27), 0 5px 12px rgba(12, 36, 51, .08), inset 0 1px 0 #fff;
+}
+.climaflo-home .cf-map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.climaflo-home .cf-map-heading .cf-section-label {
+    margin-bottom: 5px;
+    border-color: rgba(69, 111, 192, .20);
+    background: rgba(71, 113, 197, .11);
+    color: #325caa;
+    text-shadow: none;
+}
+.climaflo-home .map-title {
+    margin: 0;
+    color: #20385f;
+    font-family: inherit;
+    font-size: clamp(20px, 1.6vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: none;
+    /* On a white card use a graphite tint, not a dark outline. */
+    -webkit-text-stroke: 0.25px rgba(9, 43, 58, .55);
+    text-shadow: 1px 2px 1px rgba(17, 49, 62, .31);
+}
+/* Zoom control anchor: position relative to the blue map, not the surrounding white card. */
+.climaflo-home .cf-map-viewport {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+.climaflo-home #Map #world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2000 / 1001;
+    overflow: hidden;
+    border: 1px solid rgba(18, 70, 102, .43);
+    border-radius: 10px;
+    background: #3879ad;
+    box-shadow: 0 5px 15px rgba(16, 53, 74, .19);
+}
+.climaflo-home #Map .map-zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.climaflo-home #Map .map-zoom-controls button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #a7bedf;
+    border-radius: 7px;
+    background: #fff;
+    color: #213e70;
+    font-size: 22px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.13);
+}
+.climaflo-home #Map .map-zoom-controls button:hover:not(:disabled) { background: #e6edff; }
+
+/* Right – live image + headline carousel; inherits the navy/royal theme. */
+.climaflo-home .cf-news-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+.climaflo-home .cf-news-heading .cf-section-label { margin-bottom: 7px; }
+.climaflo-home .cf-news-heading h2 { margin-bottom: 0; }
+.climaflo-home .cf-news-all {
+    flex-shrink: 0;
+    color: #bad4ff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.climaflo-home .cf-carousel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.climaflo-home .cf-carousel[hidden],
+.climaflo-home .cf-news-retry[hidden],
+.climaflo-home .cf-news-status[hidden] { display: none !important; }
+.climaflo-home .cf-carousel-content { flex: 1; }
+.climaflo-home .cf-story {
+    padding: 16px 14px;
+    border: 1px solid rgba(145, 176, 230, .34);
+    border-radius: 12px;
+    background: linear-gradient(150deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 14px rgba(4,19,31,.14);
+}
+.climaflo-home .cf-story-tag {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(143, 177, 238, .26);
+    border-radius: 7px;
+    background: rgba(105, 148, 230, .18);
+    color: #d4e4ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+.climaflo-home .cf-story h3 {
+    margin: 14px 0 11px;
+    color: #f7faff;
+    font-size: 18px;
+    line-height: 1.35;
+    -webkit-text-stroke: .25px rgba(3, 24, 36, .65);
+    text-shadow: 1px 2px 1px rgba(3, 20, 32, .59), 2px 3px 4px rgba(3, 18, 30, .28);
+}
+.climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: 12px; line-height: 1.6; }
+.climaflo-home .cf-story-meta {
+    display: block;
+    margin: 12px 0 15px;
+    color: #bacdea;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.climaflo-home .cf-story-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid rgba(160, 189, 241, .46);
+    border-radius: 8px;
+    color: #fff;
+    background: rgba(100, 143, 218, .24);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.climaflo-home .cf-story-link:hover { background: rgba(114, 162, 239, .40); }
+.climaflo-home .cf-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.climaflo-home .cf-carousel-controls button,
+.climaflo-home .cf-news-retry {
+    flex: 0 0 auto;
+    min-width: 33px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid rgba(171, 199, 245, .50);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .10);
+    color: #f8fbff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.climaflo-home .cf-carousel-controls button:hover:not(:disabled),
+.climaflo-home .cf-news-retry:hover { background: rgba(121, 167, 239, .31); }
+.climaflo-home .cf-carousel-controls button:disabled { opacity: .45; cursor: default; }
+.climaflo-home #cf-count { flex: 1; text-align: center; color: #e0eaff; font-size: 12px; }
+.climaflo-home #cf-pause { min-width: 60px; font-size: 12px; }
+.climaflo-home .cf-news-status {
+    padding: 16px 13px;
+    border: 1px solid rgba(171, 199, 245, .27);
+    border-radius: 10px;
+    color: #d7e5fb;
+    font-size: 12px;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, .06);
+}
+.climaflo-home .cf-news-retry { margin-top: 12px; font-size: 12px; }
+.climaflo-home .cf-news-note {
+    margin: 16px 0 0;
+    color: #b1c4e5;
+    font-size: 10px;
+    line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+    .climaflo-home .cf-carousel-controls button { transition: none; }
+}
+
+/* Live carousel images: publisher artwork where available, clearly labelled
+   local illustrative photographs otherwise. Keeps the original navy style. */
+.climaflo-home .cf-story { animation: cfStoryEnter .35s ease-out; }
+.climaflo-home .cf-story-photo-link,
+.climaflo-home .cf-directory-photo-link { display: block; text-decoration: none; }
+.climaflo-home .cf-news-image-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(173,198,239,.35);
+    border-radius: 10px;
+    background: linear-gradient(125deg, #16325b, #365c94);
+    box-shadow: 0 8px 18px rgba(1,15,35,.27);
+}
+.climaflo-home .cf-story .cf-news-image-box { margin-bottom: 14px; }
+.climaflo-home .cf-news-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: cfImageDrift 7.5s ease-out both;
+}
+.climaflo-home .cf-story-photo-link:hover .cf-news-image,
+.climaflo-home .cf-directory-photo-link:hover .cf-news-image { filter: brightness(1.09); }
+.climaflo-home .cf-image-credit {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    max-width: calc(100% - 14px);
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: rgba(8, 26, 50, .84);
+    color: #eef4ff;
+    font-size: 9px;
+    line-height: 1.2;
+}
+.climaflo-home .cf-story-title-link { color: inherit; text-decoration: none; }
+.climaflo-home .cf-story-title-link:hover { color: #d7e5ff; text-decoration: underline; }
+@keyframes cfStoryEnter { from {opacity: .3; transform: translateY(5px);} to {opacity:1; transform:translateY(0);} }
+@keyframes cfImageDrift { from { transform: scale(1.025); } to { transform: scale(1.09); } }
+
+/* News page starter — both pages share /api/climate-news and article IDs. */
+.cf-news-page .cf-news-page-main { max-width: 1410px; }
+.cf-news-page .cf-news-page-hero {
+    margin: 0 0 22px;
+    padding: clamp(22px, 3vw, 42px);
+    border: 1px solid rgba(173,198,239,.32);
+    border-radius: 17px;
+    background: linear-gradient(115deg, #102542, #1d3c72 74%, #2d528f);
+    box-shadow: 0 20px 38px rgba(6,22,42,.3);
+}
+.cf-news-page .cf-news-page-hero h1 { margin: 0 0 12px; color: #fff; font-size: clamp(27px,3vw,43px); text-shadow: 1px 3px 5px rgba(0,0,0,.48); }
+.cf-news-page .cf-news-page-hero p { max-width: 680px; color: #dfebfc; line-height:1.6; }
+.cf-news-page #cf-news-page-updated { display: inline-block; margin-top: 12px; color: #bcd2f9; font-size: 12px; }
+.cf-news-page .cf-news-selected,
+.cf-news-page .cf-directory {
+    margin-bottom: 24px;
+    padding: clamp(16px, 2vw, 28px);
+    border: 1px solid rgba(173,198,239,.4);
+    border-radius: 17px;
+    color: #f8faff;
+    background: linear-gradient(155deg, #1a3764, #12294a);
+    box-shadow: 0 16px 30px rgba(6,22,42,.28);
+}
+.cf-news-page .cf-news-selected { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+.cf-news-page .cf-news-selected[hidden] { display: none !important; }
+.cf-news-page .cf-news-selected .cf-news-image-box { min-height: 220px; }
+.cf-news-page .cf-selected-text { min-width:0; }
+.cf-news-page .cf-selected-text h2 { margin: 13px 0; font-size: clamp(22px,2.4vw,31px); line-height:1.28; }
+.cf-news-page .cf-selected-text time,
+.cf-news-page .cf-directory-card time { display:block; margin:8px 0 12px; color:#bcd0ec; font-size:12px; }
+.cf-news-page .cf-selected-text p { line-height:1.6; color:#e1e8f6; }
+.cf-news-page .cf-selected-text .cf-page-editorial-note { margin-top:18px; color:#bdd0ed; font-size:12px; }
+.cf-news-page .cf-page-tag { display:inline-block; margin-top:13px; color:#c4dcff; font-size:10px; letter-spacing:.08em; font-weight:800; text-transform:uppercase; }
+.cf-news-page .cf-page-publisher-link { display:inline-flex; margin-top:6px; padding:10px 13px; border:1px solid #84a7e7; border-radius:8px; color:#fff; background:#365c9d; font-weight:700; font-size:13px; text-decoration:none; }
+.cf-news-page .cf-page-publisher-link:hover { background:#426cb4; }
+.cf-news-page .cf-directory-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+.cf-news-page .cf-directory-heading h2 { margin:0; color:#fff; font-size:25px; }
+.cf-news-page .cf-directory-heading p { margin:0; color:#cbdaef; font-size:13px; }
+.cf-news-page .cf-news-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.cf-news-page .cf-directory-card { padding:13px; border:1px solid rgba(165,190,236,.35); border-radius:13px; background:rgba(255,255,255,.055); }
+.cf-news-page .cf-directory-card .cf-news-image-box { aspect-ratio: 16 / 9; }
+.cf-news-page .cf-directory-card h3 { margin:9px 0; font-size:16px; line-height:1.4; text-shadow: 1px 2px 3px rgba(0,0,0,.4); }
+.cf-news-page .cf-directory-card h3 a { color:#fff; text-decoration:none; }
+.cf-news-page .cf-directory-card h3 a:hover { text-decoration:underline; }
+.cf-news-page .cf-directory-card p { margin:0; font-size:12px; color:#d5e0f0; line-height:1.6; }
+.cf-news-page #cf-page-news-status { color:#dae7fc; }
+.cf-news-page #cf-page-news-retry { padding:10px 14px; margin-bottom:15px; border:1px solid #99b5e8; border-radius:8px; background:#284b85; color:#fff; cursor:pointer; }
+.cf-news-page #cf-page-news-retry[hidden] { display:none; }
+.cf-news-page .cf-news-missing { margin:0; line-height:1.6; }
+@media (max-width:850px) {
+    .cf-news-page .cf-news-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cf-news-page .cf-news-selected { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+    .cf-news-page .cf-news-list { grid-template-columns:1fr; }
+    .cf-news-page .cf-news-selected .cf-news-image-box { min-height:unset; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .climaflo-home .cf-story, .climaflo-home .cf-news-image { animation:none !important; }
+}
+
+/* HOME 04 – Footer matches navy header exactly */
+.climaflo-home #contact.cf-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 23px clamp(20px, 3vw, 54px);
+    border-top: 1px solid rgba(153, 180, 231, .35);
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #dae6f8;
+    font-size: 12px;
+    text-align: left;
+    box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
+}
+/* Wide ClimaFlo logo replaces the old footer wordmark text. */
+.climaflo-home .cf-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+.climaflo-home .cf-footer-logo-img {
+    display: block;
+    width: 236px;
+    height: 72px;
+    object-fit: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .14));
+}
+.climaflo-home .cf-footer-credit {
+    color: #e0e9fa;
+    font-size: 12px;
+}
+.climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
+.climaflo-home .cf-footer a:hover { color: var(--cf-accent); text-decoration: underline; }
+
+/* Responsive: preserve a useful map on tablets and mobiles */
+@media (max-width: 1250px) {
+    .climaflo-home .cf-header { flex-wrap: wrap; justify-content: center; }
+    .climaflo-home .cf-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: 'map map' 'explore news';
+    }
+    .climaflo-home #Map { grid-area: map; }
+    .climaflo-home .cf-explore { grid-area: explore; }
+    .climaflo-home .cf-news { grid-area: news; }
+
+}
+/* Keep the long country list within a narrow phone screen. */
+@media (max-width: 680px) {
+    .climaflo-home .cf-country-menu .cf-dropdown {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 680px) {
+    .climaflo-home .cf-header { align-items: stretch; padding: 15px; gap: 15px; }
+    .climaflo-home .cf-logo { justify-content: center; }
+    .climaflo-home .cf-nav { width: 100%; gap: 10px 16px; }
+    .climaflo-home .cf-search { flex: 1 1 100%; }
+    .climaflo-home .cf-main { padding: 20px 12px 30px; }
+    .climaflo-home .cf-hero { padding: 22px 19px; }
+    .climaflo-home .cf-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'map' 'explore' 'news';
+        gap: 17px;
+    }
+    .climaflo-home .cf-panel { padding: 22px; }
+    .climaflo-home #Map { padding: 12px; }
+    .climaflo-home #Map .map-zoom-controls { top: 8px; right: 8px; gap: 4px; }
+    .climaflo-home #Map .map-zoom-controls button { width: 28px; height: 28px; font-size: 19px; }
+    .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
+    .climaflo-home .cf-footer-brand { justify-content: center; }
+    .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }
+    .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .climaflo-home .cf-feature { transition: none; }
+}
+
+/* =====================================================================
+   CLIMAFLO HOMEPAGE – NAVY / ROYAL BLUE EDITION
+   All homepage-only rules stay together here. Other pages remain unchanged.
+   Colours can be adjusted using the variables directly below.
+   ===================================================================== */
+body.climaflo-home {
+    --cf-navy: #14294c;
+    --cf-deep: #0b1c3b;
+    --cf-panel: #18345c;
+    --cf-accent: #92b6ef;
+    --cf-ink: #1c365c;
+    --cf-muted: #697f9e;
+    --cf-soft-border: rgba(139, 169, 219, .32);
+    --cf-shadow: 0 20px 42px rgba(9, 31, 47, .24), 0 4px 10px rgba(8, 28, 46, .10);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cf-ink);
+    background: linear-gradient(180deg, #e9eef7 0%, #f3f6fb 53%, #e9eef7 100%);
+}
+.climaflo-home *,
+.climaflo-home *::before,
+.climaflo-home *::after { box-sizing: border-box; }
+.climaflo-home a:focus-visible,
+.climaflo-home button:focus-visible,
+.climaflo-home summary:focus-visible,
+.climaflo-home input:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 3px;
+}
+
+/* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
+.climaflo-home .cf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 26px;
+    min-height: 82px;
+    padding: 13px clamp(20px, 3vw, 54px);
+    position: relative;
+    z-index: 10;
+    color: #f4f7ff;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    border-bottom: 1px solid rgba(153, 180, 231, .35);
+    box-shadow: 0 6px 22px rgba(6, 30, 48, .26);
+}
+.climaflo-home .cf-logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+/* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
+.climaflo-home .cf-logo {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: transform .2s ease, filter .2s ease;
+}
+.climaflo-home .cf-logo:hover {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 6px 16px rgba(0, 8, 24, .20));
+}
+.climaflo-home .cf-header-logo-img {
+    display: block;
+    width: 120px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .18));
+}
+.climaflo-home .cf-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: clamp(12px, 1.5vw, 26px);
+}
+.climaflo-home .cf-nav a,
+.climaflo-home .cf-country-menu > summary {
+    color: #e4ecff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+.climaflo-home .cf-nav > a[aria-current="page"],
+.climaflo-home .cf-nav a:hover,
+.climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
+.climaflo-home .cf-country-menu { position: relative; }
+.climaflo-home .cf-country-menu > summary { list-style: none; }
+.climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
+.climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
+.climaflo-home .cf-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: -12px;
+    z-index: 30;
+    display: block;
+    width: 260px;
+    max-width: calc(100vw - 30px);
+    max-height: min(65vh, 480px);
+    padding: 9px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #becde8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(8, 31, 47, .28);
+}
+.climaflo-home .cf-dropdown-status {
+    position: sticky;
+    top: -9px;
+    z-index: 1;
+    margin: -9px -9px 5px;
+    padding: 13px 18px 10px;
+    border-bottom: 1px solid #dce5f5;
+    background: #f3f6fc;
+    color: #3a5680;
+    font-size: 12px;
+    font-weight: 700;
+}
+.climaflo-home .cf-dropdown a {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #29456c;
+    font-size: 13px;
+    text-decoration: none;
+}
+.climaflo-home .cf-dropdown a:hover,
+.climaflo-home .cf-dropdown a:focus-visible {
+    outline: none;
+    background: #edf2ff;
+    color: #294e9d;
+    box-shadow: inset 0 0 0 2px #b8cbed;
+}
+.climaflo-home .cf-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 1 290px;
+    min-width: 190px;
+    gap: 7px;
+}
+.climaflo-home .cf-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.climaflo-home .cf-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(188, 208, 242, .68);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .97);
+    color: #1d3356;
+    font-size: 13px;
+}
+.climaflo-home .cf-search button {
+    padding: 11px 15px;
+    border: 1px solid #7e9fda;
+    border-radius: 8px;
+    background: #2d56a2;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.climaflo-home .cf-search button:hover { background: #23478c; }
+.climaflo-home #search-message {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin: 5px 0 0;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #fff;
+    color: #922828;
+    font-size: 12px;
+}
+.climaflo-home #search-message:empty { display: none; }
+
+/* HOME 02 – Navy / royal-blue hero, with restrained highlights and text depth */
+.climaflo-home .cf-main {
+    flex: 1;
+    width: 100%;
+    max-width: 1860px;
+    margin: 0 auto;
+    padding: 34px clamp(18px, 3vw, 58px) 48px;
+}
+.climaflo-home .cf-hero {
+    position: relative;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    overflow: hidden;
+    margin-bottom: 27px;
+    padding: 30px clamp(24px, 3vw, 48px);
+    border: 1px solid rgba(133, 162, 225, .41);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(91, 128, 214, .27), transparent 36%),
+        linear-gradient(111deg, #0e2346 0%, #183762 65%, #2b528d 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.12);
+}
+/* Text depth: tinted label fill and delicate highlight rather than extra wording. */
+.climaflo-home .cf-eyebrow,
+.climaflo-home .cf-section-label {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(116, 155, 232, .22), rgba(116, 155, 232, .07));
+    color: #d0e1ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-shadow: 0 1px 2px rgba(2, 19, 30, .52);
+}
+.climaflo-home .cf-hero h1 {
+    margin: 0 0 10px;
+    color: #f8faff;
+    font-size: clamp(28px, 2.7vw, 46px);
+    line-height: 1.12;
+    letter-spacing: -1px;
+    /* Thin dark keyline plus a short, defined drop shadow: clear but not theatrical. */
+    -webkit-text-stroke: 0.55px rgba(5, 26, 39, .75);
+    text-shadow: 1px 2px 0 rgba(4, 22, 33, .84), 2px 4px 6px rgba(3, 18, 30, .51);
+}
+.climaflo-home .cf-hero-intro {
+    max-width: 680px;
+    margin: 0;
+    color: #d1dcf1;
+    font-size: 14px;
+    line-height: 1.7;
+}
+/* HOME 03 – Three-column cards. Deep outlines and layered drop shadows. */
+.climaflo-home .cf-layout {
+    display: grid;
+    grid-template-columns: minmax(210px, .94fr) minmax(0, 3.42fr) minmax(230px, 1.03fr);
+    gap: 20px;
+    align-items: stretch;
+}
+.climaflo-home .cf-layout > * { min-width: 0; }
+.climaflo-home .cf-panel,
+.climaflo-home #Map {
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 17px;
+    box-shadow: var(--cf-shadow);
+}
+.climaflo-home .cf-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 26px 21px 23px;
+    color: #f1f5ff;
+    background: linear-gradient(165deg, #1a3764 0%, #172e54 75%, #102542 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.climaflo-home .cf-panel h2 {
+    margin: 0 0 12px;
+    color: #f8faff;
+    font-size: 23px;
+    line-height: 1.2;
+    -webkit-text-stroke: 0.35px rgba(3, 24, 37, .70);
+    text-shadow: 1px 2px 0 rgba(4, 21, 33, .77), 2px 4px 6px rgba(0, 16, 26, .39);
+}
+.climaflo-home .cf-muted {
+    margin: 0 0 23px;
+    color: #d2def0;
+    font-size: 13px;
+    line-height: 1.65;
+}
+/* Left – action tiles with a soft royal-blue accent */
+.climaflo-home .cf-feature-list { display: grid; gap: 11px; }
+.climaflo-home .cf-feature {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 11px;
+    border: 1px solid rgba(177, 198, 235, .35);
+    border-radius: 11px;
+    background: rgba(234, 241, 255, .10);
+    color: #f5f7ff;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.climaflo-home .cf-feature:hover,
+.climaflo-home .cf-feature:focus-visible {
+    transform: translateY(-2px);
+    background: rgba(116, 153, 227, .22);
+    box-shadow: 0 7px 16px rgba(0,0,0,.13);
+}
+.climaflo-home .cf-feature-symbol {
+    display: grid;
+    flex: 0 0 33px;
+    place-items: center;
+    height: 33px;
+    border-radius: 9px;
+    background: #e7eefb;
+    border: 1px solid rgba(132, 164, 218, .55);
+    box-shadow: 0 1px 3px rgba(8, 24, 45, .12);
+    color: #274c91;
+}
+/* Compact vector icons: crisp at small sizes, without glossy effects. */
+.climaflo-home .cf-feature-symbol img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+.climaflo-home .cf-feature span:nth-child(2) { min-width: 0; }
+.climaflo-home .cf-feature strong {
+    display: block;
+    font-size: 12px;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgba(0, 24, 33, .38);
+}
+.climaflo-home .cf-feature small {
+    display: block;
+    margin-top: 4px;
+    color: #cddbf0;
+    font-size: 10px;
+    line-height: 1.4;
+}
+/* Decorative footer, deliberately NOT a map tip */
+.climaflo-home .cf-explore-foot {
+    margin-top: auto;
+    padding-top: 28px;
+    color: #abc0e7;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+    line-height: 1.8;
+}
+.climaflo-home .cf-foot-line {
+    display: block;
+    width: 42px;
+    height: 2px;
+    margin-bottom: 14px;
+    border-radius: 9px;
+    background: #8eaef4;
+}
+
+/* Centre – preserve #Map, #world-map and zoom IDs used by js/map.js */
+.climaflo-home #Map {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    padding: 19px;
+    overflow: hidden;
+    border-color: rgba(106, 137, 191, .40);
+    background: #fff;
+    box-shadow: 0 22px 46px rgba(12, 36, 51, .27), 0 5px 12px rgba(12, 36, 51, .08), inset 0 1px 0 #fff;
+}
+.climaflo-home .cf-map-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+.climaflo-home .cf-map-heading .cf-section-label {
+    margin-bottom: 5px;
+    border-color: rgba(69, 111, 192, .20);
+    background: rgba(71, 113, 197, .11);
+    color: #325caa;
+    text-shadow: none;
+}
+.climaflo-home .map-title {
+    margin: 0;
+    color: #20385f;
+    font-family: inherit;
+    font-size: clamp(20px, 1.6vw, 27px);
+    font-weight: 800;
+    line-height: 1.3;
+    text-align: left;
+    text-transform: none;
+    /* On a white card use a graphite tint, not a dark outline. */
+    -webkit-text-stroke: 0.25px rgba(9, 43, 58, .55);
+    text-shadow: 1px 2px 1px rgba(17, 49, 62, .31);
+}
+/* Zoom control anchor: position relative to the blue map, not the surrounding white card. */
+.climaflo-home .cf-map-viewport {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+.climaflo-home #Map #world-map {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2000 / 1001;
+    overflow: hidden;
+    border: 1px solid rgba(18, 70, 102, .43);
+    border-radius: 10px;
+    background: #3879ad;
+    box-shadow: 0 5px 15px rgba(16, 53, 74, .19);
+}
+.climaflo-home #Map .map-zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.climaflo-home #Map .map-zoom-controls button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid #a7bedf;
+    border-radius: 7px;
+    background: #fff;
+    color: #213e70;
+    font-size: 22px;
+    box-shadow: 0 2px 5px rgba(0,0,0,.13);
+}
+.climaflo-home #Map .map-zoom-controls button:hover:not(:disabled) { background: #e6edff; }
+
+/* Right – live image + headline carousel; inherits the navy/royal theme. */
+.climaflo-home .cf-news-heading {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 9px;
+    margin-bottom: 18px;
+}
+.climaflo-home .cf-news-heading .cf-section-label { margin-bottom: 7px; }
+.climaflo-home .cf-news-heading h2 { margin-bottom: 0; }
+.climaflo-home .cf-news-all {
+    flex-shrink: 0;
+    color: #bad4ff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.climaflo-home .cf-carousel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+.climaflo-home .cf-carousel[hidden],
+.climaflo-home .cf-news-retry[hidden],
+.climaflo-home .cf-news-status[hidden] { display: none !important; }
+.climaflo-home .cf-carousel-content { flex: 1; }
+.climaflo-home .cf-story {
+    padding: 16px 14px;
+    border: 1px solid rgba(145, 176, 230, .34);
+    border-radius: 12px;
+    background: linear-gradient(150deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 14px rgba(4,19,31,.14);
+}
+.climaflo-home .cf-story-tag {
+    display: inline-block;
+    margin: 0;
+    padding: 8px 10px;
+    border: 1px solid rgba(143, 177, 238, .26);
+    border-radius: 7px;
+    background: rgba(105, 148, 230, .18);
+    color: #d4e4ff;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+}
+.climaflo-home .cf-story h3 {
+    margin: 14px 0 11px;
+    color: #f7faff;
+    font-size: 18px;
+    line-height: 1.35;
+    -webkit-text-stroke: .25px rgba(3, 24, 36, .65);
+    text-shadow: 1px 2px 1px rgba(3, 20, 32, .59), 2px 3px 4px rgba(3, 18, 30, .28);
+}
+.climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: 12px; line-height: 1.6; }
+.climaflo-home .cf-story-meta {
+    display: block;
+    margin: 12px 0 15px;
+    color: #bacdea;
+    font-size: 11px;
+    line-height: 1.45;
+}
+.climaflo-home .cf-story-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 11px;
+    border: 1px solid rgba(160, 189, 241, .46);
+    border-radius: 8px;
+    color: #fff;
+    background: rgba(100, 143, 218, .24);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.climaflo-home .cf-story-link:hover { background: rgba(114, 162, 239, .40); }
+.climaflo-home .cf-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+.climaflo-home .cf-carousel-controls button,
+.climaflo-home .cf-news-retry {
+    flex: 0 0 auto;
+    min-width: 33px;
+    height: 36px;
+    padding: 0 10px;
+    border: 1px solid rgba(171, 199, 245, .50);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .10);
+    color: #f8fbff;
+    font-size: 18px;
+    cursor: pointer;
+}
+.climaflo-home .cf-carousel-controls button:hover:not(:disabled),
+.climaflo-home .cf-news-retry:hover { background: rgba(121, 167, 239, .31); }
+.climaflo-home .cf-carousel-controls button:disabled { opacity: .45; cursor: default; }
+.climaflo-home #cf-count { flex: 1; text-align: center; color: #e0eaff; font-size: 12px; }
+.climaflo-home #cf-pause { min-width: 60px; font-size: 12px; }
+.climaflo-home .cf-news-status {
+    padding: 16px 13px;
+    border: 1px solid rgba(171, 199, 245, .27);
+    border-radius: 10px;
+    color: #d7e5fb;
+    font-size: 12px;
+    line-height: 1.6;
+    background: rgba(255, 255, 255, .06);
+}
+.climaflo-home .cf-news-retry { margin-top: 12px; font-size: 12px; }
+.climaflo-home .cf-news-note {
+    margin: 16px 0 0;
+    color: #b1c4e5;
+    font-size: 10px;
+    line-height: 1.5;
+}
+@media (prefers-reduced-motion: reduce) {
+    .climaflo-home .cf-carousel-controls button { transition: none; }
+}
+
+/* Live carousel images: publisher artwork where available, clearly labelled
+   local illustrative photographs otherwise. Keeps the original navy style. */
+.climaflo-home .cf-story { animation: cfStoryEnter .35s ease-out; }
+.climaflo-home .cf-story-photo-link,
+.climaflo-home .cf-directory-photo-link { display: block; text-decoration: none; }
+.climaflo-home .cf-news-image-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid rgba(173,198,239,.35);
+    border-radius: 10px;
+    background: linear-gradient(125deg, #16325b, #365c94);
+    box-shadow: 0 8px 18px rgba(1,15,35,.27);
+}
+.climaflo-home .cf-story .cf-news-image-box { margin-bottom: 14px; }
+.climaflo-home .cf-news-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    animation: cfImageDrift 7.5s ease-out both;
+}
+.climaflo-home .cf-story-photo-link:hover .cf-news-image,
+.climaflo-home .cf-directory-photo-link:hover .cf-news-image { filter: brightness(1.09); }
+.climaflo-home .cf-image-credit {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    max-width: calc(100% - 14px);
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: rgba(8, 26, 50, .84);
+    color: #eef4ff;
+    font-size: 9px;
+    line-height: 1.2;
+}
+.climaflo-home .cf-story-title-link { color: inherit; text-decoration: none; }
+.climaflo-home .cf-story-title-link:hover { color: #d7e5ff; text-decoration: underline; }
+@keyframes cfStoryEnter { from {opacity: .3; transform: translateY(5px);} to {opacity:1; transform:translateY(0);} }
+@keyframes cfImageDrift { from { transform: scale(1.025); } to { transform: scale(1.09); } }
+
+/* News page starter — both pages share /api/climate-news and article IDs. */
+.cf-news-page .cf-news-page-main { max-width: 1410px; }
+.cf-news-page .cf-news-page-hero {
+    margin: 0 0 22px;
+    padding: clamp(22px, 3vw, 42px);
+    border: 1px solid rgba(173,198,239,.32);
+    border-radius: 17px;
+    background: linear-gradient(115deg, #102542, #1d3c72 74%, #2d528f);
+    box-shadow: 0 20px 38px rgba(6,22,42,.3);
+}
+.cf-news-page .cf-news-page-hero h1 { margin: 0 0 12px; color: #fff; font-size: clamp(27px,3vw,43px); text-shadow: 1px 3px 5px rgba(0,0,0,.48); }
+.cf-news-page .cf-news-page-hero p { max-width: 680px; color: #dfebfc; line-height:1.6; }
+.cf-news-page #cf-news-page-updated { display: inline-block; margin-top: 12px; color: #bcd2f9; font-size: 12px; }
+.cf-news-page .cf-news-selected,
+.cf-news-page .cf-directory {
+    margin-bottom: 24px;
+    padding: clamp(16px, 2vw, 28px);
+    border: 1px solid rgba(173,198,239,.4);
+    border-radius: 17px;
+    color: #f8faff;
+    background: linear-gradient(155deg, #1a3764, #12294a);
+    box-shadow: 0 16px 30px rgba(6,22,42,.28);
+}
+.cf-news-page .cf-news-selected { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 24px; align-items: start; }
+.cf-news-page .cf-news-selected[hidden] { display: none !important; }
+.cf-news-page .cf-news-selected .cf-news-image-box { min-height: 220px; }
+.cf-news-page .cf-selected-text { min-width:0; }
+.cf-news-page .cf-selected-text h2 { margin: 13px 0; font-size: clamp(22px,2.4vw,31px); line-height:1.28; }
+.cf-news-page .cf-selected-text time,
+.cf-news-page .cf-directory-card time { display:block; margin:8px 0 12px; color:#bcd0ec; font-size:12px; }
+.cf-news-page .cf-selected-text p { line-height:1.6; color:#e1e8f6; }
+.cf-news-page .cf-selected-text .cf-page-editorial-note { margin-top:18px; color:#bdd0ed; font-size:12px; }
+.cf-news-page .cf-page-tag { display:inline-block; margin-top:13px; color:#c4dcff; font-size:10px; letter-spacing:.08em; font-weight:800; text-transform:uppercase; }
+.cf-news-page .cf-page-publisher-link { display:inline-flex; margin-top:6px; padding:10px 13px; border:1px solid #84a7e7; border-radius:8px; color:#fff; background:#365c9d; font-weight:700; font-size:13px; text-decoration:none; }
+.cf-news-page .cf-page-publisher-link:hover { background:#426cb4; }
+.cf-news-page .cf-directory-heading { display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+.cf-news-page .cf-directory-heading h2 { margin:0; color:#fff; font-size:25px; }
+.cf-news-page .cf-directory-heading p { margin:0; color:#cbdaef; font-size:13px; }
+.cf-news-page .cf-news-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.cf-news-page .cf-directory-card { padding:13px; border:1px solid rgba(165,190,236,.35); border-radius:13px; background:rgba(255,255,255,.055); }
+.cf-news-page .cf-directory-card .cf-news-image-box { aspect-ratio: 16 / 9; }
+.cf-news-page .cf-directory-card h3 { margin:9px 0; font-size:16px; line-height:1.4; text-shadow: 1px 2px 3px rgba(0,0,0,.4); }
+.cf-news-page .cf-directory-card h3 a { color:#fff; text-decoration:none; }
+.cf-news-page .cf-directory-card h3 a:hover { text-decoration:underline; }
+.cf-news-page .cf-directory-card p { margin:0; font-size:12px; color:#d5e0f0; line-height:1.6; }
+.cf-news-page #cf-page-news-status { color:#dae7fc; }
+.cf-news-page #cf-page-news-retry { padding:10px 14px; margin-bottom:15px; border:1px solid #99b5e8; border-radius:8px; background:#284b85; color:#fff; cursor:pointer; }
+.cf-news-page #cf-page-news-retry[hidden] { display:none; }
+.cf-news-page .cf-news-missing { margin:0; line-height:1.6; }
+@media (max-width:850px) {
+    .cf-news-page .cf-news-list { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .cf-news-page .cf-news-selected { grid-template-columns:1fr; }
+}
+@media (max-width:560px) {
+    .cf-news-page .cf-news-list { grid-template-columns:1fr; }
+    .cf-news-page .cf-news-selected .cf-news-image-box { min-height:unset; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .climaflo-home .cf-story, .climaflo-home .cf-news-image { animation:none !important; }
+}
+
+/* HOME 04 – Footer matches navy header exactly */
+.climaflo-home #contact.cf-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 23px clamp(20px, 3vw, 54px);
+    border-top: 1px solid rgba(153, 180, 231, .35);
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #dae6f8;
+    font-size: 12px;
+    text-align: left;
+    box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
+}
+/* Wide ClimaFlo logo replaces the old footer wordmark text. */
+.climaflo-home .cf-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+.climaflo-home .cf-footer-logo-img {
+    display: block;
+    width: 236px;
+    height: 72px;
+    object-fit: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .14));
+}
+.climaflo-home .cf-footer-credit {
+    color: #e0e9fa;
+    font-size: 12px;
+}
+.climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
+.climaflo-home .cf-footer a:hover { color: var(--cf-accent); text-decoration: underline; }
+
+/* Responsive: preserve a useful map on tablets and mobiles */
+@media (max-width: 1250px) {
+    .climaflo-home .cf-header { flex-wrap: wrap; justify-content: center; }
+    .climaflo-home .cf-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-areas: 'map map' 'explore news';
+    }
+    .climaflo-home #Map { grid-area: map; }
+    .climaflo-home .cf-explore { grid-area: explore; }
+    .climaflo-home .cf-news { grid-area: news; }
+
+}
+/* Keep the long country list within a narrow phone screen. */
+@media (max-width: 680px) {
+    .climaflo-home .cf-country-menu .cf-dropdown {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 680px) {
+    .climaflo-home .cf-header { align-items: stretch; padding: 15px; gap: 15px; }
+    .climaflo-home .cf-logo { justify-content: center; }
+    .climaflo-home .cf-nav { width: 100%; gap: 10px 16px; }
+    .climaflo-home .cf-search { flex: 1 1 100%; }
+    .climaflo-home .cf-main { padding: 20px 12px 30px; }
+    .climaflo-home .cf-hero { padding: 22px 19px; }
+    .climaflo-home .cf-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'map' 'explore' 'news';
+        gap: 17px;
+    }
+    .climaflo-home .cf-panel { padding: 22px; }
+    .climaflo-home #Map { padding: 12px; }
+    .climaflo-home #Map .map-zoom-controls { top: 8px; right: 8px; gap: 4px; }
+    .climaflo-home #Map .map-zoom-controls button { width: 28px; height: 28px; font-size: 19px; }
+    .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
+    .climaflo-home .cf-footer-brand { justify-content: center; }
+    .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }
+    .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .climaflo-home .cf-feature { transition: none; }
 }
 
 
