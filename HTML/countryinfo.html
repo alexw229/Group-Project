@@ -8,37 +8,33 @@
 	<title>Country Info</title>
 	<link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
+<body class="climaflo-home climaflo-country-page">
 
 
-	<header>
-		<form role="search" action="#" method="get">
-			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
+	<header class="cf-header">
+		<a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+			<img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
+		</a>
+		<nav class="cf-nav" aria-label="Main navigation">
+			<a href="Mainpage.html">Home</a>
+			<details class="cf-country-menu">
+				<summary>Countries</summary>
+				<div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+					<p class="cf-dropdown-status" role="status">Loading countries...</p>
+				</div>
+			</details>
+			<a href="Rank.html">Rankings</a>
+			<a href="VisualComparisions.html">Comparisons</a>
+			<a href="newspage.html">News</a>
+			<a href="Aboutus.html">About us</a>
+		</nav>
+		<form class="cf-search" role="search" action="#" method="get">
+			<label class="cf-visually-hidden" for="site-search">Search for a country</label>
+			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
 			<datalist id="country-suggestions"></datalist>
 			<button type="submit">Search</button>
-			<p id="search-message" role="status"></p>
+			<p id="search-message" role="status" aria-live="polite"></p>
 		</form>
-
-		<details>
-			<summary>Navigation</summary>
-			<nav aria-label="Main navigation">
-				<a href="Mainpage.html">Home</a>
-				<a href="Rank.html">Ranking Page</a>
-					<details>
-						
-						<summary>Countries</summary>
-                    	<nav aria-label="Country navigation">
-						<a href="countryinfo.html?code=br">Brazil</a>
-						<a href="countryinfo.html?code=jp">Japan</a>
-						<a href="countryinfo.html?code=ca">Canada</a>
-                    	</nav>
-					</details>
-				<a href="newspage.html">News</a>
-				<a href="VisualComparisions.html">Visual Comparisions</a>
-                <a href="Aboutus.html">About Us</a>
-			</nav>
-		</details>
 	</header>
 
 
@@ -49,32 +45,100 @@
 	<main id="CountryInfoPage">
 		<h1 id="country-name">Country Info</h1>
 		<section id="CountryInfo">
-			<h2>Capital</h2>
-			<p id="country-capital"></p>
-			<h2>Region</h2>
-			<p id="country-region"></p>
-			<h2>Climate rating</h2>
-			<p>Scores compare countries' CO₂ emissions per person; higher scores indicate lower emissions.</p>
-			<p id="country-climate"></p>
-			<p id="climate-year"></p>
-			<h2>Emissions</h2>
-			<p id="emissions-year"></p>
-			<dl>
-				<dt>CO₂ per person</dt>
-				<dd id="emissions-per-capita"></dd>
-				<dt>Total CO₂</dt>
-				<dd id="emissions-total"></dd>
-				<dt>Land-use CO₂</dt>
-				<dd id="emissions-land-use"></dd>
-			</dl>
-			<h2>Energy</h2>
-			<p id="energy-year"></p>
-			<dl>
-				<dt>Primary energy</dt>
-				<dd id="primary-energy"></dd>
-				<dt>Renewable share</dt>
-				<dd id="renewable-share"></dd>
-			</dl>
+			<aside class="country-summary">
+				<div class="country-map-card">
+					<div id="country-map-placeholder" aria-hidden="true"></div>
+				</div>
+				<section class="key-points-card">
+					<dl>
+						<div>
+							<dt>Capital</dt>
+							<dd id="country-capital">Not available</dd>
+						</div>
+						<div>
+							<dt>Region</dt>
+							<dd id="country-region">Not available</dd>
+						</div>
+						<div>
+							<dt>Population</dt>
+							<dd id="country-population">Not available</dd>
+						</div>
+					</dl>
+				</section>
+			</aside>
+
+			<div class="country-topic-grid">
+				<section class="country-topic-card climate-card" aria-labelledby="climate-title">
+					<h2 id="climate-title">Emissions</h2>
+					<div class="emissions-year-control">
+						<label for="emissions-year-select">View emissions data for</label>
+						<select id="emissions-year-select" aria-label="Select emissions data year">
+							<option value="">No data available</option>
+						</select>
+						<p class="topic-year" id="emissions-year">No emissions data available</p>
+					</div>
+					<dl>
+						<div>
+							<dt>Total CO2</dt>
+							<dd id="emissions-total">Not available</dd>
+						</div>
+						<div>
+							<dt>Land-use CO2</dt>
+							<dd id="emissions-land-use">Not available</dd>
+						</div>
+						<div>
+							<dt>CO2 per person</dt>
+							<dd id="emissions-per-capita">Not available</dd>
+						</div>
+					</dl>
+					<h3 class="country-chart-heading">Total CO2 history</h3>
+					<p class="topic-description">Line graph showing total CO2 emissions annually in million tonnes.</p>
+					<div class="country-chart-wrap">
+						<canvas id="CountryTotalCO2Chart" aria-label="Line chart showing total CO2 emissions by year" role="img"></canvas>
+					</div>
+					<h3 class="country-chart-heading">Land-use CO2 history</h3>
+					<p class="topic-description">Line graph showing annual CO2 emissions from land use in million tonnes.</p>
+					<div class="country-chart-wrap">
+						<canvas id="CountryLandUseCO2Chart" aria-label="Line chart showing land-use CO2 emissions by year" role="img"></canvas>
+					</div>
+					<h3 class="country-chart-heading">CO2 per person history</h3>
+					<p class="topic-description">Line graph showing tonnes of CO2 emitted per person annually.</p>
+					<div class="country-chart-wrap">
+						<canvas id="CountryCO2Chart" aria-label="Line chart showing CO2 emissions per person by year" role="img"></canvas>
+					</div>
+				</section>
+
+				<section class="country-topic-card energy-card" aria-labelledby="energy-title">
+					<h2 id="energy-title">Energy</h2>
+					<div class="energy-year-control">
+						<label for="energy-year-select">View energy data for</label>
+						<select id="energy-year-select" aria-label="Select energy data year">
+							<option value="">No data available</option>
+						</select>
+						<p class="topic-year" id="energy-year">No energy data available</p>
+					</div>
+					<dl>
+						<div>
+							<dt>Primary energy</dt>
+							<dd id="primary-energy">Not available</dd>
+						</div>
+						<div>
+							<dt>Renewable share</dt>
+							<dd id="renewable-share">Not available</dd>
+						</div>
+					</dl>
+					<h3 class="country-chart-heading">Primary energy history</h3>
+					<p class="topic-description">Line graph showing primary energy consumption annually in TWh.</p>
+					<div class="country-chart-wrap energy-chart-wrap">
+						<canvas id="CountryPrimaryEnergyChart" aria-label="Line chart showing primary energy consumption by year" role="img"></canvas>
+					</div>
+					<h3 class="country-chart-heading">Primary energy consumption &amp; renewable share</h3>
+					<p class="topic-description">Primary energy in TWh compared with renewable share percentage.</p>
+					<div class="country-chart-wrap energy-chart-wrap">
+						<canvas id="CountryRenewableEnergyChart" aria-label="Mixed chart showing primary energy consumption and renewable share by year" role="img"></canvas>
+					</div>
+				</section>
+			</div>
 		</section>
 	</main>
 
@@ -85,18 +149,23 @@
 
 
 
-	<footer id="contact">
-		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a></p>
-		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-		<p> <b>Scoial Links</b></p>
-		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 
-		 <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!" width="30" height="30"></a>
-		 <p>&copy; ClimaFlo</p>
+	<footer id="contact" class="cf-footer">
+		<div class="cf-footer-brand">
+			<img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+			<span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+		</div>
+		<div class="cf-footer-links">
+			<a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+			<a href="Aboutus.html">About us</a>
+			<a href="newspage.html">News</a>
+		</div>
 	</footer>
 	<script src="../js/climate-data.js"></script>
 	<script src="../js/data.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
 	<script src="../js/countryinfo.js"></script>
+	<script src="../js/country-co2-chart.js"></script>
+	<script src="../js/country-energy-chart.js"></script>
 	<script src="../js/search.js"></script>
 </body>
 </html>

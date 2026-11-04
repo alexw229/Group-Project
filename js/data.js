@@ -72,7 +72,9 @@ async function getEmissionHistory(countryCode) {
 	return (recordsByTableAndCountry.emission.get(country.iso_code) || [])
 		.map(record => ({
 			recordedYear: Number(record.recorded_year),
-			co2Total: record.co2_total == null ? null : Number(record.co2_total)
+			co2Total: record.co2_total == null ? null : Number(record.co2_total),
+			co2PerCapita: record.co2_per_capita == null ? null : Number(record.co2_per_capita),
+			landUseCo2: record.land_use_co2 == null ? null : Number(record.land_use_co2)
 		}))
 		.sort((a, b) => a.recordedYear - b.recordedYear);
 }
@@ -116,5 +118,3 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
-
-
