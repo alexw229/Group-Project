@@ -8,31 +8,27 @@
 </head>
 <body>
 	<header>
-		<form role="search" action="#" method="get">
-			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
-			<datalist id="country-suggestions"></datalist>
-			<button type="submit">Search</button>
-			<p id="search-message" role="status"></p>
-		</form>
-		<details>
-			<summary>Navigation</summary>
-			<nav aria-label="Main navigation">
-				<a href="Mainpage.html">Home</a>
-				<a href="Rank.html">Ranking Page</a>
-					<details>
-						<summary>Countries</summary>
-                    	<nav aria-label="Country navigation">
-						<a href="countryinfo.html?code=br">Brazil</a>
-						<a href="countryinfo.html?code=jp">Japan</a>
-						<a href="countryinfo.html?code=ca">Canada</a>
-                    	</nav>
-					</details>
-				<a href="newspage.html">News</a>
-				<a href="VisualComparisions.html">Visual Comparisions</a>
-                <a href="Aboutus.html">About Us</a>
-			</nav>
-		</details>
+
+    	<a href="Mainpage.html" class="logo">
+        	ClimaFlo
+    	</a>
+
+    	<nav>
+        	<a href="Mainpage.html">Home</a>
+        	<a href="Rank.html">Rankings</a>
+        	<a href="newspage.html">News</a>
+        	<a href="VisualComparisions.html">Comparisons</a>
+        	<a href="Aboutus.html">About</a>
+    	</nav>
+
+    	<form role="search">
+        	<input
+            	type="search"
+            	placeholder="Search countries..."
+        	>
+        	<button type="submit">Search</button>
+    	</form>
+
 	</header>
 
 
