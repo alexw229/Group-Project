@@ -59,14 +59,16 @@ header nav {
     padding: 24px;
     border: 1px solid gold;
     border-radius: 6px;
-    background: linear-gradient(145deg, black);
+    background: grey;
     box-shadow:
         8px 8px 18px rgba(0, 0, 0, 0.28),
         -3px -3px 8px rgba(255, 255, 255, 0.75),
         inset 1px 1px 0 rgba(255, 255, 255, 0.85),
         inset -1px -1px 0 rgba(0, 0, 0, 0.08);
-    animation-name: fadeInRight;
+         animation: fadeInRight linear both;
     animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+    
     
 	
 }
@@ -88,22 +90,14 @@ header nav {
 
 @keyframes fadeInRight {
   0% {
+    scale: 0.9;
     opacity: 0;
-    transform: translateX(-100px);
+    
   }
   100% {
+    scale: 0.9;
     opacity: 1;
-    transform: translateX(0);
-  }
-}
-@keyframes fadeInLeft {
-  0% {
-    opacity: 0;
-    transform: translateX(+100px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
+    
   }
 }
 
