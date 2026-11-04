@@ -12,7 +12,8 @@ const countriesByIsoCode = new Map();
 const recordsByTableAndCountry = {
 	climate: new Map(),
 	emission: new Map(),
-	energy: new Map()
+	energy: new Map(),
+	population: new Map()
 };
 
 for (const country of countryRecords) {
@@ -28,8 +29,10 @@ for (const tableName of Object.keys(recordsByTableAndCountry)) {
 	}
 }
 
-function latestRecord(tableName, countryIsoCode) {
-	const records = recordsByTableAndCountry[tableName].get(countryIsoCode) || [];
+// With requiredField, years where that value is missing are skipped.
+function latestRecord(tableName, countryIsoCode, requiredField) {
+	const records = (recordsByTableAndCountry[tableName].get(countryIsoCode) || [])
+		.filter(record => !requiredField || record[requiredField] != null);
 	return records.reduce((latest, record) => (
 		!latest || record.recorded_year > latest.recorded_year ? record : latest
 	), null);
@@ -47,7 +50,8 @@ async function getCountry(countryCode) {
 		region: country.region,
 		climate: latestRecord("climate", country.iso_code),
 		emission: latestRecord("emission", country.iso_code),
-		energy: latestRecord("energy", country.iso_code)
+		energy: latestRecord("energy", country.iso_code),
+		population: latestRecord("population", country.iso_code, "population")
 	};
 }
 
