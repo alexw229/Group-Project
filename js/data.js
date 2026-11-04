@@ -60,6 +60,33 @@ async function getCountryList() {
 		.sort((a, b) => a.countryName.localeCompare(b.countryName));
 }
 
+async function getEmissionHistory(countryCode) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	if (!country) return null;
+
+	return (recordsByTableAndCountry.emission.get(country.iso_code) || [])
+		.map(record => ({
+			recordedYear: Number(record.recorded_year),
+			co2Total: record.co2_total == null ? null : Number(record.co2_total)
+		}))
+		.sort((a, b) => a.recordedYear - b.recordedYear);
+}
+
+async function getEnergyHistory(countryCode) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	if (!country) return null;
+
+	return (recordsByTableAndCountry.energy.get(country.iso_code) || [])
+		.map(record => ({
+			recordedYear: Number(record.recorded_year),
+			primaryEnergy: record.primary_energy == null ? null : Number(record.primary_energy),
+			renewableShare: record.renewable_share == null ? null : Number(record.renewable_share)
+		}))
+		.sort((a, b) => a.recordedYear - b.recordedYear);
+}
+
 function getRankingYears() {
 	return [...new Set((window.CLIMATE_DATA.climate || []).map(record => record.recorded_year))]
 		.sort((a, b) => b - a);
@@ -85,3 +112,5 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
+
+
