@@ -79,18 +79,28 @@ async function init() {
 		const defaultText = "Select up to four countries to compare their emissions and energy.";
 		message.textContent = defaultText;
 
+		function showSelectionStatus() {
+			const { errors } = getSelection(countries);
+			message.textContent = errors.length ? errors.join(" ") : defaultText;
+		}
+
 		async function refresh() {
+			const { selected, errors } = getSelection(countries);
+			message.textContent = errors.length ? errors.join(" ") : defaultText;
+			if (errors.length) return;
+
 			try {
-				const { selected, errors } = getSelection(countries);
 				await Promise.all(charts.map((chart, i) => updateChart(chart, chartSettings[i], selected)));
-				message.textContent = errors.length ? errors.join(" ") : defaultText;
 			} catch (error) {
 				console.error("Couldn't update country comparisons:", error);
 				message.textContent = "Couldn't update the comparisons.";
 			}
 		}
 
-		inputs.forEach(input => input.addEventListener("input", refresh));
+		inputs.forEach(input => {
+			input.addEventListener("input", showSelectionStatus);
+			input.addEventListener("change", refresh);
+		});
 	} catch (error) {
 		console.error("Couldn't initialise country comparisons:", error);
 		message.textContent = "The comparisons are unavailable.";
