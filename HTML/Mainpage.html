@@ -1,72 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
-<!--
-STARTUP ONLY
-- Script and map paths now match the JS and ASSETS folder names.
-- This allows the original features to load; other issues are left for manual testing.
--->
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Main Page</title>
-	<link rel="stylesheet" href="../CSS/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d42">
+    <title>ClimaFlo | Explore Climate Data</title>
+    <link rel="stylesheet" href="../CSS/style.css">
 </head>
-<body>
-	<header>
-		<form role="search" action="#" method="get">
-			<label for="site-search">Search</label>
-			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions">
-			<datalist id="country-suggestions"></datalist>
-			<button type="submit">Search</button>
-			<p id="search-message" role="status"></p>
-		</form>
-		<details>
-			<summary>Navigation</summary>
-			<nav aria-label="Main navigation">
-				<a href="Mainpage.html">Home</a>
-				<a href="Rank.html">Ranking Page</a>
-					<details>
-						<summary>Countries</summary>
-                    	<nav aria-label="Country navigation">
-						<a href="countryinfo.html?code=br">Brazil</a>
-						<a href="countryinfo.html?code=jp">Japan</a>
-						<a href="countryinfo.html?code=ca">Canada</a>
-                    	</nav>
-					</details>
-				<a href="newspage.html">News</a>
-                <a href="Aboutus.html">About Us</a>
-			</nav>
-		</details>
-	</header>
+<body class="climaflo-home">
+    <!-- HOME 01: Full-width navigation, with the existing country search retained. -->
+    <header class="cf-header">
+        <!-- LOGO PLACEHOLDER: Replace the span with an <img> when your group logo is ready. -->
+        <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+            <span class="cf-logo-placeholder" aria-hidden="true">Logo image</span>
+        </a>
 
-	<main id="MainPage">
-		<div id="Map">
-            <h1 class="map-title">Select country you would like to view</h1>
-            <!-- Map zoom addition:
-            - Buttons stay in the corner while the country shapes change size.
-            - There were no zoom controls in the original code. -->
-            <div class="map-zoom-controls" role="group" aria-label="Map zoom">
-                <button type="button" id="map-zoom-in" aria-label="Zoom in on map" title="Zoom in" disabled>+</button>
-                <button type="button" id="map-zoom-out" aria-label="Zoom out of map" title="Zoom out" disabled>−</button>
+        <nav class="cf-nav" aria-label="Main navigation">
+            <a href="Mainpage.html" aria-current="page">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <div class="cf-dropdown">
+                    <a href="countryinfo.html?code=br">Brazil</a>
+                    <a href="countryinfo.html?code=jp">Japan</a>
+                    <a href="countryinfo.html?code=ca">Canada</a>
+                </div>
+            </details>
+            <a href="Rank.html">Rankings</a>
+            <a href="newspage.html">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+
+        <form class="cf-search" role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
+
+    <main id="MainPage" class="cf-main">
+        <!-- HOME 02: Navy hero introduces the interactive explorer. -->
+        <section class="cf-hero" aria-labelledby="cf-hero-title">
+            <div>
+                <p class="cf-eyebrow">DISCOVER OUR PLANET</p>
+                <h1 id="cf-hero-title">Explore global climate data.</h1>
+                <p class="cf-hero-intro">Select a country on the map, explore energy and emissions information, and compare how countries are changing.</p>
             </div>
-			<object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
-				<p>Map unavailable. Use the country links in the navigation instead.</p>
-			</object>
-		</div>
-	</main>
+        </section>
 
-	<footer id="contact">
-		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a></p>
-		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-		<p> <b>Scoial Links</b></p>
-		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 
-		 <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!" width="30" height="30"></a>
-		 <p>&copy; ClimaFlo</p>
-	</footer>
-	<script src="../js/climate-data.js"></script>
-	<script src="../js/data.js"></script>
-	<script src="../js/map.js"></script>
-	<script src="../js/search.js"></script>
+        <!-- HOME 03: Left insights | existing interactive map | live climate-news carousel. -->
+        <div class="cf-layout">
+            <aside class="cf-panel cf-explore" aria-labelledby="cf-explore-title">
+                <p class="cf-section-label">GET STARTED</p>
+                <h2 id="cf-explore-title">Explore ClimaFlo</h2>
+                <p class="cf-muted">Find your way around the climate and energy information in this project.</p>
+                <div class="cf-feature-list">
+                    <a class="cf-feature" href="Rank.html">
+                        <span class="cf-feature-symbol" aria-hidden="true">↗</span>
+                        <span><strong>Country rankings</strong><small>Compare country results</small></span>
+                    </a>
+                    <a class="cf-feature" href="countryinfo.html?code=br">
+                        <span class="cf-feature-symbol" aria-hidden="true">◎</span>
+                        <span><strong>Country information</strong><small>Explore individual profiles</small></span>
+                    </a>
+                    <a class="cf-feature" href="newspage.html">
+                        <span class="cf-feature-symbol" aria-hidden="true">◉</span>
+                        <span><strong>Climate stories</strong><small>Discover the news section</small></span>
+                    </a>
+                </div>
+                <div class="cf-explore-foot" aria-hidden="true">
+                    <span class="cf-foot-line"></span>
+                    <span>CLIMATE · ENERGY · EMISSIONS</span>
+                </div>
+            </aside>
+
+            <section id="Map" aria-labelledby="cf-map-title">
+                <div class="cf-map-heading">
+                    <div>
+                        <p class="cf-section-label">INTERACTIVE EXPLORER</p>
+                        <h2 id="cf-map-title" class="map-title">Select a country</h2>
+                    </div>
+                </div>
+                <!-- The controls and map share one positioning container so zoom stays in the map's top-right corner. -->
+                <div class="cf-map-viewport">
+                    <object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
+                        <p>Map unavailable. Use the country links in the navigation instead.</p>
+                    </object>
+                    <!-- Keep these IDs unchanged: js/map.js uses them for zoom. -->
+                    <div class="map-zoom-controls" role="group" aria-label="Map zoom">
+                        <button type="button" id="map-zoom-in" aria-label="Zoom in on map" title="Zoom in" disabled>+</button>
+                        <button type="button" id="map-zoom-out" aria-label="Zoom out of map" title="Zoom out" disabled>−</button>
+                    </div>
+                </div>
+            </section>
+
+            <aside class="cf-panel cf-news" aria-labelledby="cf-news-title">
+                <div class="cf-news-heading">
+                    <div>
+                        <p class="cf-section-label">LIVE CLIMATE HEADLINES</p>
+                        <h2 id="cf-news-title">Climate news</h2>
+                    </div>
+                    <a class="cf-news-all" href="newspage.html">View all</a>
+                </div>
+
+                <!-- News articles are loaded from the local /api/climate-news endpoint.
+                     Text-only until our group decides to add images. -->
+                <div class="cf-news-status" id="cf-news-status" role="status" aria-live="polite">
+                    Checking the latest climate headlines…
+                </div>
+                <div class="cf-carousel" id="cf-carousel" aria-label="Latest climate news" aria-roledescription="carousel" hidden>
+                    <div class="cf-carousel-content" id="cf-carousel-content" aria-live="off">
+                        <!-- newsbar.js adds one article at a time here -->
+                    </div>
+                    <div class="cf-carousel-controls" role="group" aria-label="News carousel controls">
+                        <button type="button" id="cf-prev" aria-label="Previous news story" title="Previous story">‹</button>
+                        <span id="cf-count" aria-live="off">1 / 1</span>
+                        <button type="button" id="cf-next" aria-label="Next news story" title="Next story">›</button>
+                        <button type="button" id="cf-pause" aria-label="Pause automatic rotation">Pause</button>
+                    </div>
+                </div>
+                <p class="cf-news-note" id="cf-news-note">Headlines refresh every 15 minutes · Articles open on their publisher's site.</p>
+                <button type="button" id="cf-retry" class="cf-news-retry" hidden>Try again</button>
+            </aside>
+        </div>
+    </main>
+
+    <!-- HOME 05: Navy footer matches the navigation header. -->
+    <footer id="contact" class="cf-footer">
+        <span>© ClimaFlo · Group 8 · University project</span>
+        <div class="cf-footer-links">
+            <a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+            <a href="Aboutus.html">About us</a>
+            <a href="newspage.html">News</a>
+        </div>
+    </footer>
+
+    <!-- Keep the same script order so the original search/map behaviour works. -->
+    <script src="../js/climate-data.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/map.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/newsbar.js" defer></script>
 </body>
 </html>
