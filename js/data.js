@@ -12,7 +12,8 @@ const countriesByIsoCode = new Map();
 const recordsByTableAndCountry = {
 	climate: new Map(),
 	emission: new Map(),
-	energy: new Map()
+	energy: new Map(),
+	population: new Map()
 };
 
 for (const country of countryRecords) {
@@ -28,8 +29,10 @@ for (const tableName of Object.keys(recordsByTableAndCountry)) {
 	}
 }
 
-function latestRecord(tableName, countryIsoCode) {
-	const records = recordsByTableAndCountry[tableName].get(countryIsoCode) || [];
+// With requiredField, years where that value is missing are skipped.
+function latestRecord(tableName, countryIsoCode, requiredField) {
+	const records = (recordsByTableAndCountry[tableName].get(countryIsoCode) || [])
+		.filter(record => !requiredField || record[requiredField] != null);
 	return records.reduce((latest, record) => (
 		!latest || record.recorded_year > latest.recorded_year ? record : latest
 	), null);
@@ -47,7 +50,8 @@ async function getCountry(countryCode) {
 		region: country.region,
 		climate: latestRecord("climate", country.iso_code),
 		emission: latestRecord("emission", country.iso_code),
-		energy: latestRecord("energy", country.iso_code)
+		energy: latestRecord("energy", country.iso_code),
+		population: latestRecord("population", country.iso_code, "population")
 	};
 }
 
@@ -58,6 +62,33 @@ async function getCountryList() {
 			countryName: country.name
 		}))
 		.sort((a, b) => a.countryName.localeCompare(b.countryName));
+}
+
+async function getEmissionHistory(countryCode) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	if (!country) return null;
+
+	return (recordsByTableAndCountry.emission.get(country.iso_code) || [])
+		.map(record => ({
+			recordedYear: Number(record.recorded_year),
+			co2Total: record.co2_total == null ? null : Number(record.co2_total)
+		}))
+		.sort((a, b) => a.recordedYear - b.recordedYear);
+}
+
+async function getEnergyHistory(countryCode) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	if (!country) return null;
+
+	return (recordsByTableAndCountry.energy.get(country.iso_code) || [])
+		.map(record => ({
+			recordedYear: Number(record.recorded_year),
+			primaryEnergy: record.primary_energy == null ? null : Number(record.primary_energy),
+			renewableShare: record.renewable_share == null ? null : Number(record.renewable_share)
+		}))
+		.sort((a, b) => a.recordedYear - b.recordedYear);
 }
 
 function getRankingYears() {
@@ -85,3 +116,5 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
+
+
