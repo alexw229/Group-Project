@@ -75,6 +75,23 @@ function startMap() {
         moveTooltip(event);
     }
 
+    // Information shown when hovering over a country.
+    function formatCountrySummary(countryName, country) {
+        const region = country?.region || "Not available";
+        const score = country?.climate
+            ? `${country.climate.score}/100`
+            : "Not available";
+        const population = country?.population
+            ? country.population.population.toLocaleString("en-GB")
+            : "Not available";
+
+        return `${countryName}\n` +
+            `Region: ${region}\n` +
+            `CO₂ emission score: ${score}\n` +
+            `Population: ${population}\n` +
+            `Click to view climate information`;
+    }
+
     function setupMap() {
         hideTooltip();
 
@@ -150,11 +167,10 @@ function startMap() {
             });
 
             // Show and move the black tooltip when hovering.
-            // Information shown when hovering over a country.
-			const countrySummary =
-				`${countryName}\n` +
-				`Country code: ${code.toUpperCase()}\n` +
-				`Click to view climate information`;
+            let countrySummary = formatCountrySummary(countryName, null);
+            getCountry(code).then(country => {
+                countrySummary = formatCountrySummary(countryName, country);
+            });
 
 			path.addEventListener("mouseenter", event => {
 				showTooltip(event, countrySummary);

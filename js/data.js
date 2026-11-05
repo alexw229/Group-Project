@@ -12,7 +12,8 @@ const countriesByIsoCode = new Map();
 const recordsByTableAndCountry = {
 	climate: new Map(),
 	emission: new Map(),
-	energy: new Map()
+	energy: new Map(),
+	population: new Map()
 };
 
 for (const country of countryRecords) {
@@ -28,8 +29,10 @@ for (const tableName of Object.keys(recordsByTableAndCountry)) {
 	}
 }
 
-function latestRecord(tableName, countryIsoCode) {
-	const records = recordsByTableAndCountry[tableName].get(countryIsoCode) || [];
+// With requiredField, years where that value is missing are skipped.
+function latestRecord(tableName, countryIsoCode, requiredField) {
+	const records = (recordsByTableAndCountry[tableName].get(countryIsoCode) || [])
+		.filter(record => !requiredField || record[requiredField] != null);
 	return records.reduce((latest, record) => (
 		!latest || record.recorded_year > latest.recorded_year ? record : latest
 	), null);
@@ -47,7 +50,8 @@ async function getCountry(countryCode) {
 		region: country.region,
 		climate: latestRecord("climate", country.iso_code),
 		emission: latestRecord("emission", country.iso_code),
-		energy: latestRecord("energy", country.iso_code)
+		energy: latestRecord("energy", country.iso_code),
+		population: latestRecord("population", country.iso_code, "population")
 	};
 }
 
@@ -68,7 +72,9 @@ async function getEmissionHistory(countryCode) {
 	return (recordsByTableAndCountry.emission.get(country.iso_code) || [])
 		.map(record => ({
 			recordedYear: Number(record.recorded_year),
-			co2Total: record.co2_total == null ? null : Number(record.co2_total)
+			co2Total: record.co2_total == null ? null : Number(record.co2_total),
+			co2PerCapita: record.co2_per_capita == null ? null : Number(record.co2_per_capita),
+			landUseCo2: record.land_use_co2 == null ? null : Number(record.land_use_co2)
 		}))
 		.sort((a, b) => a.recordedYear - b.recordedYear);
 }
@@ -112,5 +118,3 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
-
-
