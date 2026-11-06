@@ -1,143 +1,14 @@
 /* Mainpage.css - styles for HTML/Mainpage.html
-   Split from the former CSS/style.css. Sections marked SHARED are copied
-   into other page stylesheets; if you change one, change every copy. */
+   Sections marked SHARED are copied into other page stylesheets;
+   if you change one, change every copy. */
 
 /* =====================================================================
-   SHARED - ALL PAGES. Identical copy in every page stylesheet: keep them in sync.
-   ===================================================================== */
-/* Header: search bar with navigation to its right */
-/*
-REVIEW E07 - Test T11
-- The flex layout has no wrapping rules. Check narrow screens before changing it.
-*/
-header {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-}
-
-header nav {
-	display: flex;
-	gap: 0.5rem;
-	
-}
-
-  footer#contact {
-    clear: both;
-    width: 100%;
-    margin-top: 20px;
-}
-
-#contact {
-	text-align: center;
-	padding: 20px;
-}
-
-/* =====================================================================
-   MAINPAGE ONLY - world map
-   ===================================================================== */
-#world-map {
-    display: block;
-    width: 100%;
-    height: min(70vh, 700px);
-    border: 0;
-}
-
-/* Black border separates the blue map area from the page. */
-/* Extend the map area to both edges of the page. */
-/*#Map {
-    background-color: #b9dced;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #000;
-    box-sizing: border-box;
-    margin-left: -8px;
-    margin-right: -8px;
-}*/
-
-/* Centre the map panel and size it to the map's proportions. */
-#Map {
-    position: relative;
-    box-sizing: border-box;
-    width: min(100%, 130vh, 1300px);
-    margin: 0 auto;
-    padding: 16px 24px 24px;
-    overflow: hidden;
-    border: 1px solid #bcbcbc;
-    border-radius: 6px;
-    background: linear-gradient(145deg, #e9e9e9, #cccccc);
-    box-shadow:
-        8px 8px 18px rgba(0, 0, 0, 0.28),
-        -3px -3px 8px rgba(255, 255, 255, 0.75),
-        inset 1px 1px 0 rgba(255, 255, 255, 0.85),
-        inset -1px -1px 0 rgba(0, 0, 0, 0.08);
-}
-
-/* Use a lighter blue background for the inner map without an outer frame. */
-#Map #world-map {
-    box-sizing: border-box;
-    border: 3px solid #bcbcbc;
-    border-radius: 6px;
-    background-color: #b9dced;
-    overflow: hidden;
-}
-
-/* Match the SVG proportions to remove the extra blue side space. */
-#world-map {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 2000 / 1001;
-    border: 0;
-}
-
-
-.map-zoom-controls {
-    position: absolute;
-    top: 76px;
-    right: 36px;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-.map-zoom-controls button {
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border: 1px solid #777;
-    border-radius: 4px;
-    background: white;
-    color: #222;
-    font-size: 24px;
-    cursor: pointer;
-}
-.map-zoom-controls button:hover:not(:disabled) { background: #eee; }
-.map-zoom-controls button:focus-visible { outline: 3px solid #2463a0; outline-offset: 2px; }
-.map-zoom-controls button:disabled { color: #999; cursor: default; }
-
-.map-title {
-    margin: 0 0 16px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-    font-size: 32px;
-    font-weight: normal;
-    text-transform: uppercase;
-}
-
-/* =====================================================================
-   SHARED - CLIMAFLO HEADER + BASE. Identical copy in Mainpage, Aboutus,
+   SHARED - CLIMAFLO BASE + HEADER. Identical copy in Mainpage, Aboutus,
    VisualComparisions, countryinfo and newspage .css: keep them in sync.
-   ===================================================================== */
-/* =====================================================================
-   CLIMAFLO HOMEPAGE – NAVY / ROYAL BLUE EDITION
-   All homepage-only rules stay together here. Other pages remain unchanged.
    Colours can be adjusted using the variables directly below.
    ===================================================================== */
 body.climaflo-home {
     --cf-navy: #14294c;
-    --cf-deep: #0b1c3b;
-    --cf-panel: #18345c;
     --cf-accent: #92b6ef;
     --cf-ink: #1c365c;
     --cf-muted: #697f9e;
@@ -162,6 +33,11 @@ body.climaflo-home {
     outline-offset: 3px;
 }
 
+/* Header: search bar with navigation to its right */
+/*
+REVIEW E07 - Test T11
+- The flex layout has no wrapping rules. Check narrow screens before changing it.
+*/
 /* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
 .climaflo-home .cf-header {
     display: flex;
@@ -182,9 +58,7 @@ body.climaflo-home {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-}
-/* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
-.climaflo-home .cf-logo {
+    /* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
     padding: 0;
     border: 0;
     background: transparent;
@@ -207,6 +81,7 @@ body.climaflo-home {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+    flex: 1;
     gap: clamp(12px, 1.5vw, 26px);
 }
 .climaflo-home .cf-nav a,
@@ -222,7 +97,7 @@ body.climaflo-home {
 .climaflo-home .cf-nav > a[aria-current="page"],
 .climaflo-home .cf-nav a:hover,
 .climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
-.climaflo-home .cf-country-menu { position: relative; }
+.climaflo-home .cf-country-menu { position: relative; color: white; }
 .climaflo-home .cf-country-menu > summary { list-style: none; }
 .climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
 .climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
@@ -324,11 +199,15 @@ body.climaflo-home {
 .climaflo-home #search-message:empty { display: none; }
 
 /* =====================================================================
-   MAINPAGE - hero, panels, map card and news carousel.
-   NOTE: the .cf-main, .cf-eyebrow, .cf-story-meta, .cf-story-photo-link /
-   .cf-directory-photo-link, .cf-news-image-box, .cf-news-image and
-   .cf-image-credit rules in this section are ALSO copied into newspage.css.
+   MAINPAGE ONLY - hero, panels, map card and news carousel.
+   NOTE: .cf-main, .cf-eyebrow, .cf-news-image-box, .cf-news-image and
+   .cf-image-credit are ALSO copied into newspage.css.
    ===================================================================== */
+.map-zoom-controls button {
+    padding: 0;
+    cursor: pointer;
+}
+.map-zoom-controls button:disabled { color: #999; cursor: default; }
 
 /* HOME 02 – Navy / royal-blue hero, with restrained highlights and text depth */
 .climaflo-home .cf-main {
@@ -399,7 +278,6 @@ body.climaflo-home {
 .climaflo-home #Map {
     border: 1px solid var(--cf-soft-border);
     border-radius: 17px;
-    box-shadow: var(--cf-shadow);
 }
 .climaflo-home .cf-panel {
     display: flex;
@@ -622,13 +500,6 @@ body.climaflo-home {
     text-shadow: 1px 2px 1px rgba(3, 20, 32, .59), 2px 3px 4px rgba(3, 18, 30, .28);
 }
 .climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: 12px; line-height: 1.6; }
-.climaflo-home .cf-story-meta {
-    display: block;
-    margin: 12px 0 15px;
-    color: #bacdea;
-    font-size: 11px;
-    line-height: 1.45;
-}
 .climaflo-home .cf-story-link {
     display: inline-flex;
     align-items: center;
@@ -682,14 +553,10 @@ body.climaflo-home {
     font-size: 10px;
     line-height: 1.5;
 }
-@media (prefers-reduced-motion: reduce) {
-    .climaflo-home .cf-carousel-controls button { transition: none; }
-}
 
 /* Carousel pictures come from News-page cards; current images are illustrative. */
 .climaflo-home .cf-story { animation: cfStoryEnter .35s ease-out; }
-.climaflo-home .cf-story-photo-link,
-.climaflo-home .cf-directory-photo-link { display: block; text-decoration: none; }
+.climaflo-home .cf-story-photo-link { display: block; text-decoration: none; }
 .climaflo-home .cf-news-image-box {
     position: relative;
     width: 100%;
@@ -708,8 +575,7 @@ body.climaflo-home {
     object-fit: cover;
 }
 .climaflo-home .cf-story .cf-news-image { animation: cfImageDrift 7.5s ease-out both; }
-.climaflo-home .cf-story-photo-link:hover .cf-news-image,
-.climaflo-home .cf-directory-photo-link:hover .cf-news-image { filter: brightness(1.09); }
+.climaflo-home .cf-story-photo-link:hover .cf-news-image { filter: brightness(1.09); }
 .climaflo-home .cf-image-credit {
     position: absolute;
     bottom: 7px;
@@ -726,7 +592,6 @@ body.climaflo-home {
 .climaflo-home .cf-story-title-link:hover { color: #d7e5ff; text-decoration: underline; }
 @keyframes cfStoryEnter { from {opacity: .3; transform: translateY(5px);} to {opacity:1; transform:translateY(0);} }
 @keyframes cfImageDrift { from { transform: scale(1.025); } to { transform: scale(1.09); } }
-
 @media (prefers-reduced-motion:reduce) {
     .climaflo-home .cf-story, .climaflo-home .cf-news-image { animation:none !important; }
 }
@@ -781,9 +646,8 @@ body.climaflo-home {
 .climaflo-home .cf-footer a:hover { color: var(--cf-accent); text-decoration: underline; }
 
 /* =====================================================================
-   RESPONSIVE - the .cf-header/.cf-logo/.cf-nav/.cf-search/.cf-header-logo-img
-   and dropdown lines are SHARED with every ClimaFlo page; the footer lines
-   with countryinfo and newspage; .cf-main with newspage.
+   RESPONSIVE - header/dropdown lines are SHARED with every ClimaFlo page;
+   footer lines with countryinfo and newspage; .cf-main with newspage.
    ===================================================================== */
 /* Responsive: preserve a useful map on tablets and mobiles */
 @media (max-width: 1250px) {
@@ -795,17 +659,13 @@ body.climaflo-home {
     .climaflo-home #Map { grid-area: map; }
     .climaflo-home .cf-explore { grid-area: explore; }
     .climaflo-home .cf-news { grid-area: news; }
-
 }
-/* Keep the long country list within a narrow phone screen. */
 @media (max-width: 680px) {
+    /* Keep the long country list within a narrow phone screen. */
     .climaflo-home .cf-country-menu .cf-dropdown {
         left: 50%;
         transform: translateX(-50%);
     }
-}
-
-@media (max-width: 680px) {
     .climaflo-home .cf-header { align-items: stretch; padding: 15px; gap: 15px; }
     .climaflo-home .cf-logo { justify-content: center; }
     .climaflo-home .cf-nav { width: 100%; gap: 10px 16px; }
@@ -825,209 +685,8 @@ body.climaflo-home {
     .climaflo-home .cf-footer-brand { justify-content: center; }
     .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }
     .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
+    .cf-footer-links { justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) {
     .climaflo-home .cf-feature { transition: none; }
-}
-
-/* =====================================================================
-   SHARED - ALL PAGES. Identical copy in every page stylesheet: keep them in sync.
-   ===================================================================== */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 26px;
-
-    min-height: 82px;
-
-    padding: 13px clamp(20px, 3vw, 54px);
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: linear-gradient(
-        106deg,
-        #0e2243,
-        #1a3567 72%,
-        #254679
-    );
-
-    border-bottom: 1px solid rgba(153,180,231,.35);
-
-    box-shadow: 0 6px 22px rgba(6,30,48,.26);
-}
-
-header nav {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex: 1;
-
-    gap: 28px;
-}
-
-
-header nav a {
-    color: #e4ecff;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    text-decoration: none;
-
-    transition: color .15s ease;
-}
-
-
-header nav a:hover {
-    color: #92b6ef;
-}
-
-header details {
-    color: white;
-}
-
-header summary {
-    cursor: pointer;
-    list-style: none;
-    font-weight: 600;
-}
-
-header summary::-webkit-details-marker {
-    display: none;
-}
-
-header form {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-header form label {
-    display: none;
-}
-
-header input[type="search"] {
-    width: 220px;
-
-    padding: 11px 12px;
-
-    border: 1px solid rgba(188,208,242,.68);
-
-    border-radius: 8px;
-
-    background: rgba(255,255,255,.97);
-
-    color: #1d3356;
-
-    font-size: 13px;
-}
-
-header button {
-    padding: 11px 15px;
-
-    border: 1px solid #7e9fda;
-
-    border-radius: 8px;
-
-    background: #2d56a2;
-
-    color: white;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-header button:hover {
-    background: #23478c;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-
-    background:
-        linear-gradient(
-            180deg,
-            #e9eef7 0%,
-            #f3f6fb 53%,
-            #e9eef7 100%
-        );
-
-    margin: 0;
-}
-
-/* =====================================================================
-   SHARED - footer#contact.cf-footer. Identical copy in Mainpage, Rank,
-   countryinfo and newspage .css: keep them in sync.
-   ===================================================================== */
-#contact.cf-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-
-    gap: 12px;
-
-    width: 100%;
-    margin: 0;
-    margin-top: 40px;
-
-    padding: 23px clamp(20px, 3vw, 54px);
-
-    border-top: 1px solid rgba(153, 180, 231, .35);
-
-    background: linear-gradient(
-        106deg,
-        #0e2243,
-        #1a3567 72%,
-        #254679
-    );
-
-    color: #dae6f8;
-
-    font-size: 12px;
-
-    text-align: left;
-
-    box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
-}
-
-.cf-footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-}
-
-
-.cf-footer a {
-    color: #eaf1ff;
-    text-decoration: none;
-}
-
-.cf-footer a:hover {
-    color: #92b6ef;
-    text-decoration: underline;
-}
-
-@media (max-width: 680px) {
-
-    #contact.cf-footer {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .cf-footer-links {
-        justify-content: center;
-    }
-
 }

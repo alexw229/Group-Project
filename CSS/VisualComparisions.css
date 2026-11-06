@@ -1,54 +1,17 @@
 /* VisualComparisions.css - styles for HTML/VisualComparisions.html
-   Split from the former CSS/style.css. Sections marked SHARED are copied
-   into other page stylesheets; if you change one, change every copy. */
+   Sections marked SHARED are copied into other page stylesheets;
+   if you change one, change every copy. */
 /* Note: the page content (#Chart, .comparison-country-controls,
-   .visual-comparison-chart) has no styles of its own yet - add them in
-   the VISUAL COMPARISONS ONLY section at the bottom of this file. */
+   .visual-comparison-chart) has no styles of its own yet - add them at
+   the bottom of this file. */
 
 /* =====================================================================
-   SHARED - ALL PAGES. Identical copy in every page stylesheet: keep them in sync.
-   ===================================================================== */
-/* Header: search bar with navigation to its right */
-/*
-REVIEW E07 - Test T11
-- The flex layout has no wrapping rules. Check narrow screens before changing it.
-*/
-header {
-	display: flex;
-	align-items: center;
-	gap: 1rem;
-}
-
-header nav {
-	display: flex;
-	gap: 0.5rem;
-	
-}
-
-  footer#contact {
-    clear: both;
-    width: 100%;
-    margin-top: 20px;
-}
-
-#contact {
-	text-align: center;
-	padding: 20px;
-}
-
-/* =====================================================================
-   SHARED - CLIMAFLO HEADER + BASE. Identical copy in Mainpage, Aboutus,
+   SHARED - CLIMAFLO BASE + HEADER. Identical copy in Mainpage, Aboutus,
    VisualComparisions, countryinfo and newspage .css: keep them in sync.
-   ===================================================================== */
-/* =====================================================================
-   CLIMAFLO HOMEPAGE – NAVY / ROYAL BLUE EDITION
-   All homepage-only rules stay together here. Other pages remain unchanged.
    Colours can be adjusted using the variables directly below.
    ===================================================================== */
 body.climaflo-home {
     --cf-navy: #14294c;
-    --cf-deep: #0b1c3b;
-    --cf-panel: #18345c;
     --cf-accent: #92b6ef;
     --cf-ink: #1c365c;
     --cf-muted: #697f9e;
@@ -73,6 +36,11 @@ body.climaflo-home {
     outline-offset: 3px;
 }
 
+/* Header: search bar with navigation to its right */
+/*
+REVIEW E07 - Test T11
+- The flex layout has no wrapping rules. Check narrow screens before changing it.
+*/
 /* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
 .climaflo-home .cf-header {
     display: flex;
@@ -93,9 +61,7 @@ body.climaflo-home {
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-}
-/* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
-.climaflo-home .cf-logo {
+    /* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
     padding: 0;
     border: 0;
     background: transparent;
@@ -118,6 +84,7 @@ body.climaflo-home {
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
+    flex: 1;
     gap: clamp(12px, 1.5vw, 26px);
 }
 .climaflo-home .cf-nav a,
@@ -133,7 +100,7 @@ body.climaflo-home {
 .climaflo-home .cf-nav > a[aria-current="page"],
 .climaflo-home .cf-nav a:hover,
 .climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
-.climaflo-home .cf-country-menu { position: relative; }
+.climaflo-home .cf-country-menu { position: relative; color: white; }
 .climaflo-home .cf-country-menu > summary { list-style: none; }
 .climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
 .climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
@@ -235,167 +202,33 @@ body.climaflo-home {
 .climaflo-home #search-message:empty { display: none; }
 
 /* =====================================================================
-   SHARED - RESPONSIVE HEADER. The header lines below are also in
-   every ClimaFlo page stylesheet: keep them in sync.
+   SHARED - PLAIN FOOTER. Identical copy in Aboutus and VisualComparisions .css.
    ===================================================================== */
-/* Responsive: header wraps on tablets */
+footer#contact {
+    margin-top: 20px;
+}
+
+#contact {
+	text-align: center;
+	padding: 20px;
+}
+
+/* =====================================================================
+   SHARED - RESPONSIVE HEADER. The header lines are in every ClimaFlo page
+   stylesheet; footer lines are shared by Mainpage, countryinfo and newspage.
+   ===================================================================== */
 @media (max-width: 1250px) {
     .climaflo-home .cf-header { flex-wrap: wrap; justify-content: center; }
 }
-
-/* Keep the long country list within a narrow phone screen. */
 @media (max-width: 680px) {
+    /* Keep the long country list within a narrow phone screen. */
     .climaflo-home .cf-country-menu .cf-dropdown {
         left: 50%;
         transform: translateX(-50%);
     }
-}
-
-@media (max-width: 680px) {
     .climaflo-home .cf-header { align-items: stretch; padding: 15px; gap: 15px; }
     .climaflo-home .cf-logo { justify-content: center; }
     .climaflo-home .cf-nav { width: 100%; gap: 10px 16px; }
     .climaflo-home .cf-search { flex: 1 1 100%; }
     .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
 }
-
-/* =====================================================================
-   SHARED - ALL PAGES. Identical copy in every page stylesheet: keep them in sync.
-   ===================================================================== */
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    gap: 26px;
-
-    min-height: 82px;
-
-    padding: 13px clamp(20px, 3vw, 54px);
-
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-
-    background: linear-gradient(
-        106deg,
-        #0e2243,
-        #1a3567 72%,
-        #254679
-    );
-
-    border-bottom: 1px solid rgba(153,180,231,.35);
-
-    box-shadow: 0 6px 22px rgba(6,30,48,.26);
-}
-
-header nav {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    flex: 1;
-
-    gap: 28px;
-}
-
-
-header nav a {
-    color: #e4ecff;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    text-decoration: none;
-
-    transition: color .15s ease;
-}
-
-
-header nav a:hover {
-    color: #92b6ef;
-}
-
-header details {
-    color: white;
-}
-
-header summary {
-    cursor: pointer;
-    list-style: none;
-    font-weight: 600;
-}
-
-header summary::-webkit-details-marker {
-    display: none;
-}
-
-header form {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-header form label {
-    display: none;
-}
-
-header input[type="search"] {
-    width: 220px;
-
-    padding: 11px 12px;
-
-    border: 1px solid rgba(188,208,242,.68);
-
-    border-radius: 8px;
-
-    background: rgba(255,255,255,.97);
-
-    color: #1d3356;
-
-    font-size: 13px;
-}
-
-header button {
-    padding: 11px 15px;
-
-    border: 1px solid #7e9fda;
-
-    border-radius: 8px;
-
-    background: #2d56a2;
-
-    color: white;
-
-    font-size: 13px;
-
-    font-weight: 700;
-
-    cursor: pointer;
-}
-
-header button:hover {
-    background: #23478c;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-
-    background:
-        linear-gradient(
-            180deg,
-            #e9eef7 0%,
-            #f3f6fb 53%,
-            #e9eef7 100%
-        );
-
-    margin: 0;
-}
-
-/* =====================================================================
-   VISUAL COMPARISONS ONLY
-   ===================================================================== */
-/* (no page-specific rules yet) */
