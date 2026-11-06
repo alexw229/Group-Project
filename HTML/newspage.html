@@ -39,10 +39,65 @@
 
 
 
-	<main id="NewsPage">
-		<h1>News</h1>
-		<section id="News">
-			<p>Latest news will go here.</p>
+	<main id="NewsPage" class="news-page">
+		<section id="News" class="news-panel" aria-labelledby="news-title">
+			<div class="news-intro">
+				<p class="news-eyebrow">CLIMAFLO / NEWSROOM</p>
+				<h1 id="news-title">Climate news &amp; stories</h1>
+				<p>Reporting, research, and ideas to help make sense of our changing climate.</p>
+			</div>
+
+			<section class="news-feature" aria-labelledby="news-feature-title">
+				<div class="news-feature-image">
+					<img src="../images/Ice_melt.avif" alt="Icebergs in the Arctic Ocean">
+				</div>
+				<div class="news-feature-copy">
+					<p class="news-category">FEATURED STORY</p>
+					<h2 id="news-feature-title">Your next climate story will appear here</h2>
+					<p>This space is ready for a featured article, with its source, publication date, and a short summary.</p>
+					<span class="news-placeholder-label">ARTICLE PLACEHOLDER</span>
+				</div>
+			</section>
+
+			<section class="news-latest" aria-labelledby="news-latest-title">
+				<div class="news-section-heading">
+					<div>
+						<p class="news-eyebrow">THE LATEST</p>
+						<h2 id="news-latest-title">More stories</h2>
+					</div>
+					<p>Article cards will be added when a news source is connected.</p>
+				</div>
+
+				<div class="news-grid">
+					<article class="news-card">
+						<img src="../images/industrial_Pollution.avif" alt="Industrial facility releasing emissions">
+						<div class="news-card-copy">
+							<p class="news-category">ENERGY &amp; EMISSIONS</p>
+							<h3>Story headline</h3>
+							<p>Add a short article summary here, together with a link to the original publisher.</p>
+							<span class="news-placeholder-label">ARTICLE PLACEHOLDER</span>
+						</div>
+					</article>
+					<article class="news-card">
+						<img src="../images/Ice_melt.avif" alt="Icebergs in the Arctic Ocean">
+						<div class="news-card-copy">
+							<p class="news-category">CLIMATE SCIENCE</p>
+							<h3>Story headline</h3>
+							<p>Add a short article summary here, together with a link to the original publisher.</p>
+							<span class="news-placeholder-label">ARTICLE PLACEHOLDER</span>
+						</div>
+					</article>
+					<article class="news-card">
+						<img src="../images/why we do this.jpg" alt="Graphic about environmental, social, and governance topics">
+						<div class="news-card-copy">
+							<p class="news-category">POLICY &amp; ACTION</p>
+							<h3>Story headline</h3>
+							<p>Add a short article summary here, together with a link to the original publisher.</p>
+							<span class="news-placeholder-label">ARTICLE PLACEHOLDER</span>
+						</div>
+					</article>
+				</div>
+			</section>
 		</section>
 	</main>
 
