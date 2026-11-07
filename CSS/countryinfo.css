@@ -259,17 +259,31 @@ REVIEW E07 - Test T11
 .climaflo-country-page #contact.cf-footer {
     margin-top: auto;
 }
-.climaflo-country-page #country-name {
+.climaflo-country-page .country-heading {
     width: fit-content;
     max-width: calc(100% - 80px);
     margin: 20px auto 24px;
     padding: 24px 40px;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #fff;
-    font-size: clamp(32px, 5vw, 52px);
-    text-align: center;
     border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+.climaflo-country-page #country-name {
+    margin: 0;
+    font-size: clamp(32px, 5vw, 52px);
     text-transform: uppercase;
+}
+.climaflo-country-page #country-flag {
+    width: clamp(64px, 8vw, 96px);
+    height: auto;
+    max-height: 64px;
+    object-fit: contain;
+    flex: 0 0 auto;
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / 35%));
 }
 .climaflo-country-page #CountryInfo {
     width: min(1400px, calc(100% - 80px));
@@ -458,7 +472,7 @@ REVIEW E07 - Test T11
     }
 }
 @media (max-width: 680px) {
-    .climaflo-country-page #country-name {
+    .climaflo-country-page .country-heading {
         padding-inline: 12px;
         max-width: calc(100% - 24px);
     }

@@ -3,6 +3,7 @@
 
 async function showCountry() {
 	const nameEl = document.getElementById("country-name");
+	const flagEl = document.getElementById("country-flag");
 	const detailsEl = document.getElementById("CountryInfo");
 	const countryCode = (new URLSearchParams(window.location.search).get("code") || "").toLowerCase();
 	const setText = (id, text) => {
@@ -11,6 +12,7 @@ async function showCountry() {
 	};
 
 	nameEl.textContent = "Loading…";
+	flagEl.hidden = true;
 	detailsEl.hidden = true;
 
 	try {
@@ -23,6 +25,12 @@ async function showCountry() {
 
 		document.title = country.countryName;
 		nameEl.textContent = country.countryName;
+		flagEl.hidden = false;
+		flagEl.alt = `Flag of ${country.countryName}`;
+		flagEl.onerror = () => {
+			flagEl.hidden = true;
+		};
+		flagEl.src = `../assets/flags/${country.countryCode}.svg`;
 		setText("country-capital", country.capital || "Not available");
 		setText("country-region", country.region || "Not available");
 		setText("country-population", country.population?.population == null
