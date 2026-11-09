@@ -235,6 +235,23 @@ REVIEW E07 - Test T11
     border-radius: 17px;
     background: #fff;
     box-shadow: 0 12px 28px rgba(9, 31, 47, .12);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.team.is-reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.team.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .team {
+        transition: none;
+    }
 }
 
 .team p {
