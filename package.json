@@ -5,6 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test tests/country-lookup.test.js",
+    "test:t07": "playwright test",
     "setup": "node database/setup.js",
     "load": "node database/load-data.js",
     "export": "node database/export-snapshot.js"
@@ -24,5 +25,8 @@
   "dependencies": {
     "csv-parse": "^7.0.3",
     "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
   }
 }
