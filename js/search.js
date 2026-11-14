@@ -1,12 +1,21 @@
 // Country search and navigation. Uses the original climate dataset and world SVG.
 // No country names are hard-coded here; only countries on the map are listed.
-const searchForm = document.querySelector('form[role="search"]');
-const searchInput = document.getElementById("site-search");
-const searchMessage = document.getElementById("search-message");
-const suggestionList = document.getElementById("country-suggestions");
+const searchForm = typeof document === "undefined" ? null : document.querySelector('form[role="search"]');
+const searchInput = typeof document === "undefined" ? null : document.getElementById("site-search");
+const searchMessage = typeof document === "undefined" ? null : document.getElementById("search-message");
+const suggestionList = typeof document === "undefined" ? null : document.getElementById("country-suggestions");
 
 function normalise(text) {
     return String(text || "").trim().toLowerCase();
+}
+
+function findCountryByName(countries, text) {
+    const query = normalise(text);
+    return countries.find(country => normalise(country.countryName) === query);
+}
+
+if (typeof module !== "undefined" && module.exports) {
+    module.exports = { findCountryByName };
 }
 
 async function loadCountryNavigation() {
@@ -49,7 +58,7 @@ if (searchForm && searchInput) {
         if (!query) return;
         try {
             const countries = await getMappedCountries();
-            const result = countries.find(country => normalise(country.countryName) === query);
+            const result = findCountryByName(countries, query);
             if (result) {
                 window.location.href = `countryinfo.html?code=${encodeURIComponent(result.countryCode)}`;
             } else if (searchMessage) {
@@ -64,7 +73,7 @@ if (searchForm && searchInput) {
     });
 }
 
-const countryMenu = document.querySelector(".cf-country-menu");
+const countryMenu = typeof document === "undefined" ? null : document.querySelector(".cf-country-menu");
 if (countryMenu) {
     countryMenu.addEventListener("keydown", event => {
         if (event.key === "Escape") {
@@ -77,4 +86,4 @@ if (countryMenu) {
     });
 }
 
-if (typeof getCountryList === "function") loadCountryNavigation();
+if (typeof document !== "undefined" && typeof getCountryList === "function") loadCountryNavigation();

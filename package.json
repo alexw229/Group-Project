@@ -4,6 +4,7 @@
   "description": "This is our repository that we will use to create a climate change web based application",
   "main": "index.js",
   "scripts": {
+    "test": "node --test tests/country-lookup.test.js",
     "setup": "node database/setup.js",
     "load": "node database/load-data.js",
     "export": "node database/export-snapshot.js"
