@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test tests/country-lookup.test.js",
-    "test:t07": "playwright test",
+    "test:t07": "playwright test tests/t07",
     "setup": "node database/setup.js",
     "load": "node database/load-data.js",
     "export": "node database/export-snapshot.js"
