@@ -99,14 +99,6 @@ async function captureProfile(page, countryCode, expected, testInfo) {
 
     await page.screenshot({ path: screenshotPath, fullPage: true });
     fs.writeFileSync(evidencePath, JSON.stringify(evidence, null, 2));
-    await testInfo.attach(`${countryCode}-profile-evidence`, {
-        path: evidencePath,
-        contentType: "application/json"
-    });
-    await testInfo.attach(`${countryCode}-country-profile`, {
-        path: screenshotPath,
-        contentType: "image/png"
-    });
     console.log(`[I02] ${JSON.stringify(evidence)}`);
 
     expect(actual.name).toBe(expected.name);
