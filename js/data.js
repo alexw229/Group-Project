@@ -134,3 +134,4 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
+

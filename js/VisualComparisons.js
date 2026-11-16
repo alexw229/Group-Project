@@ -1,3 +1,5 @@
+const { getEnergyHistory } = require("./data");
+
 const inputs = [...document.querySelectorAll(".comparison-country")];
 const message = document.getElementById("comparison-message");
 const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea"];
@@ -230,5 +232,6 @@ async function init() {
 		message.textContent = "The comparisons are unavailable.";
 	}
 }
-
 init();
+
+
