@@ -43,7 +43,7 @@
 
 
 	<main id="CountryInfoPage">
-		<div class="country-heading">
+		<div class="country-heading" hidden>
 			<h1 id="country-name">Country Info</h1>
 		</div>
 		<section id="CountryInfo">
@@ -53,7 +53,8 @@
 						<img id="country-flag" hidden alt="">
 					</div>
 				</div>
-				<section class="key-points-card">
+				<section class="key-points-card" aria-labelledby="country-details-heading">
+					<h1 class="key-points-heading" id="country-details-heading">Country details</h1>
 					<dl>
 						<div>
 							<dt>Capital</dt>
@@ -75,7 +76,7 @@
 				<section class="country-topic-card climate-card" aria-labelledby="climate-title">
 					<h2 id="climate-title">Emissions</h2>
 					<details class="year-data-disclosure" id="emissions-year-disclosure">
-						<summary>View emissions data for year</summary>
+						<summary>View emissions by year</summary>
 						<div class="emissions-year-control">
 							<label for="emissions-year-select">Year</label>
 							<select id="emissions-year-select" aria-label="Select emissions data year">
@@ -138,7 +139,7 @@
 				<section class="country-topic-card energy-card" aria-labelledby="energy-title">
 					<h2 id="energy-title">Energy</h2>
 					<details class="year-data-disclosure" id="energy-year-disclosure">
-						<summary>View energy data for year</summary>
+						<summary>View energy by year</summary>
 						<div class="energy-year-control">
 							<label for="energy-year-select">Year</label>
 							<select id="energy-year-select" aria-label="Select energy data year">

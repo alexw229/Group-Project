@@ -3,6 +3,8 @@
 
 async function showCountry() {
 	const nameEl = document.getElementById("country-name");
+	const detailsHeadingEl = document.getElementById("country-details-heading");
+	const fallbackHeading = document.querySelector(".country-heading");
 	const flagEl = document.getElementById("country-flag");
 	const detailsEl = document.getElementById("CountryInfo");
 	const countryCode = (new URLSearchParams(window.location.search).get("code") || "").toLowerCase();
@@ -12,6 +14,7 @@ async function showCountry() {
 	};
 
 	nameEl.textContent = "Loading…";
+	fallbackHeading.hidden = true;
 	flagEl.hidden = true;
 	detailsEl.hidden = true;
 
@@ -20,11 +23,12 @@ async function showCountry() {
 
 		if (!country) {
 			nameEl.textContent = "Country not found";
+			fallbackHeading.hidden = false;
 			return;
 		}
 
 		document.title = country.countryName;
-		nameEl.textContent = country.countryName;
+		detailsHeadingEl.textContent = country.countryName;
 		flagEl.hidden = false;
 		flagEl.alt = `Flag of ${country.countryName}`;
 		flagEl.onerror = () => {
@@ -154,6 +158,7 @@ async function showCountry() {
 	} catch (error) {
 		console.error(error);
 		nameEl.textContent = "Couldn't load country info";
+		fallbackHeading.hidden = false;
 	}
 }
 
