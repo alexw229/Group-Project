@@ -26,5 +26,8 @@
   "dependencies": {
     "csv-parse": "^7.0.3",
     "mysql2": "^3.24.6"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }
