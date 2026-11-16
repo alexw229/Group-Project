@@ -36,55 +36,51 @@ async function showCountry() {
 		setText("country-population", country.population?.population == null
 			? "Not available"
 			: Number(country.population.population).toLocaleString("en-GB"));
-		setText("emissions-year", country.emission
-			? `Latest emissions data: ${country.emission.recorded_year}`
-			: "No emissions data available");
-		setText("emissions-per-capita", country.emission?.co2_per_capita == null
-			? "Not available"
-			: `${country.emission.co2_per_capita} tonnes per person`);
-		setText("emissions-total", country.emission?.co2_total == null
-			? "Not available"
-			: `${country.emission.co2_total} million tonnes`);
-		setText("emissions-land-use", country.emission?.land_use_co2 == null
-			? "Not available"
-			: `${country.emission.land_use_co2} million tonnes`);
-
-		setText("energy-year", country.energy
-			? `Latest energy data: ${country.energy.recorded_year}`
-			: "No energy data available");
-		setText("primary-energy", country.energy?.primary_energy == null
-			? "Not available"
-			: `${country.energy.primary_energy} TWh`);
-		setText("renewable-share", country.energy?.renewable_share == null
-			? "Not available"
-			: `${country.energy.renewable_share}%`);
-
 		const energyHistory = await getEnergyHistory(countryCode);
 		const yearSelect = document.getElementById("energy-year-select");
+		const energySummary = document.getElementById("energy-summary");
+		const energyDisclosure = document.getElementById("energy-year-disclosure");
+		if (energyDisclosure) {
+			energyDisclosure.addEventListener("toggle", () => {
+				if (energyDisclosure.open) return;
+				if (energySummary) energySummary.hidden = true;
+				if (yearSelect) yearSelect.value = "";
+				setText("energy-year", "Select a year to view energy data.");
+			});
+		}
 		const energyRecords = (energyHistory || []).filter(record =>
 			record.primaryEnergy != null || record.renewableShare != null
 		);
 
 		if (yearSelect && energyRecords.length) {
-			const latestRecord = energyRecords[energyRecords.length - 1];
-			yearSelect.replaceChildren(...energyRecords
+			const placeholder = document.createElement("option");
+			placeholder.value = "";
+			placeholder.textContent = "Select a year";
+			placeholder.selected = true;
+			const years = [...new Set(energyRecords
 				.map(record => record.recordedYear)
-				.filter((year, index, years) => years.indexOf(year) === index)
-				.sort((a, b) => b - a)
-				.map(year => {
+			)].sort((a, b) => b - a);
+			yearSelect.replaceChildren(placeholder, ...years.map(year => {
 					const option = document.createElement("option");
 					option.value = String(year);
 					option.textContent = String(year);
 					return option;
 				}));
-			yearSelect.value = String(latestRecord.recordedYear);
+			yearSelect.value = "";
 
 			yearSelect.addEventListener("change", () => {
+				if (!yearSelect.value) {
+					if (energySummary) energySummary.hidden = true;
+					setText("energy-year", "Select a year to view energy data.");
+					return;
+				}
+
 				const selectedYear = Number(yearSelect.value);
 				const selectedRecord = energyRecords.find(record => record.recordedYear === selectedYear);
 				if (!selectedRecord) return;
 
 				setText("energy-year", `Energy data: ${selectedYear}`);
+				if (energySummary) energySummary.hidden = false;
 				setText("primary-energy", selectedRecord.primaryEnergy == null
 					? "Not available"
 					: `${selectedRecord.primaryEnergy} TWh`);
@@ -92,34 +88,55 @@ async function showCountry() {
 					? "Not available"
 					: `${selectedRecord.renewableShare}%`);
 			});
+		} else {
+			setText("energy-year", "No energy data available");
 		}
 
 		const emissionHistory = await getEmissionHistory(countryCode);
 		const emissionsYearSelect = document.getElementById("emissions-year-select");
+		const emissionsSummary = document.getElementById("emissions-summary");
+		const emissionsDisclosure = document.getElementById("emissions-year-disclosure");
+		if (emissionsDisclosure) {
+			emissionsDisclosure.addEventListener("toggle", () => {
+				if (emissionsDisclosure.open) return;
+				if (emissionsSummary) emissionsSummary.hidden = true;
+				if (emissionsYearSelect) emissionsYearSelect.value = "";
+				setText("emissions-year", "Select a year to view emissions data.");
+			});
+		}
 		const emissionRecords = (emissionHistory || []).filter(record =>
 			record.co2Total != null || record.landUseCo2 != null || record.co2PerCapita != null
 		);
 
 		if (emissionsYearSelect && emissionRecords.length) {
-			const latestRecord = emissionRecords[emissionRecords.length - 1];
-			emissionsYearSelect.replaceChildren(...emissionRecords
+			const placeholder = document.createElement("option");
+			placeholder.value = "";
+			placeholder.textContent = "Select a year";
+			placeholder.selected = true;
+			const years = [...new Set(emissionRecords
 				.map(record => record.recordedYear)
-				.filter((year, index, years) => years.indexOf(year) === index)
-				.sort((a, b) => b - a)
-				.map(year => {
+			)].sort((a, b) => b - a);
+			emissionsYearSelect.replaceChildren(placeholder, ...years.map(year => {
 					const option = document.createElement("option");
 					option.value = String(year);
 					option.textContent = String(year);
 					return option;
 				}));
-			emissionsYearSelect.value = String(latestRecord.recordedYear);
+			emissionsYearSelect.value = "";
 
 			emissionsYearSelect.addEventListener("change", () => {
+				if (!emissionsYearSelect.value) {
+					if (emissionsSummary) emissionsSummary.hidden = true;
+					setText("emissions-year", "Select a year to view emissions data.");
+					return;
+				}
+
 				const selectedYear = Number(emissionsYearSelect.value);
 				const selectedRecord = emissionRecords.find(record => record.recordedYear === selectedYear);
 				if (!selectedRecord) return;
 
 				setText("emissions-year", `Emissions data: ${selectedYear}`);
+				if (emissionsSummary) emissionsSummary.hidden = false;
 				setText("emissions-total", selectedRecord.co2Total == null
 					? "Not available"
 					: `${selectedRecord.co2Total} million tonnes`);
@@ -130,6 +147,8 @@ async function showCountry() {
 					? "Not available"
 					: `${selectedRecord.co2PerCapita} tonnes per person`);
 			});
+		} else {
+			setText("emissions-year", "No emissions data available");
 		}
 		detailsEl.hidden = false;
 	} catch (error) {

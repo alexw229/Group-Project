@@ -16,13 +16,16 @@ async function showCountryCO2Chart() {
 		if (!country) return;
 
 		function showUnavailableMessage(targetCanvas, message) {
-			const context = targetCanvas.getContext("2d");
-			context.clearRect(0, 0, targetCanvas.width, targetCanvas.height);
-			context.font = "12px Arial";
-			context.textAlign = "center";
-			context.textBaseline = "middle";
-			context.fillStyle = "#697f9e";
-			context.fillText(message, targetCanvas.width / 2, targetCanvas.height / 2);
+			targetCanvas.parentElement.classList.add("is-unavailable");
+			const chartCard = targetCanvas.closest(".country-chart-card");
+			if (!chartCard) throw new Error("Country chart card is missing.");
+			chartCard.classList.add("has-unavailable-data");
+			targetCanvas.hidden = true;
+			const messageElement = document.createElement("p");
+			messageElement.className = "chart-unavailable-message";
+			messageElement.setAttribute("role", "status");
+			messageElement.textContent = message;
+			targetCanvas.parentElement.append(messageElement);
 		}
 
 		function createEmissionsChart(targetCanvas, key, label, yLabel, tooltipLabel) {
