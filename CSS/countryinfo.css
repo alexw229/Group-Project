@@ -254,7 +254,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page #CountryInfoPage {
     width: 100%;
     margin: 0;
-    padding: 0 0 54px;
+    padding: clamp(18px, 2vw, 32px) 0 54px;
 }
 .climaflo-country-page #contact.cf-footer {
     margin-top: auto;
@@ -262,7 +262,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page .country-heading {
     width: fit-content;
     max-width: calc(100% - 80px);
-    margin: 20px auto 24px;
+    margin: 0 auto 24px;
     padding: 24px 40px;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #fff;
@@ -271,19 +271,20 @@ REVIEW E07 - Test T11
     align-items: center;
     justify-content: center;
 }
+.climaflo-country-page .country-heading[hidden] { display: none; }
 .climaflo-country-page #country-name {
     margin: 0;
     font-size: clamp(32px, 5vw, 52px);
     text-transform: uppercase;
 }
 .climaflo-country-page #CountryInfo {
-    width: min(1400px, calc(100% - 80px));
+    width: min(2200px, calc(100% - clamp(32px, 5vw, 128px)));
     margin: 0 auto;
     display: grid;
     grid-template-columns: minmax(300px, .8fr) minmax(0, 1.9fr);
-    gap: 24px;
-    height: min(720px, calc(100vh - 180px));
-    min-height: 520px;
+    gap: clamp(18px, 1.5vw, 32px);
+    height: auto;
+    min-height: 0;
 }
 .climaflo-country-page #CountryInfo h2 {
     margin: 28px 0 8px;
@@ -303,107 +304,189 @@ REVIEW E07 - Test T11
 .climaflo-country-page .country-topic-card h2 {
     margin: 0 0 16px;
 }
-.climaflo-country-page .climate-card > h2,
-.climaflo-country-page .energy-card > h2 {
+.climaflo-country-page #CountryInfo .climate-card > h2,
+.climaflo-country-page #CountryInfo .energy-card > h2 {
+    display: flex;
+    align-items: center;
+    height: 75px;
     margin: calc(clamp(22px, 3vw, 30px) * -1) calc(clamp(22px, 3vw, 30px) * -1) 16px;
-    padding: 16px clamp(22px, 3vw, 30px);
+    padding: 0 clamp(22px, 3vw, 30px);
+    line-height: 1.2;
     border-bottom: 0;
-    border-radius: 11px 11px 0 0;
-    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    background: transparent;
     color: #ffffff !important;
 }
 .climaflo-country-page .key-points-card,
 .climaflo-country-page .country-topic-card {
-    border: 1px solid var(--cf-soft-border);
+    border: 1px solid #2d56a2;
     border-radius: 12px;
     background: #fff;
     box-shadow: 0 10px 24px rgba(20, 41, 76, .08);
 }
-.climaflo-country-page .key-points-card {
-    padding: 22px;
-    border-left: 4px solid var(--cf-accent);
+.climaflo-country-page .climate-card,
+.climaflo-country-page .energy-card {
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679) top / 100% 75px no-repeat, #fff;
 }
-.climaflo-country-page .key-points-card dl { margin: 0; }
+.climaflo-country-page .key-points-card {
+    overflow: hidden;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
+}
+.climaflo-country-page #CountryInfo .key-points-heading {
+    margin: 0;
+    padding: 14px 18px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font-size: clamp(18px, 1.15vw, 22px);
+    text-align: center;
+    text-transform: uppercase;
+}
+.climaflo-country-page .key-points-card dl { margin: 0; padding: 14px 18px 18px; }
 .climaflo-country-page .key-points-card dl div { padding: 12px 0; border-bottom: 1px solid var(--cf-soft-border); }
 .climaflo-country-page .key-points-card dl div:first-child { padding-top: 0; }
 .climaflo-country-page .key-points-card dl div:last-child { padding-bottom: 0; border-bottom: 0; }
 .climaflo-country-page .key-points-card dd { margin: 3px 0 0; color: var(--cf-navy); font-size: 18px; font-weight: 700; }
 .climaflo-country-page .country-topic-grid {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: 18px;
     min-height: 0;
-    padding-right: 8px;
-    overflow-y: auto;
-    scroll-snap-type: y proximity;
 }
 .climaflo-country-page .country-topic-card {
     min-height: 360px;
     padding: clamp(22px, 3vw, 30px);
-    scroll-snap-align: start;
+    flex: 0 0 auto;
 }
 .climaflo-country-page .climate-card {
-    height: 1200px;
-    min-height: 1200px;
+    min-height: 0;
     width: 100%;
     max-width: 100%;
-    overflow: hidden;
 }
 .climaflo-country-page .energy-card {
-    height: 920px;
-    min-height: 920px;
+    min-height: 0;
+}
+.climaflo-country-page .country-chart-card {
+    margin-top: 20px;
     overflow: hidden;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 10px;
+    background: #edf3fc;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
+}
+.climaflo-country-page .country-chart-heading {
+    margin: 0;
+    padding: 14px 18px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font-size: clamp(18px, 1.15vw, 22px);
+    text-align: center;
+}
+.climaflo-country-page .country-chart-body {
+    padding: 14px 18px 18px;
 }
 .climaflo-country-page .country-chart-wrap {
     position: relative;
     width: 100%;
     max-width: 100%;
-    height: 230px;
+    height: clamp(230px, 18vw, 360px);
     margin: 18px 0 28px;
+}
+.climaflo-country-page .country-chart-wrap.is-unavailable {
+    height: clamp(100px, 8vw, 150px);
 }
 .climaflo-country-page .country-chart-wrap canvas {
     width: 100% !important;
     max-width: 100%;
 }
-.climaflo-country-page .climate-card .country-chart-wrap:last-child {
-    margin-bottom: 0;
+.climaflo-country-page .chart-unavailable-message {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    margin: 0;
+    padding: 16px;
+    color: var(--cf-muted);
+    font-size: clamp(20px, 2.4vw, 32px);
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: center;
 }
-.climaflo-country-page .energy-chart-wrap {
-    height: 230px;
-    margin: 10px 0 18px;
+.climaflo-country-page .country-chart-card.has-unavailable-data .topic-description {
+    display: none;
+}
+.climaflo-country-page .country-chart-card.has-unavailable-data .country-chart-body {
+    padding-top: 0;
+}
+.climaflo-country-page .country-chart-body .country-chart-wrap {
+    margin: 0;
 }
 .climaflo-country-page .country-topic-card h2 {
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--cf-soft-border);
-    font-size: 24px;
-}
-.climaflo-country-page .country-chart-heading {
-    margin: 0 0 4px;
-    color: var(--cf-navy);
-    font-size: 18px;
+    font-size: clamp(32px, 2vw, 40px);
 }
 .climaflo-country-page .country-topic-card .topic-description { margin-top: 0; color: var(--cf-muted); }
-.climaflo-country-page .topic-year { color: var(--cf-muted); font-size: 13px; }
+.climaflo-country-page .country-chart-body .topic-description { margin: 0 0 12px; }
+.climaflo-country-page .topic-year { color: var(--cf-navy); font-size: 13px; }
+.climaflo-country-page .year-data-disclosure {
+    width: fit-content;
+    max-width: 100%;
+    margin-bottom: 8px;
+    overflow: hidden;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 9px;
+    background: #edf3fc;
+}
+.climaflo-country-page .year-data-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+}
+.climaflo-country-page .year-data-disclosure > summary::-webkit-details-marker {
+    display: none;
+}
+.climaflo-country-page .year-data-disclosure > summary::after {
+    margin-left: 12px;
+    content: "\25BC";
+    font-size: 12px;
+}
+.climaflo-country-page .year-data-disclosure[open] > summary::after {
+    content: "\25B2";
+}
 .climaflo-country-page .energy-year-control,
 .climaflo-country-page .emissions-year-control {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 8px;
+    margin: 0;
+    padding: 14px 16px;
 }
 .climaflo-country-page .energy-year-control label,
 .climaflo-country-page .emissions-year-control label {
-    color: var(--cf-muted);
+    color: var(--cf-navy);
     font-size: 13px;
 }
 .climaflo-country-page .energy-year-control select,
 .climaflo-country-page .emissions-year-control select {
     min-width: 90px;
-    padding: 7px 30px 7px 10px;
-    border: 1px solid var(--cf-soft-border);
+    padding: 7px 38px 7px 10px;
+    border: 1px solid #2d56a2;
     border-radius: 7px;
-    background: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: #fff;
+    background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E"),
+        linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    background-position: right 8px center, right center;
+    background-repeat: no-repeat;
+    background-size: 12px 8px, 28px 100%;
     color: var(--cf-navy);
 }
 .climaflo-country-page .energy-year-control .topic-year,
@@ -414,33 +497,61 @@ REVIEW E07 - Test T11
     display: grid;
     place-items: center;
     width: 100%;
-    min-height: 280px;
+    min-height: clamp(280px, 22vw, 440px);
     overflow: hidden;
 }
 .climaflo-country-page #country-flag {
     width: 100%;
-    height: 280px;
+    height: clamp(280px, 22vw, 440px);
     object-fit: contain;
     filter: drop-shadow(0 6px 10px rgb(7 31 67 / 28%));
 }
-.climaflo-country-page .country-topic-card dl {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    margin: 18px 0 0;
-}
-.climaflo-country-page .country-topic-card dl div {
-    padding: 14px;
+.climaflo-country-page .country-topic-card .year-data-table {
+    width: 80%;
+    height: clamp(140px, 8vw, 150px);
+    margin: 18px auto 0;
+    table-layout: fixed;
+    overflow: hidden;
+    border: 1px solid var(--cf-soft-border);
+    border-spacing: 0;
     border-radius: 9px;
-    background: #f5f8fc;
+    background: #edf3fc;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
 }
-.climaflo-country-page .climate-card dl {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+.climaflo-country-page .country-topic-card .year-data-table[hidden] {
+    display: none;
 }
-.climaflo-country-page .country-topic-card dt { color: var(--cf-muted); font-weight: 700; }
-.climaflo-country-page .country-topic-card dd {
-    margin: 5px 0 0;
-    padding-bottom: 14px;
+.climaflo-country-page .year-data-table th,
+.climaflo-country-page .year-data-table td {
+    padding: 8px 10px;
+    text-align: center;
+    vertical-align: middle;
+}
+.climaflo-country-page .year-data-table tr > :first-child {
+    width: 40%;
+}
+.climaflo-country-page .year-data-table thead th {
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font-weight: 700;
+}
+.climaflo-country-page .year-data-table tbody th {
+    background: #edf3fc;
+    color: var(--cf-navy);
+    font-weight: 700;
+}
+.climaflo-country-page .year-data-table tbody td {
+    color: var(--cf-navy);
+    font-weight: 700;
+}
+.climaflo-country-page .year-data-table tr > :nth-child(2) {
+    border-left: 1px solid var(--cf-soft-border);
+}
+.climaflo-country-page .year-data-table tbody tr + tr > * {
+    border-top: 1px solid var(--cf-soft-border);
+}
+.climaflo-country-page .energy-card #renewable-share {
+    text-align: center;
 }
 
 @media (max-width: 900px) {
@@ -456,9 +567,6 @@ REVIEW E07 - Test T11
         gap: 20px;
     }
     .climaflo-country-page .country-map-card { margin-bottom: 0; }
-    .climaflo-country-page .country-topic-grid {
-        overflow-y: visible;
-    }
     .climaflo-country-page .climate-card,
     .climaflo-country-page .energy-card {
         height: auto;
@@ -475,7 +583,6 @@ REVIEW E07 - Test T11
         width: min(100% - 24px, 1040px);
     }
     .climaflo-country-page .country-summary { grid-template-columns: 1fr; }
-    .climaflo-country-page .country-topic-card dl { grid-template-columns: 1fr; }
 }
 
 /* =====================================================================
