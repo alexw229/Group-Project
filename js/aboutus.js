@@ -6,8 +6,10 @@ if (aboutSections.length && !reduceMotion) {
         section.classList.remove("is-reveal-pending");
         section.classList.add("is-revealed");
     };
+    const revealTriggers = new Map();
     aboutSections.forEach(section => {
         section.classList.add("is-reveal-pending");
+        revealTriggers.set(section.querySelector("p") || section, section);
     });
 
     if ("IntersectionObserver" in window) {
@@ -15,17 +17,19 @@ if (aboutSections.length && !reduceMotion) {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
 
-                revealSection(entry.target);
+                const section = revealTriggers.get(entry.target);
+                if (section) revealSection(section);
                 observer.unobserve(entry.target);
             });
         }, { threshold: 0.1 });
 
-        aboutSections.forEach(section => observer.observe(section));
+        revealTriggers.forEach((section, trigger) => observer.observe(trigger));
     }
 
     const revealVisibleSections = () => {
         aboutSections.forEach(section => {
-            const bounds = section.getBoundingClientRect();
+            const trigger = section.querySelector("p") || section;
+            const bounds = trigger.getBoundingClientRect();
             if (bounds.top < window.innerHeight && bounds.bottom > 0) {
                 revealSection(section);
             }
