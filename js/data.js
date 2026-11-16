@@ -64,6 +64,22 @@ async function getCountryList() {
 		.sort((a, b) => a.countryName.localeCompare(b.countryName));
 }
 
+async function getMappedCountries() {
+	const countries = await getCountryList();
+	const response = await fetch("../assets/world.svg");
+	if (!response.ok) throw new Error("Could not load the world map countries");
+
+	const svgText = await response.text();
+	const svg = new DOMParser().parseFromString(svgText, "image/svg+xml");
+	if (svg.querySelector("parsererror")) throw new Error("Could not read world.svg");
+
+	const codes = new Set([...svg.querySelectorAll("path[id]")]
+		.filter(path => !path.closest("defs, clipPath, mask, pattern, marker, symbol"))
+		.map(path => path.id.toLowerCase()));
+
+	return countries.filter(country => codes.has(country.countryCode.toLowerCase()));
+}
+
 async function getEmissionHistory(countryCode) {
 	const code = (countryCode || "").trim().toLowerCase();
 	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());

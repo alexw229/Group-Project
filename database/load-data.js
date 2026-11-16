@@ -22,6 +22,8 @@ function readCsv(file) {
 
 // Climate rating: rank each country's CO2 per person against every
 // country in the same year. Lowest third Good, middle Fair, highest Poor.
+// Tie rule: countries with exactly the same CO2 per person share the same
+// rank, score and rating (rank = how many countries emit strictly less).
 function climateRatings(emission) {
   const byYear = {};
   for (const e of emission) {
@@ -30,8 +32,9 @@ function climateRatings(emission) {
   const out = [];
   for (const year in byYear) {
     const list = byYear[year].sort((a, b) => a.co2_per_capita - b.co2_per_capita);
-    list.forEach((e, i) => {
-      const score = list.length > 1 ? 100 * (1 - i / (list.length - 1)) : 50;
+    list.forEach(e => {
+      const rank = list.findIndex(x => x.co2_per_capita === e.co2_per_capita);
+      const score = list.length > 1 ? 100 * (1 - rank / (list.length - 1)) : 50;
       const [rating, colour] =
         score >= 66 ? ['Good', 'green'] : score >= 33 ? ['Fair', 'amber'] : ['Poor', 'red'];
       out.push({ iso_code: e.iso_code, recorded_year: +year, score: +score.toFixed(1), rating, colour });

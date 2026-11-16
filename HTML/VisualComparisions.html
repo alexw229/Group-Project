@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102d42">
-    <title>ClimaFlo | Explore Climate Data</title>
+    <title>ClimaFlo | Visual Comparisons</title>
     <link rel="stylesheet" href="../CSS/VisualComparisions.css">
 </head>
 <body class="climaflo-home">
@@ -17,7 +17,7 @@
         </a>
 
         <nav class="cf-nav" aria-label="Main navigation">
-            <a href="Mainpage.html" aria-current="page">Home</a>
+            <a href="Mainpage.html">Home</a>
             <details class="cf-country-menu">
                 <summary>Countries</summary>
                 <!-- Populated by the existing js/search.js from map + climate data. -->
@@ -26,7 +26,7 @@
                 </div>
             </details>
             <a href="Rank.html">Rankings</a>
-            <a href="VisualComparisions.html">Comparisons</a>
+            <a href="VisualComparisions.html" aria-current="page">Comparisons</a>
             <a href="newspage.html">News</a>
             <a href="Aboutus.html">About us</a>
         </nav>
@@ -52,46 +52,48 @@
             <div class="comparison-country-controls">
                 <div>
                     <label for="comparison-country-1">Country 1</label>
-                    <input type="search" id="comparison-country-1" class="comparison-country" list="country-suggestions"
-                        autocomplete="off">
+                    <input type="search" id="comparison-country-1" class="comparison-country" autocomplete="off">
                 </div>
                 <div>
                     <label for="comparison-country-2">Country 2</label>
-                    <input type="search" id="comparison-country-2" class="comparison-country" list="country-suggestions"
-                        autocomplete="off">
+                    <input type="search" id="comparison-country-2" class="comparison-country" autocomplete="off">
                 </div>
                 <div>
                     <label for="comparison-country-3">Country 3</label>
-                    <input type="search" id="comparison-country-3" class="comparison-country" list="country-suggestions"
-                        autocomplete="off">
+                    <input type="search" id="comparison-country-3" class="comparison-country" autocomplete="off">
                 </div>
                 <div>
                     <label for="comparison-country-4">Country 4</label>
-                    <input type="search" id="comparison-country-4" class="comparison-country" list="country-suggestions"
-                        autocomplete="off">
+                    <input type="search" id="comparison-country-4" class="comparison-country" autocomplete="off">
                 </div>
             </div>
 
             <p id="comparison-message" role="status" aria-live="polite">Loading country suggestions…</p>
-            <h2>Co2 emissions</h2>
-            <p>total CO₂ emissions in million tonnes..</p>
-            <div class="visual-comparison-chart">
-                <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
-                    role="img"></canvas>
+            <div class="comparison-chart-card">
+                <h2>CO₂ emissions</h2>
+                <p>Total CO₂ emissions in million tonnes.</p>
+                <div class="visual-comparison-chart">
+                    <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
+                        role="img"></canvas>
+                </div>
             </div>
 
-            <h2>Primary energy</h2>
-            <p>Primary energy consumption, measured in TWh.</p>
-            <div class="visual-comparison-chart">
-                <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
-                    role="img"></canvas>
+            <div class="comparison-chart-card">
+                <h2>Primary energy</h2>
+                <p>Primary energy consumption, measured in TWh.</p>
+                <div class="visual-comparison-chart">
+                    <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
+                        role="img"></canvas>
+                </div>
             </div>
 
-            <h2>Renewable energy share</h2>
-            <p>Renewable energy as a percentage of total energy.</p>
-            <div class="visual-comparison-chart">
-                <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
-                    role="img"></canvas>
+            <div class="comparison-chart-card">
+                <h2>Renewable energy share</h2>
+                <p>Renewable energy as a percentage of total energy.</p>
+                <div class="visual-comparison-chart">
+                    <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
+                        role="img"></canvas>
+                </div>
             </div>
         </section>
     </main>
@@ -103,18 +105,16 @@
 
 
 
-    <footer id="contact">
-        <hr>
-        <p>Get in contanct With the Team: <a
-                href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a>
-        </p>
-        <p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-        <p> <b>Scoial Links</b></p>
-        <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram"
-                title="Click to view Our instagram Profile!" width="30" height="30"></a>
-        <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!"
-                width="30" height="30"></a>
-        <p>&copy; ClimaFlo</p>
+    <footer id="contact" class="cf-footer">
+        <div class="cf-footer-brand">
+            <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+            <span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+        </div>
+        <div class="cf-footer-links">
+            <a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+            <a href="Aboutus.html">About us</a>
+            <a href="newspage.html">News</a>
+        </div>
     </footer>
     <script src="../js/climate-data.js"></script>
     <script src="../js/data.js"></script>

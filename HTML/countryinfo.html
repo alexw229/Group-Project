@@ -43,13 +43,18 @@
 
 
 	<main id="CountryInfoPage">
-		<h1 id="country-name">Country Info</h1>
+		<div class="country-heading" hidden>
+			<h1 id="country-name">Country Info</h1>
+		</div>
 		<section id="CountryInfo">
 			<aside class="country-summary">
 				<div class="country-map-card">
-					<div id="country-map-placeholder" aria-hidden="true"></div>
+					<div id="country-map-placeholder">
+						<img id="country-flag" hidden alt="">
+					</div>
 				</div>
-				<section class="key-points-card">
+				<section class="key-points-card" aria-labelledby="country-details-heading">
+					<h1 class="key-points-heading" id="country-details-heading">Country details</h1>
 					<dl>
 						<div>
 							<dt>Capital</dt>
@@ -70,73 +75,115 @@
 			<div class="country-topic-grid">
 				<section class="country-topic-card climate-card" aria-labelledby="climate-title">
 					<h2 id="climate-title">Emissions</h2>
-					<div class="emissions-year-control">
-						<label for="emissions-year-select">View emissions data for</label>
-						<select id="emissions-year-select" aria-label="Select emissions data year">
-							<option value="">No data available</option>
-						</select>
-						<p class="topic-year" id="emissions-year">No emissions data available</p>
-					</div>
-					<dl>
-						<div>
-							<dt>Total CO2</dt>
-							<dd id="emissions-total">Not available</dd>
+					<details class="year-data-disclosure" id="emissions-year-disclosure">
+						<summary>View emissions by year</summary>
+						<div class="emissions-year-control">
+							<label for="emissions-year-select">Year</label>
+							<select id="emissions-year-select" aria-label="Select emissions data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="emissions-year">Select a year to view emissions data.</p>
 						</div>
-						<div>
-							<dt>Land-use CO2</dt>
-							<dd id="emissions-land-use">Not available</dd>
+					</details>
+					<table class="year-data-table" id="emissions-summary" aria-label="Emissions data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Total CO2</th>
+								<td id="emissions-total">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">Land-use CO2</th>
+								<td id="emissions-land-use">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">CO2 per person</th>
+								<td id="emissions-per-capita">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="total-co2-history-title">
+						<h3 class="country-chart-heading" id="total-co2-history-title">Total CO2 history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing total CO2 emissions annually in million tonnes.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryTotalCO2Chart" aria-label="Line chart showing total CO2 emissions by year" role="img"></canvas>
+							</div>
 						</div>
-						<div>
-							<dt>CO2 per person</dt>
-							<dd id="emissions-per-capita">Not available</dd>
+					</section>
+					<section class="country-chart-card" aria-labelledby="land-use-co2-history-title">
+						<h3 class="country-chart-heading" id="land-use-co2-history-title">Land-use CO2 history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing annual CO2 emissions from land use in million tonnes.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryLandUseCO2Chart" aria-label="Line chart showing land-use CO2 emissions by year" role="img"></canvas>
+							</div>
 						</div>
-					</dl>
-					<h3 class="country-chart-heading">Total CO2 history</h3>
-					<p class="topic-description">Line graph showing total CO2 emissions annually in million tonnes.</p>
-					<div class="country-chart-wrap">
-						<canvas id="CountryTotalCO2Chart" aria-label="Line chart showing total CO2 emissions by year" role="img"></canvas>
-					</div>
-					<h3 class="country-chart-heading">Land-use CO2 history</h3>
-					<p class="topic-description">Line graph showing annual CO2 emissions from land use in million tonnes.</p>
-					<div class="country-chart-wrap">
-						<canvas id="CountryLandUseCO2Chart" aria-label="Line chart showing land-use CO2 emissions by year" role="img"></canvas>
-					</div>
-					<h3 class="country-chart-heading">CO2 per person history</h3>
-					<p class="topic-description">Line graph showing tonnes of CO2 emitted per person annually.</p>
-					<div class="country-chart-wrap">
-						<canvas id="CountryCO2Chart" aria-label="Line chart showing CO2 emissions per person by year" role="img"></canvas>
-					</div>
+					</section>
+					<section class="country-chart-card" aria-labelledby="co2-per-person-history-title">
+						<h3 class="country-chart-heading" id="co2-per-person-history-title">CO2 per person history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing tonnes of CO2 emitted per person annually.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryCO2Chart" aria-label="Line chart showing CO2 emissions per person by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
 				</section>
 
 				<section class="country-topic-card energy-card" aria-labelledby="energy-title">
 					<h2 id="energy-title">Energy</h2>
-					<div class="energy-year-control">
-						<label for="energy-year-select">View energy data for</label>
-						<select id="energy-year-select" aria-label="Select energy data year">
-							<option value="">No data available</option>
-						</select>
-						<p class="topic-year" id="energy-year">No energy data available</p>
-					</div>
-					<dl>
-						<div>
-							<dt>Primary energy</dt>
-							<dd id="primary-energy">Not available</dd>
+					<details class="year-data-disclosure" id="energy-year-disclosure">
+						<summary>View energy by year</summary>
+						<div class="energy-year-control">
+							<label for="energy-year-select">Year</label>
+							<select id="energy-year-select" aria-label="Select energy data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="energy-year">Select a year to view energy data.</p>
 						</div>
-						<div>
-							<dt>Renewable share</dt>
-							<dd id="renewable-share">Not available</dd>
+					</details>
+					<table class="year-data-table" id="energy-summary" aria-label="Energy data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Primary energy</th>
+								<td id="primary-energy">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">Renewable share</th>
+								<td id="renewable-share">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="primary-energy-history-title">
+						<h3 class="country-chart-heading" id="primary-energy-history-title">Primary energy history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing primary energy consumption annually in TWh.</p>
+							<div class="country-chart-wrap energy-chart-wrap">
+								<canvas id="CountryPrimaryEnergyChart" aria-label="Line chart showing primary energy consumption by year" role="img"></canvas>
+							</div>
 						</div>
-					</dl>
-					<h3 class="country-chart-heading">Primary energy history</h3>
-					<p class="topic-description">Line graph showing primary energy consumption annually in TWh.</p>
-					<div class="country-chart-wrap energy-chart-wrap">
-						<canvas id="CountryPrimaryEnergyChart" aria-label="Line chart showing primary energy consumption by year" role="img"></canvas>
-					</div>
-					<h3 class="country-chart-heading">Primary energy consumption &amp; renewable share</h3>
-					<p class="topic-description">Primary energy in TWh compared with renewable share percentage.</p>
-					<div class="country-chart-wrap energy-chart-wrap">
-						<canvas id="CountryRenewableEnergyChart" aria-label="Mixed chart showing primary energy consumption and renewable share by year" role="img"></canvas>
-					</div>
+					</section>
+					<section class="country-chart-card" aria-labelledby="energy-renewable-history-title">
+						<h3 class="country-chart-heading" id="energy-renewable-history-title">Primary energy consumption &amp; renewable share</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Primary energy in TWh compared with renewable share percentage.</p>
+							<div class="country-chart-wrap energy-chart-wrap">
+								<canvas id="CountryRenewableEnergyChart" aria-label="Mixed chart showing primary energy consumption and renewable share by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
 				</section>
 			</div>
 		</section>
