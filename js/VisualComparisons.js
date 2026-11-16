@@ -1,6 +1,9 @@
 const inputs = [...document.querySelectorAll(".comparison-country")];
 const message = document.getElementById("comparison-message");
-const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea"];
+const comparisonCharts = document.getElementById("comparison-charts");
+const addCountryButton = document.getElementById("add-comparison-country");
+const resetCountryButton = document.getElementById("reset-comparison-countries");
+const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea", "#dc2626", "#0f766e", "#db2777", "#4b5563"];
 
 // One entry per chart: which canvas, what to label the y-axis, and where the data comes from.
 const chartSettings = [
@@ -69,14 +72,15 @@ async function updateChart(chart, { getHistory, key }, selected) {
 
 async function init() {
 	const canvases = chartSettings.map(s => document.getElementById(s.canvasId));
-	if (!message || !inputs.length || canvases.some(c => !c)) return;
+	if (!message || !comparisonCharts || !inputs.length || !addCountryButton || !resetCountryButton || canvases.some(c => !c)) return;
 
 	try {
 		if (typeof Chart === "undefined") throw new Error("The chart library did not load.");
 
 		const countries = await getMappedCountries();
 		const charts = chartSettings.map((s, i) => createChart(canvases[i], s.yLabel));
-		const defaultText = "Select up to four countries to compare their emissions and energy.";
+		const countrySlots = [...document.querySelectorAll(".comparison-country-slot")];
+		const defaultText = "Select up to eight countries to compare their emissions and energy.";
 		message.textContent = defaultText;
 		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName));
 		const countryMenus = inputs.map(input => {
@@ -92,6 +96,28 @@ async function init() {
 			input.insertAdjacentElement("afterend", menu);
 
 			return { input, menu, activeIndex: -1 };
+		});
+
+		addCountryButton.addEventListener("click", () => {
+			const nextSlot = countrySlots.find(slot => slot.hidden);
+			if (!nextSlot) return;
+
+			nextSlot.hidden = false;
+			addCountryButton.hidden = countrySlots.every(slot => !slot.hidden);
+			nextSlot.querySelector(".comparison-country").focus();
+		});
+
+		resetCountryButton.addEventListener("click", () => {
+			inputs.forEach(input => {
+				input.value = "";
+			});
+			countrySlots.forEach((slot, index) => {
+				slot.hidden = index > 0;
+			});
+			countryMenus.forEach(hideCountryMenu);
+			addCountryButton.hidden = false;
+			showSelectionStatus();
+			refresh();
 		});
 
 		function hideCountryMenu(state) {
@@ -122,17 +148,22 @@ async function init() {
 			}
 		}
 
-		function renderCountryMenu(state) {
-			const query = state.input.value.trim().toLocaleLowerCase();
-			const matches = sortedCountries.filter(country =>
-				country.countryName.toLocaleLowerCase().includes(query)
-			);
+		function renderCountryMenu(state, filterText = state.input.value) {
+			const query = filterText.trim().toLocaleLowerCase();
+			const selectedElsewhere = new Set(inputs
+				.filter(input => input !== state.input)
+				.map(input => input.value.trim().toLocaleLowerCase())
+				.filter(Boolean));
+			const matches = sortedCountries.filter(country => {
+				const name = country.countryName.toLocaleLowerCase();
+				return !selectedElsewhere.has(name) && name.includes(query);
+			});
 			const heading = document.createElement("p");
 			heading.className = "cf-dropdown-status";
 			heading.setAttribute("aria-hidden", "true");
 			heading.textContent = query
 				? `${matches.length} matching countries`
-				: `${sortedCountries.length} countries · A–Z`;
+				: `${matches.length} countries · A–Z`;
 			state.menu.replaceChildren(heading);
 
 			if (!matches.length) {
@@ -158,6 +189,14 @@ async function init() {
 		}
 
 		function chooseCountry(state, countryName) {
+			const alreadySelected = inputs.some(input =>
+				input !== state.input && input.value.trim().toLocaleLowerCase() === countryName.toLocaleLowerCase()
+			);
+			if (alreadySelected) {
+				renderCountryMenu(state, state.input.value);
+				return;
+			}
+
 			state.input.value = countryName;
 			state.input.dispatchEvent(new Event("input", { bubbles: true }));
 			state.input.dispatchEvent(new Event("change", { bubbles: true }));
@@ -175,6 +214,13 @@ async function init() {
 			if (errors.length) return;
 
 			try {
+				if (selected.length) {
+					const wasHidden = comparisonCharts.hidden;
+					comparisonCharts.hidden = false;
+					if (wasHidden) charts.forEach(chart => chart.resize());
+				} else {
+					comparisonCharts.hidden = true;
+				}
 				await Promise.all(charts.map((chart, i) => updateChart(chart, chartSettings[i], selected)));
 			} catch (error) {
 				console.error("Couldn't update country comparisons:", error);
@@ -187,7 +233,7 @@ async function init() {
 				countryMenus.forEach(other => {
 					if (other !== state) hideCountryMenu(other);
 				});
-				renderCountryMenu(state);
+				renderCountryMenu(state, "");
 			});
 			state.input.addEventListener("input", () => {
 				renderCountryMenu(state);
@@ -197,7 +243,7 @@ async function init() {
 			state.input.addEventListener("keydown", event => {
 				if (event.key === "ArrowDown" || event.key === "ArrowUp") {
 					event.preventDefault();
-					if (state.menu.hidden) renderCountryMenu(state);
+					if (state.menu.hidden) renderCountryMenu(state, "");
 					const options = state.menu.querySelectorAll('[role="option"]');
 					if (!options.length) return;
 					const direction = event.key === "ArrowDown" ? 1 : -1;

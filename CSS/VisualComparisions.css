@@ -242,6 +242,15 @@ REVIEW E07 - Test T11
     align-items: stretch;
 }
 
+.comparison-country-actions {
+    gap: 8px;
+}
+
+.comparison-country-slot[hidden],
+.comparison-add-country[hidden] {
+    display: none;
+}
+
 .comparison-country-controls label {
     display: flex;
     flex: 0 0 88px;
@@ -269,6 +278,44 @@ REVIEW E07 - Test T11
     color: #1d3356;
     font: inherit;
     font-size: 14px;
+}
+
+.comparison-add-country {
+    align-self: stretch;
+    justify-self: start;
+    width: fit-content;
+    padding: 10px 12px;
+    border: 1px solid #2d56a2;
+    border-radius: 8px;
+    background: #2d56a2;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comparison-add-country:hover {
+    background: #254679;
+}
+
+.comparison-reset-countries {
+    align-self: stretch;
+    justify-self: start;
+    width: fit-content;
+    padding: 8px 10px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    background: #fff;
+    color: #2d56a2;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comparison-reset-countries:hover {
+    background: #edf2ff;
 }
 
 .comparison-country-menu {
@@ -308,35 +355,36 @@ REVIEW E07 - Test T11
 
 .comparison-chart-card {
     margin-top: 20px;
-    padding: clamp(16px, 2.5vw, 26px);
-    border: 1px solid rgba(139, 169, 219, .32);
-    border-radius: 14px;
-    background: linear-gradient(145deg, #fff, #f8faff);
-    box-shadow: 0 8px 20px rgba(9, 31, 47, .08);
+    overflow: hidden;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 10px;
+    background: #edf3fc;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
 }
 
-.comparison-chart-card h2 {
-    margin: 0 0 6px;
-    color: #20385f;
-    font-size: clamp(20px, 2vw, 25px);
-    font-weight: 750;
+.comparison-chart-heading {
+    margin: 0;
+    padding: 14px 18px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font-size: clamp(18px, 1.15vw, 22px);
+    text-align: center;
 }
 
-.comparison-chart-card > p {
-    margin: 0 0 14px;
+.comparison-chart-body {
+    padding: 14px 18px 18px;
+}
+
+.comparison-chart-body > p {
+    margin: 0 0 12px;
     color: var(--cf-muted);
-    font-size: 14px;
     line-height: 1.5;
 }
 
 .visual-comparison-chart {
     position: relative;
     width: 100%;
-    height: 340px;
-    padding: 16px;
-    border: 1px solid rgba(139, 169, 219, .25);
-    border-radius: 12px;
-    background: #fff;
+    height: clamp(230px, 18vw, 360px);
 }
 
 .visual-comparison-chart canvas {
@@ -418,8 +466,7 @@ REVIEW E07 - Test T11
     #VisualComparisonsPage { padding: 20px 12px 30px; }
     #Chart { padding: 20px 16px; }
     .comparison-country-controls { grid-template-columns: minmax(0, 1fr); }
-    .comparison-chart-card { padding: 16px; }
-    .visual-comparison-chart { height: 280px; padding: 10px; }
+    .comparison-chart-body { padding: 12px 14px 14px; }
     .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
     .climaflo-home .cf-footer-brand { justify-content: center; }
     .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }

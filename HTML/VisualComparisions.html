@@ -48,51 +48,79 @@
     <main id="VisualComparisonsPage">
         <section id="Chart">
             <h1>Visual Comparisons</h1>
-            <p>Compare emissions and energy across years. Choose up to four countries from the suggestions; your choices apply to all charts.</p>
+            <p>Compare emissions and energy across years. Choose up to eight countries from the suggestions; your choices apply to all charts.</p>
             <div class="comparison-country-controls">
-                <div>
+                <div class="comparison-country-slot">
                     <label for="comparison-country-1">Country 1</label>
                     <input type="search" id="comparison-country-1" class="comparison-country" autocomplete="off">
                 </div>
-                <div>
+                <div class="comparison-country-slot" hidden>
                     <label for="comparison-country-2">Country 2</label>
                     <input type="search" id="comparison-country-2" class="comparison-country" autocomplete="off">
                 </div>
-                <div>
+                <div class="comparison-country-slot" hidden>
                     <label for="comparison-country-3">Country 3</label>
                     <input type="search" id="comparison-country-3" class="comparison-country" autocomplete="off">
                 </div>
-                <div>
+                <div class="comparison-country-slot" hidden>
                     <label for="comparison-country-4">Country 4</label>
                     <input type="search" id="comparison-country-4" class="comparison-country" autocomplete="off">
+                </div>
+                <div class="comparison-country-slot" hidden>
+                    <label for="comparison-country-5">Country 5</label>
+                    <input type="search" id="comparison-country-5" class="comparison-country" autocomplete="off">
+                </div>
+                <div class="comparison-country-slot" hidden>
+                    <label for="comparison-country-6">Country 6</label>
+                    <input type="search" id="comparison-country-6" class="comparison-country" autocomplete="off">
+                </div>
+                <div class="comparison-country-slot" hidden>
+                    <label for="comparison-country-7">Country 7</label>
+                    <input type="search" id="comparison-country-7" class="comparison-country" autocomplete="off">
+                </div>
+                <div class="comparison-country-slot" hidden>
+                    <label for="comparison-country-8">Country 8</label>
+                    <input type="search" id="comparison-country-8" class="comparison-country" autocomplete="off">
+                </div>
+                <div class="comparison-country-actions">
+                    <button type="button" class="comparison-add-country" id="add-comparison-country">Add country</button>
+                    <button type="button" class="comparison-reset-countries" id="reset-comparison-countries">Reset countries</button>
                 </div>
             </div>
 
             <p id="comparison-message" role="status" aria-live="polite">Loading country suggestions…</p>
-            <div class="comparison-chart-card">
-                <h2>CO₂ emissions</h2>
-                <p>Total CO₂ emissions in million tonnes.</p>
-                <div class="visual-comparison-chart">
-                    <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
-                        role="img"></canvas>
+            <div id="comparison-charts" hidden>
+                <div class="comparison-chart-card">
+                    <h2 class="comparison-chart-heading">CO₂ emissions</h2>
+                    <div class="comparison-chart-body">
+                        <p>Total CO₂ emissions in million tonnes.</p>
+                        <div class="visual-comparison-chart">
+                            <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
+                                role="img"></canvas>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="comparison-chart-card">
-                <h2>Primary energy</h2>
-                <p>Primary energy consumption, measured in TWh.</p>
-                <div class="visual-comparison-chart">
-                    <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
-                        role="img"></canvas>
+                <div class="comparison-chart-card">
+                    <h2 class="comparison-chart-heading">Primary energy</h2>
+                    <div class="comparison-chart-body">
+                        <p>Primary energy consumption, measured in TWh.</p>
+                        <div class="visual-comparison-chart">
+                            <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
+                                role="img"></canvas>
+                        </div>
+                    </div>
                 </div>
-            </div>
 
-            <div class="comparison-chart-card">
-                <h2>Renewable energy share</h2>
-                <p>Renewable energy as a percentage of total energy.</p>
-                <div class="visual-comparison-chart">
-                    <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
-                        role="img"></canvas>
+                <div class="comparison-chart-card">
+                    <h2 class="comparison-chart-heading">Renewable energy share</h2>
+                    <div class="comparison-chart-body">
+                        <p>Renewable energy as a percentage of total energy.</p>
+                        <div class="visual-comparison-chart">
+                            <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
+                                role="img"></canvas>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
