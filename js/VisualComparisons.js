@@ -65,6 +65,7 @@ async function updateChart(chart, { getHistory, key }, selected) {
 		};
 	});
 	chart.update();
+
 }
 
 async function init() {
