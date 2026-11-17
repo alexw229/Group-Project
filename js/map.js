@@ -126,7 +126,7 @@ function startMap() {
 
             path.map-country:hover,
             path.map-country:focus {
-                fill: #a8c77b;
+                fill: #43b965;
                 stroke: #000000;
                 stroke-width: 2;
                 vector-effect: non-scaling-stroke;

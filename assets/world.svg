@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1001" id="world-map">
 <!-- MAP COLOURS: Adjust these four hex values to change the gradients. -->
 <defs>
-  <!-- Dark blue to lighter blue: ocean stays fixed when countries zoom. -->
+  
   <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#16488a" />
     <stop offset="100%" stop-color="#5cace0" />
   </linearGradient>
-  <!-- Dark green to brighter green: applied to EVERY country path. -->
+  
   <linearGradient id="countryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#196b3b" />
     <stop offset="100%" stop-color="#43b965" />

@@ -1,0 +1,55 @@
+/* Shared contact popup in the existing ClimaFlo navy palette. */
+body.cf-contact-open { overflow: hidden; }
+.cf-contact-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    border: 1px solid #819bc3;
+    border-radius: 18px;
+    background: #f3f6fb;
+    color: #1c365c;
+    box-shadow: 0 24px 70px rgba(8, 28, 46, .4);
+    font: 14px/1.6 Arial, Helvetica, sans-serif;
+    overflow-y: auto;
+}
+.cf-contact-dialog::backdrop { background: rgba(5, 18, 38, .72); }
+.cf-contact-dialog * { box-sizing: border-box; }
+.cf-contact-top, .cf-contact-bottom { padding: 28px 32px; }
+.cf-contact-top {
+    background: linear-gradient(111deg, #0e2346, #183762 65%, #2b528d);
+    color: #e4ecff;
+    border-bottom: 1px solid #819bc3;
+}
+.cf-contact-logo { display: block; width: 200px; height: 64px; object-fit: contain; margin: 0 0 18px; }
+.cf-contact-dialog h2 { margin: 4px 0 8px; font-size: 25px; line-height: 1.25; }
+.cf-contact-dialog p { margin: 0 0 14px; }
+.cf-contact-dialog .cf-contact-label { margin: 0; font-size: 10px; font-weight: 800; letter-spacing: 1.6px; }
+.cf-contact-top .cf-contact-label { color: #bad4ff; }
+.cf-contact-details { margin: 18px 0 0; }
+.cf-contact-details div { margin-top: 10px; }
+.cf-contact-details dt { color: #bad4ff; font-size: 11px; font-weight: bold; }
+.cf-contact-details dd { margin: 0; }
+.cf-contact-details a { color: #fff; overflow-wrap: anywhere; text-underline-offset: 3px; }
+.cf-contact-close {
+    position: absolute; top: 12px; right: 12px; width: 36px; height: 36px;
+    border: 1px solid #819bc3; border-radius: 8px;
+    background: #203e6b; color: #fff; cursor: pointer; font-size: 25px;
+}
+.cf-contact-dialog label { display: block; font-weight: bold; margin-bottom: 7px; }
+.cf-contact-dialog input {
+    width: 100%; padding: 12px; border: 1px solid #9aafd0; border-radius: 8px;
+    background: #fff; color: #1c365c; font: inherit;
+}
+.cf-contact-dialog .cf-contact-help { margin: 10px 0 16px; font-size: 12px; color: #526985; }
+.cf-newsletter-submit {
+    width: 100%; padding: 12px 18px; border: 1px solid #23478c; border-radius: 8px;
+    background: #2d56a2; color: #fff; font: inherit; font-weight: bold; cursor: pointer;
+}
+.cf-newsletter-submit:hover { background: #23478c; }
+.cf-contact-dialog :focus-visible { outline: 3px solid #92b6ef; outline-offset: 3px; }
+.cf-contact-dialog .cf-newsletter-status { margin: 12px 0 0; font-size: 13px; }
+.cf-newsletter-status:empty { display: none; }
+@media (max-width: 480px) {
+    .cf-contact-top, .cf-contact-bottom { padding: 24px 20px; }
+    .cf-contact-logo { width: 175px; }
+}
