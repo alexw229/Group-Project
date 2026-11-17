@@ -1,5 +1,6 @@
 // ClimaFlo carousel: read only the articles defined in HTML/newspage.html.
 // Updating the cards on the News page also updates the homepage carousel.
+// Each story links to the article URL in its News-page title link.
 (() => {
     const carousel = document.getElementById("cf-carousel");
     if (!carousel) return;
@@ -31,8 +32,10 @@
 
         const items = entries.map(article => {
             const picture = article.querySelector("img.cf-news-image");
-            const title = article.querySelector(".cf-entry-title")?.textContent.trim();
+            const titleLink = article.querySelector(".cf-entry-title");
+            const title = titleLink?.textContent.trim();
             if (!title) return null;
+            const articleUrl = externalUrl(titleLink.getAttribute("href"));
             return {
                 id: article.id,
                 title,
@@ -40,11 +43,35 @@
                 summary: article.querySelector(".cf-news-summary")?.textContent.trim() || "",
                 image: picture ? new URL(picture.getAttribute("src"), newsUrl).href : "",
                 alt: picture?.getAttribute("alt") || "Climate news illustration",
-                url: `${newsUrl.pathname}#${encodeURIComponent(article.id)}`
+                credit: article.querySelector(".cf-image-credit")?.textContent.trim() || "Illustrative image",
+                // Link straight to the publisher's article; fall back to the card on the News page.
+                url: articleUrl || `${newsUrl.pathname}#${encodeURIComponent(article.id)}`,
+                external: Boolean(articleUrl),
+                source: article.dataset.source || "the original site"
             };
         }).filter(Boolean);
         if (!items.length) throw new Error("No valid News-page articles found");
         return items;
+    }
+
+    // Returns the full URL for an http(s) article link, or "" for "#anchors",
+    // missing links, or anything else (e.g. javascript: URLs).
+    function externalUrl(href) {
+        if (!href || href.startsWith("#")) return "";
+        try {
+            const url = new URL(href, newsUrl);
+            return url.protocol === "http:" || url.protocol === "https:" ? url.href : "";
+        } catch {
+            return "";
+        }
+    }
+
+    function linkTo(anchor, story) {
+        anchor.href = story.url;
+        if (story.external) {
+            anchor.target = "_blank";
+            anchor.rel = "noopener noreferrer";
+        }
     }
 
     function show(index) {
@@ -57,8 +84,11 @@
         if (story.image) {
             const imageLink = document.createElement("a");
             imageLink.className = "cf-story-photo-link";
-            imageLink.href = story.url;
-            imageLink.setAttribute("aria-label", `Read: ${story.title}`);
+            linkTo(imageLink, story);
+            // The title and "Read on" links below lead to the same article,
+            // so keep this duplicate photo link out of the tab order and screen readers.
+            imageLink.tabIndex = -1;
+            imageLink.setAttribute("aria-hidden", "true");
             const imageBox = document.createElement("div");
             imageBox.className = "cf-news-image-box";
             const image = document.createElement("img");
@@ -68,7 +98,7 @@
             image.loading = "lazy";
             const credit = document.createElement("span");
             credit.className = "cf-image-credit";
-            credit.textContent = "Illustrative image";
+            credit.textContent = story.credit;
             imageBox.append(image, credit);
             imageLink.appendChild(imageBox);
             article.appendChild(imageLink);
@@ -80,15 +110,25 @@
         const heading = document.createElement("h3");
         const titleLink = document.createElement("a");
         titleLink.className = "cf-story-title-link";
-        titleLink.href = story.url;
+        linkTo(titleLink, story);
         titleLink.textContent = story.title;
         heading.appendChild(titleLink);
         const summary = document.createElement("p");
         summary.textContent = story.summary;
         const link = document.createElement("a");
         link.className = "cf-story-link";
-        link.href = story.url;
-        link.textContent = "Read on News page";
+        linkTo(link, story);
+        if (story.external) {
+            const arrow = document.createElement("span");
+            arrow.setAttribute("aria-hidden", "true");
+            arrow.textContent = " ↗";
+            const newTab = document.createElement("span");
+            newTab.className = "cf-visually-hidden";
+            newTab.textContent = " (opens in a new tab)";
+            link.append(`Read on ${story.source}`, arrow, newTab);
+        } else {
+            link.textContent = "Read on News page";
+        }
         article.append(tag, heading, summary, link);
         content.replaceChildren(article);
         count.textContent = `${current + 1} / ${stories.length}`;
@@ -121,7 +161,7 @@
             carousel.hidden = false;
             status.hidden = true;
             retry.hidden = true;
-            note.textContent = "Sample articles · Synced from the News page every 2 minutes.";
+            note.textContent = "Synced from the News page every 2 minutes · Stories open on the publisher's site.";
             prev.disabled = next.disabled = stories.length < 2;
             show(current);
             startRotation();
@@ -134,7 +174,7 @@
                 retry.hidden = false;
                 status.textContent = "Could not load the News page. Run the project with Live Server, then try again.";
             } else {
-                note.textContent = "Showing previously loaded sample stories. News page temporarily unavailable.";
+                note.textContent = "Showing previously loaded stories. News page temporarily unavailable.";
             }
         }
     }

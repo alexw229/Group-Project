@@ -38,56 +38,74 @@
         <section class="cf-news-page-hero">
             <p class="cf-eyebrow">CLIMAFLO NEWS</p>
             <h1>Climate news and updates</h1>
-            <p>This page supplies the articles displayed in the homepage carousel. The stories below are placeholders for development, not current news reports.</p>
-            <span id="cf-news-page-updated">Sample content · Live publisher integration not connected</span>
+            <p>Recent climate and energy stories from trusted sources. Each story links to the original article, which opens in a new tab. The homepage carousel shows the same stories.</p>
+            <span id="cf-news-page-updated">Stories selected <time datetime="2026-11-17">17 November 2026</time></span>
         </section>
         <section class="cf-directory" aria-label="Featured climate stories">
             <div class="cf-directory-heading">
                 <h2>Featured stories</h2>
-                <p>Three sample stories · News page is the single source</p>
+                <p>Three stories · Links go to the original publisher</p>
             </div>
             <!--
                 NEWS CONTENT: Edit, add, or remove these article cards to change the
                 homepage carousel. The homepage reads these cards every two minutes.
-                Keep a unique id and the .cf-news-entry class on every article.
-                The pictures already exist in this project's images folder.
+
+                To add a story, copy one <article> and change:
+                  - id            a unique id, e.g. "story-ocean"
+                  - data-tag      topic label shown on the card and the carousel
+                  - data-source   publisher name, used for the "Read on ..." link
+                  - the article URL (it appears in THREE places: the photo link,
+                    the title link and the "Read on ..." link)
+                  - the headline, your own short summary, the source and the date
+                Keep the .cf-news-entry class on every article. The homepage
+                carousel takes its link from the title (.cf-entry-title) href.
+                Photos come from our images folder, not the publisher's article
+                (news sites' photos are copyrighted). Pick one that matches the
+                story, write alt text describing what the photo actually shows,
+                and keep "Illustrative image" in .cf-image-credit, adding the
+                photographer if known. The homepage carousel copies that label.
+                wind_farm.avif: U.S. Department of Energy, public domain -
+                https://commons.wikimedia.org/wiki/File:Power_County_Wind_Farm_002.jpg
             -->
             <div class="cf-news-list" id="cf-news-list">
-                <article class="cf-directory-card cf-news-entry" id="story-ice" data-tag="Climate science · Sample">
-                    <a class="cf-directory-photo-link" href="#story-ice" aria-label="View melting ice story">
+                <article class="cf-directory-card cf-news-entry" id="story-ice" data-tag="Climate science" data-source="NASA Science">
+                    <a class="cf-directory-photo-link" href="https://science.nasa.gov/science-research/earth-science/climate-science/sea-ice/arctic-sea-ice-2026-min/" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                         <div class="cf-news-image-box">
-                            <img class="cf-news-image" src="../images/Ice_melt.avif" alt="Ice floating on cold water" loading="lazy">
+                            <img class="cf-news-image" src="../images/Ice_melt.avif" alt="Broken sea ice floating on dark blue water" loading="lazy">
                             <span class="cf-image-credit">Illustrative image</span>
                         </div>
                     </a>
-                    <span class="cf-page-tag">Climate science · Sample</span>
-                    <h3><a class="cf-entry-title" href="#story-ice">Why melting ice matters</a></h3>
-                    <p class="cf-news-summary">A sample topic exploring ice loss, changing ecosystems and why long-term observations matter for understanding climate trends.</p>
-                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                    <span class="cf-page-tag">Climate science</span>
+                    <h3><a class="cf-entry-title" href="https://science.nasa.gov/science-research/earth-science/climate-science/sea-ice/arctic-sea-ice-2026-min/" target="_blank" rel="noopener noreferrer">Arctic Sea Ice Reaches 2026 Annual Minimum Extent</a></h3>
+                    <p class="cf-news-summary">Arctic sea ice shrank to about 4.6 million square kilometres on 12 September, tying 2008, 2010 and 2025 for the 10th-lowest minimum in the satellite record. The 20 lowest minimums on record have all come since 2007.</p>
+                    <span class="cf-story-meta">NASA Science · <time datetime="2026-09-23">23 September 2026</time></span>
+                    <a class="cf-news-source-link" href="https://science.nasa.gov/science-research/earth-science/climate-science/sea-ice/arctic-sea-ice-2026-min/" target="_blank" rel="noopener noreferrer">Read on NASA Science<span aria-hidden="true"> ↗</span><span class="cf-visually-hidden"> (opens in a new tab)</span></a>
                 </article>
-                <article class="cf-directory-card cf-news-entry" id="story-energy" data-tag="Renewable energy · Sample">
-                    <a class="cf-directory-photo-link" href="#story-energy" aria-label="View renewable energy story">
+                <article class="cf-directory-card cf-news-entry" id="story-energy" data-tag="Renewable energy" data-source="IEA">
+                    <a class="cf-directory-photo-link" href="https://www.iea.org/news/energy-security-concerns-spur-faster-renewables-growth-across-a-widening-constellation-of-countries" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                         <div class="cf-news-image-box">
-                            <img class="cf-news-image" src="../images/Free_image_1.avif" alt="Environmental awareness illustration" loading="lazy">
-                            <span class="cf-image-credit">Illustrative image</span>
+                            <img class="cf-news-image" src="../images/wind_farm.avif" alt="Wind turbines on rolling farmland with snowy mountains behind" loading="lazy">
+                            <span class="cf-image-credit">Illustrative image · Photo: U.S. Department of Energy</span>
                         </div>
                     </a>
-                    <span class="cf-page-tag">Renewable energy · Sample</span>
-                    <h3><a class="cf-entry-title" href="#story-energy">Understanding renewable energy</a></h3>
-                    <p class="cf-news-summary">A sample introduction to energy sources and how changes in energy generation can be explored using country-level statistics.</p>
-                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                    <span class="cf-page-tag">Renewable energy</span>
+                    <h3><a class="cf-entry-title" href="https://www.iea.org/news/energy-security-concerns-spur-faster-renewables-growth-across-a-widening-constellation-of-countries" target="_blank" rel="noopener noreferrer">Energy security concerns spur faster renewables growth across a widening constellation of countries</a></h3>
+                    <p class="cf-news-summary">The International Energy Agency's Renewables 2026 report expects global renewable power capacity to grow by almost 4,800 GW between 2026 and 2031, nearly 60% more than in the previous six years, as countries look to secure their energy supplies.</p>
+                    <span class="cf-story-meta">International Energy Agency · <time datetime="2026-11-06">6 November 2026</time></span>
+                    <a class="cf-news-source-link" href="https://www.iea.org/news/energy-security-concerns-spur-faster-renewables-growth-across-a-widening-constellation-of-countries" target="_blank" rel="noopener noreferrer">Read on IEA<span aria-hidden="true"> ↗</span><span class="cf-visually-hidden"> (opens in a new tab)</span></a>
                 </article>
-                <article class="cf-directory-card cf-news-entry" id="story-emissions" data-tag="Emissions · Sample">
-                    <a class="cf-directory-photo-link" href="#story-emissions" aria-label="View emissions story">
+                <article class="cf-directory-card cf-news-entry" id="story-emissions" data-tag="Emissions" data-source="Carbon Brief">
+                    <a class="cf-directory-photo-link" href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
                         <div class="cf-news-image-box">
-                            <img class="cf-news-image" src="../images/free_image_2.avif" alt="Industrial activity with air emissions" loading="lazy">
+                            <img class="cf-news-image" src="../images/Free_image_1.avif" alt="Thick smoke rising from industrial chimneys" loading="lazy">
                             <span class="cf-image-credit">Illustrative image</span>
                         </div>
                     </a>
-                    <span class="cf-page-tag">Emissions · Sample</span>
-                    <h3><a class="cf-entry-title" href="#story-emissions">Exploring changes in emissions</a></h3>
-                    <p class="cf-news-summary">A sample story on comparing emissions measurements between countries and why the year, units and data source are important.</p>
-                    <span class="cf-story-meta">ClimaFlo sample content · Not a live report</span>
+                    <span class="cf-page-tag">Emissions</span>
+                    <h3><a class="cf-entry-title" href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" target="_blank" rel="noopener noreferrer">Analysis: Fossil-fuel CO2 emissions set to dip in 2026 as Iran conflict hits oil use</a></h3>
+                    <p class="cf-news-summary">Global Carbon Project figures suggest fossil CO2 emissions will fall by about 0.4% in 2026, to 38.2 billion tonnes, mainly because oil use dropped. Including land-use change, total CO2 emissions are still set to reach a record 43.3 billion tonnes.</p>
+                    <span class="cf-story-meta">Carbon Brief · <time datetime="2026-11-10">10 November 2026</time></span>
+                    <a class="cf-news-source-link" href="https://www.carbonbrief.org/analysis-fossil-fuel-co2-emissions-set-to-dip-in-2026-as-iran-conflict-hits-oil-use" target="_blank" rel="noopener noreferrer">Read on Carbon Brief<span aria-hidden="true"> ↗</span><span class="cf-visually-hidden"> (opens in a new tab)</span></a>
                 </article>
             </div>
         </section>

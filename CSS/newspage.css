@@ -322,11 +322,30 @@ REVIEW E07 - Test T11
 }
 .cf-news-page .cf-news-entry .cf-story-meta {
     display: block;
-    margin: 12px 0 0;
+    margin: 12px 0 14px;
     color: #c2d3ed;
     font-size: 11px;
     line-height: 1.45;
 }
+/* Column layout keeps the "Read on ..." link at the bottom of every card,
+   even when headlines are different lengths. */
+.cf-news-page .cf-directory-card.cf-news-entry { display: flex; flex-direction: column; }
+.cf-news-page .cf-news-entry .cf-page-tag { align-self: flex-start; }
+/* External link to the original article - matches the homepage .cf-story-link. */
+.cf-news-page .cf-news-source-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 8px 11px;
+    border: 1px solid rgba(160, 189, 241, .46);
+    border-radius: 8px;
+    color: #fff;
+    background: rgba(100, 143, 218, .24);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .15s ease;
+}
+.cf-news-page .cf-news-source-link:hover { background: rgba(114, 162, 239, .40); }
 
 /* =====================================================================
    SHARED - CLIMAFLO FOOTER. Identical copy in Mainpage, countryinfo
