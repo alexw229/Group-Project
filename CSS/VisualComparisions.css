@@ -1,10 +1,6 @@
 /* VisualComparisions.css - styles for HTML/VisualComparisions.html
    Sections marked SHARED are copied into other page stylesheets;
    if you change one, change every copy. */
-/* Note: the page content (#Chart, .comparison-country-controls,
-   .visual-comparison-chart) has no styles of its own yet - add them at
-   the bottom of this file. */
-
 /* =====================================================================
    SHARED - CLIMAFLO BASE + HEADER. Identical copy in Mainpage, Aboutus,
    VisualComparisions, countryinfo and newspage .css: keep them in sync.
@@ -90,7 +86,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-nav a,
 .climaflo-home .cf-country-menu > summary {
     color: #e4ecff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -130,7 +126,7 @@ REVIEW E07 - Test T11
     border-bottom: 1px solid #dce5f5;
     background: #f3f6fc;
     color: #3a5680;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
 }
 .climaflo-home .cf-dropdown a {
@@ -138,7 +134,7 @@ REVIEW E07 - Test T11
     padding: 9px 11px;
     border-radius: 8px;
     color: #29456c;
-    font-size: 13px;
+    font-size: .8125rem;
     text-decoration: none;
 }
 .climaflo-home .cf-dropdown a:hover,
@@ -174,7 +170,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: rgba(255, 255, 255, .97);
     color: #1d3356;
-    font-size: 13px;
+    font-size: .8125rem;
 }
 .climaflo-home .cf-search button {
     padding: 11px 15px;
@@ -182,7 +178,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: #2d56a2;
     color: #fff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     cursor: pointer;
     transition: background .15s ease;
@@ -197,20 +193,208 @@ REVIEW E07 - Test T11
     border-radius: 5px;
     background: #fff;
     color: #922828;
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-home #search-message:empty { display: none; }
 
-/* =====================================================================
-   SHARED - PLAIN FOOTER. Identical copy in Aboutus and VisualComparisions .css.
-   ===================================================================== */
-footer#contact {
-    margin-top: 20px;
+#VisualComparisonsPage {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 34px clamp(18px, 3vw, 58px) 48px;
 }
 
-#contact {
-	text-align: center;
-	padding: 20px;
+#Chart {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: var(--cf-shadow);
+}
+
+#Chart > h1 {
+    margin: 0 0 12px;
+    color: #20385f;
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.5px;
+}
+
+#Chart > p:first-of-type {
+    max-width: 850px;
+    margin: 0 auto 24px;
+    color: #536b8d;
+    line-height: 1.65;
+}
+
+.comparison-country-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0 12px;
+}
+
+.comparison-country-controls > div {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.comparison-country-controls label {
+    display: flex;
+    flex: 0 0 88px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 1px solid #2d56a2;
+    border-radius: 8px 0 0 8px;
+    background: #2d56a2;
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.comparison-country-controls input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #becde8;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    background: #f9fbff;
+    color: #1d3356;
+    font: inherit;
+    font-size: .875rem;
+}
+
+.comparison-country-menu {
+    top: calc(100% + 8px);
+    left: 0;
+    width: max(100%, 260px);
+    max-width: calc(100vw - 30px);
+}
+
+.comparison-country-menu[hidden] {
+    display: none;
+}
+
+.comparison-country-menu [role="option"] {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #29456c;
+    font-size: .8125rem;
+    cursor: pointer;
+}
+
+.comparison-country-menu [role="option"]:hover,
+.comparison-country-menu [role="option"].is-active {
+    background: #edf2ff;
+    color: #294e9d;
+    box-shadow: inset 0 0 0 2px #b8cbed;
+}
+
+#comparison-message {
+    min-height: 1.5em;
+    margin: 12px 0 28px;
+    color: var(--cf-muted);
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+
+.comparison-chart-card {
+    margin-top: 20px;
+    padding: clamp(16px, 2.5vw, 26px);
+    border: 1px solid rgba(139, 169, 219, .32);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #fff, #f8faff);
+    box-shadow: 0 8px 20px rgba(9, 31, 47, .08);
+}
+
+.comparison-chart-card h2 {
+    margin: 0 0 6px;
+    color: #20385f;
+    font-size: clamp(1.25rem, 2vw, 1.5625rem);
+    font-weight: 750;
+}
+
+.comparison-chart-card > p {
+    margin: 0 0 14px;
+    color: var(--cf-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+.visual-comparison-chart {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    padding: 16px;
+    border: 1px solid rgba(139, 169, 219, .25);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.visual-comparison-chart canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* =====================================================================
+   SHARED - CLIMAFLO FOOTER. Matches Mainpage, countryinfo and newspage.
+   ===================================================================== */
+.climaflo-home #contact.cf-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 23px clamp(20px, 3vw, 54px);
+    border-top: 1px solid rgba(153, 180, 231, .35);
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #dae6f8;
+    font-size: .75rem;
+    text-align: left;
+    box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
+}
+.climaflo-home .cf-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+.climaflo-home .cf-footer-logo-img {
+    display: block;
+    width: 236px;
+    height: 72px;
+    object-fit: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .14));
+}
+.climaflo-home .cf-footer-credit {
+    color: #e0e9fa;
+    font-size: .75rem;
+}
+.climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
+.climaflo-home .cf-footer a:hover { color: var(--cf-accent); text-decoration: underline; }
+
+@media (max-width: 900px) {
+    .comparison-country-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* =====================================================================
@@ -231,4 +415,13 @@ footer#contact {
     .climaflo-home .cf-nav { width: 100%; gap: 10px 16px; }
     .climaflo-home .cf-search { flex: 1 1 100%; }
     .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
+    #VisualComparisonsPage { padding: 20px 12px 30px; }
+    #Chart { padding: 20px 16px; }
+    .comparison-country-controls { grid-template-columns: minmax(0, 1fr); }
+    .comparison-chart-card { padding: 16px; }
+    .visual-comparison-chart { height: 280px; padding: 10px; }
+    .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
+    .climaflo-home .cf-footer-brand { justify-content: center; }
+    .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }
+    .cf-footer-links { justify-content: center; }
 }

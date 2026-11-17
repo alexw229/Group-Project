@@ -87,7 +87,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-nav a,
 .climaflo-home .cf-country-menu > summary {
     color: #e4ecff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -127,7 +127,7 @@ REVIEW E07 - Test T11
     border-bottom: 1px solid #dce5f5;
     background: #f3f6fc;
     color: #3a5680;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
 }
 .climaflo-home .cf-dropdown a {
@@ -135,7 +135,7 @@ REVIEW E07 - Test T11
     padding: 9px 11px;
     border-radius: 8px;
     color: #29456c;
-    font-size: 13px;
+    font-size: .8125rem;
     text-decoration: none;
 }
 .climaflo-home .cf-dropdown a:hover,
@@ -171,7 +171,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: rgba(255, 255, 255, .97);
     color: #1d3356;
-    font-size: 13px;
+    font-size: .8125rem;
 }
 .climaflo-home .cf-search button {
     padding: 11px 15px;
@@ -179,7 +179,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: #2d56a2;
     color: #fff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     cursor: pointer;
     transition: background .15s ease;
@@ -194,7 +194,7 @@ REVIEW E07 - Test T11
     border-radius: 5px;
     background: #fff;
     color: #922828;
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-home #search-message:empty { display: none; }
 
@@ -244,7 +244,7 @@ REVIEW E07 - Test T11
     border-radius: 6px;
     background: linear-gradient(145deg, rgba(116, 155, 232, .22), rgba(116, 155, 232, .07));
     color: #d0e1ff;
-    font-size: 10px;
+    font-size: .625rem;
     font-weight: 800;
     letter-spacing: 1.6px;
     text-shadow: 0 1px 2px rgba(2, 19, 30, .52);
@@ -252,7 +252,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-hero h1 {
     margin: 0 0 10px;
     color: #f8faff;
-    font-size: clamp(28px, 2.7vw, 46px);
+    font-size: clamp(1.75rem, 2.7vw, 2.875rem);
     line-height: 1.12;
     letter-spacing: -1px;
     /* Thin dark keyline plus a short, defined drop shadow: clear but not theatrical. */
@@ -263,7 +263,7 @@ REVIEW E07 - Test T11
     max-width: 680px;
     margin: 0;
     color: #d1dcf1;
-    font-size: 14px;
+    font-size: .875rem;
     line-height: 1.7;
 }
 /* HOME 03 – Three-column cards. Deep outlines and layered drop shadows. */
@@ -290,7 +290,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-panel h2 {
     margin: 0 0 12px;
     color: #f8faff;
-    font-size: 23px;
+    font-size: 1.4375rem;
     line-height: 1.2;
     -webkit-text-stroke: 0.35px rgba(3, 24, 37, .70);
     text-shadow: 1px 2px 0 rgba(4, 21, 33, .77), 2px 4px 6px rgba(0, 16, 26, .39);
@@ -298,7 +298,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-muted {
     margin: 0 0 23px;
     color: #d2def0;
-    font-size: 13px;
+    font-size: .8125rem;
     line-height: 1.65;
 }
 /* Left – action tiles with a soft royal-blue accent */
@@ -342,7 +342,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-feature span:nth-child(2) { min-width: 0; }
 .climaflo-home .cf-feature strong {
     display: block;
-    font-size: 12px;
+    font-size: .75rem;
     line-height: 1.35;
     text-shadow: 0 1px 2px rgba(0, 24, 33, .38);
 }
@@ -350,7 +350,7 @@ REVIEW E07 - Test T11
     display: block;
     margin-top: 4px;
     color: #cddbf0;
-    font-size: 10px;
+    font-size: .625rem;
     line-height: 1.4;
 }
 /* Decorative footer, deliberately NOT a map tip */
@@ -358,7 +358,7 @@ REVIEW E07 - Test T11
     margin-top: auto;
     padding-top: 28px;
     color: #abc0e7;
-    font-size: 9px;
+    font-size: .5625rem;
     font-weight: 700;
     letter-spacing: 1.3px;
     line-height: 1.8;
@@ -402,7 +402,7 @@ REVIEW E07 - Test T11
     margin: 0;
     color: #20385f;
     font-family: inherit;
-    font-size: clamp(20px, 1.6vw, 27px);
+    font-size: clamp(1.25rem, 1.6vw, 1.6875rem);
     font-weight: 800;
     line-height: 1.3;
     text-align: left;
@@ -444,7 +444,7 @@ REVIEW E07 - Test T11
     border-radius: 7px;
     background: #fff;
     color: #213e70;
-    font-size: 22px;
+    font-size: 1.375rem;
     box-shadow: 0 2px 5px rgba(0,0,0,.13);
 }
 .climaflo-home #Map .map-zoom-controls button:hover:not(:disabled) { background: #e6edff; }
@@ -462,7 +462,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-news-all {
     flex-shrink: 0;
     color: #bad4ff;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -487,19 +487,19 @@ REVIEW E07 - Test T11
     border-radius: 7px;
     background: rgba(105, 148, 230, .18);
     color: #d4e4ff;
-    font-size: 10px;
+    font-size: .625rem;
     font-weight: 800;
     letter-spacing: .5px;
 }
 .climaflo-home .cf-story h3 {
     margin: 14px 0 11px;
     color: #f7faff;
-    font-size: 18px;
+    font-size: 1.125rem;
     line-height: 1.35;
     -webkit-text-stroke: .25px rgba(3, 24, 36, .65);
     text-shadow: 1px 2px 1px rgba(3, 20, 32, .59), 2px 3px 4px rgba(3, 18, 30, .28);
 }
-.climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: 12px; line-height: 1.6; }
+.climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: .75rem; line-height: 1.6; }
 .climaflo-home .cf-story-link {
     display: inline-flex;
     align-items: center;
@@ -508,7 +508,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     color: #fff;
     background: rgba(100, 143, 218, .24);
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
     text-decoration: none;
 }
@@ -529,28 +529,28 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: rgba(255, 255, 255, .10);
     color: #f8fbff;
-    font-size: 18px;
+    font-size: 1.125rem;
     cursor: pointer;
 }
 .climaflo-home .cf-carousel-controls button:hover:not(:disabled),
 .climaflo-home .cf-news-retry:hover { background: rgba(121, 167, 239, .31); }
 .climaflo-home .cf-carousel-controls button:disabled { opacity: .45; cursor: default; }
-.climaflo-home #cf-count { flex: 1; text-align: center; color: #e0eaff; font-size: 12px; }
-.climaflo-home #cf-pause { min-width: 60px; font-size: 12px; }
+.climaflo-home #cf-count { flex: 1; text-align: center; color: #e0eaff; font-size: .75rem; }
+.climaflo-home #cf-pause { min-width: 60px; font-size: .75rem; }
 .climaflo-home .cf-news-status {
     padding: 16px 13px;
     border: 1px solid rgba(171, 199, 245, .27);
     border-radius: 10px;
     color: #d7e5fb;
-    font-size: 12px;
+    font-size: .75rem;
     line-height: 1.6;
     background: rgba(255, 255, 255, .06);
 }
-.climaflo-home .cf-news-retry { margin-top: 12px; font-size: 12px; }
+.climaflo-home .cf-news-retry { margin-top: 12px; font-size: .75rem; }
 .climaflo-home .cf-news-note {
     margin: 16px 0 0;
     color: #b1c4e5;
-    font-size: 10px;
+    font-size: .625rem;
     line-height: 1.5;
 }
 
@@ -585,7 +585,7 @@ REVIEW E07 - Test T11
     border-radius: 5px;
     background: rgba(8, 26, 50, .84);
     color: #eef4ff;
-    font-size: 9px;
+    font-size: .5625rem;
     line-height: 1.2;
 }
 .climaflo-home .cf-story-title-link { color: inherit; text-decoration: none; }
@@ -613,7 +613,7 @@ REVIEW E07 - Test T11
     border-top: 1px solid rgba(153, 180, 231, .35);
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #dae6f8;
-    font-size: 12px;
+    font-size: .75rem;
     text-align: left;
     box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
 }
@@ -639,7 +639,7 @@ REVIEW E07 - Test T11
 }
 .climaflo-home .cf-footer-credit {
     color: #e0e9fa;
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
 .climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
@@ -680,7 +680,7 @@ REVIEW E07 - Test T11
     .climaflo-home .cf-panel { padding: 22px; }
     .climaflo-home #Map { padding: 12px; }
     .climaflo-home #Map .map-zoom-controls { top: 8px; right: 8px; gap: 4px; }
-    .climaflo-home #Map .map-zoom-controls button { width: 28px; height: 28px; font-size: 19px; }
+    .climaflo-home #Map .map-zoom-controls button { width: 28px; height: 28px; font-size: 1.1875rem; }
     .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
     .climaflo-home .cf-footer-brand { justify-content: center; }
     .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }

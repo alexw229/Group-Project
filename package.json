@@ -13,7 +13,11 @@
     "test:newsletter": "node --test server/newsletter.test.js server/outlook.test.js server/monthly.test.js",
     "newsletter:monthly": "node server.js --monthly-once",
     "newsletter:preview": "node server/monthly-preview.js",
-    "newsletter:status": "node server/monthly-status.js"
+    "newsletter:status": "node server/monthly-status.js",
+    "test": "node tests/validate-data.js",
+    "test:break": "node tests/break-the-data.js",
+    "test:a11y": "node tests/unit-a11y.js",
+    "compare": "node tests/compare-snapshots.js"
   },
   "repository": {
     "type": "git",
@@ -39,5 +43,8 @@
   },
   "engines": {
     "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
   }
 }

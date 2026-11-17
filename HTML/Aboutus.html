@@ -5,8 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#102d42">
-    <title>ClimaFlo | Explore Climate Data</title>
+    <title>ClimaFlo | About Us</title>
     <link rel="stylesheet" href="../CSS/Aboutus.css">
+    <!-- Accessibility menu (colours, text size, font). Script stays in <head> so saved settings apply before the page draws. -->
+    <link rel="stylesheet" href="../CSS/a11y.css">
+    <script src="../js/a11y.js"></script>
 </head>
 <body class="climaflo-home">
     <!-- HOME 01: Full-width navigation, with the existing country search retained. -->
@@ -17,7 +20,7 @@
         </a>
 
         <nav class="cf-nav" aria-label="Main navigation">
-            <a href="Mainpage.html" aria-current="page">Home</a>
+            <a href="Mainpage.html">Home</a>
             <details class="cf-country-menu">
                 <summary>Countries</summary>
                 <!-- Populated by the existing js/search.js from map + climate data. -->
@@ -28,7 +31,7 @@
             <a href="Rank.html">Rankings</a>
             <a href="VisualComparisions.html">Comparisons</a>
             <a href="newspage.html">News</a>
-            <a href="Aboutus.html">About us</a>
+            <a href="Aboutus.html" aria-current="page">About us</a>
         </nav>
 
         <form class="cf-search" role="search" action="#" method="get">
@@ -106,13 +109,15 @@
 			<h1 class="AboutH">Meet the Team</h1>
 			<h2> Jura Galloway</h2>
 			<h3>Role: Frontend Developer/ Project Manager</h3>
+			<h3>Partial Role: Backend Developer</h3>
 			<h2> Scott Agnew</h2>
 			<h3>Role: Frontend Developer</h3>
 			<h2> Yousif Fekri</h2>
 			<h3>Role: Documentation</h3>
+			<h3>Partial Role: Backend Developer</h3>
 			<h2> Denver Hepburn</h2>
 			<h3>Role: Documentation</h3>
-			<h3>Role: Backend Developer</h3>
+			<h3>Partial Role: Backend Developer</h3>
 			<h2> Marcel Zawadzinski</h2>
 			<h3>Role: Backend Developer</h3>
 			<h2> Alex Maclaren</h2>
@@ -133,17 +138,20 @@
 
 
 
-	<footer id="contact">
-		<hr>
-		<p>Get in contanct With the Team: <a href="mailto:marcelfixedallyourgithubs@caledonian.ac.uk">marcelfixedallyourgithubs@caledonian.ac.uk</a></p>
-		<p> Postal Address <br>123 Climate Change Avenue, Glasgow, G1 1AA <br>Scotland</p>
-		<p> <b>Scoial Links</b></p>
-		 <a href="https://www.instagram.com/"><img src="../images/instaG.webp" alt="Instagram" title="Click to view Our instagram Profile!" width="30" height="30"></a> 
-		 <a href="https://x.com/"><img src="../images/X_image.webp" alt="Twitter" title="Click to view Our X Profile!" width="30" height="30"></a>
-		 <p>&copy; ClimaFlo</p>
+    <footer id="contact" class="cf-footer">
+        <div class="cf-footer-brand">
+            <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+            <span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+        </div>
+        <div class="cf-footer-links">
+            <a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+            <a href="Aboutus.html">About us</a>
+            <a href="newspage.html">News</a>
+        </div>
 	</footer>
 	<script src="../js/climate-data.js"></script>
 	<script src="../js/data.js"></script>
 	<script src="../js/search.js"></script>
+	<script src="../js/aboutus.js"></script>
 </body>
 </html>
