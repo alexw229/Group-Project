@@ -36,7 +36,8 @@ body.cf-contact-open { overflow: hidden; }
     background: #203e6b; color: #fff; cursor: pointer; font-size: 25px;
 }
 .cf-contact-dialog label { display: block; font-weight: bold; margin-bottom: 7px; }
-.cf-contact-dialog input {
+.cf-contact-dialog input[type="email"],
+.cf-contact-dialog select {
     width: 100%; padding: 12px; border: 1px solid #9aafd0; border-radius: 8px;
     background: #fff; color: #1c365c; font: inherit;
 }
@@ -53,3 +54,9 @@ body.cf-contact-open { overflow: hidden; }
     .cf-contact-top, .cf-contact-bottom { padding: 24px 20px; }
     .cf-contact-logo { width: 175px; }
 }
+
+.cf-contact-dialog select { margin-bottom: 14px; }
+.cf-contact-dialog .cf-newsletter-consent { display: flex; gap: 9px; align-items: flex-start; font-size: 12px; font-weight: normal; margin: 4px 0 16px; }
+.cf-newsletter-consent input { width: auto; flex-shrink: 0; margin-top: 4px; }
+.cf-newsletter-submit:disabled { opacity: .65; cursor: wait; }
+.cf-newsletter-preview { display: block; text-align: center; margin-top: 12px; color: #23478c; }

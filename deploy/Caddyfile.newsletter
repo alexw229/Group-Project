@@ -1,0 +1,3 @@
+{$NEWSLETTER_DOMAIN} {
+    reverse_proxy newsletter:3000
+}

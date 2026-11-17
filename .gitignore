@@ -2,3 +2,7 @@ node_modules/
 database/raw/
 .env
 .DS_Store
+.env
+.env.*
+!.env.example
+.newsletter-private/

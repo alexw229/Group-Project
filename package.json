@@ -6,7 +6,14 @@
   "scripts": {
     "setup": "node database/setup.js",
     "load": "node database/load-data.js",
-    "export": "node database/export-snapshot.js"
+    "export": "node database/export-snapshot.js",
+    "start": "node server.js",
+    "start:outlook": "node server.js --outlook",
+    "newsletter:setup": "node server/setup-newsletter.js",
+    "test:newsletter": "node --test server/newsletter.test.js server/outlook.test.js server/monthly.test.js",
+    "newsletter:monthly": "node server.js --monthly-once",
+    "newsletter:preview": "node server/monthly-preview.js",
+    "newsletter:status": "node server/monthly-status.js"
   },
   "repository": {
     "type": "git",
@@ -22,6 +29,15 @@
   "homepage": "https://github.com/alexw229/Group-Project#readme",
   "dependencies": {
     "csv-parse": "^7.0.3",
-    "mysql2": "^3.24.6"
+    "mysql2": "^3.24.6",
+    "cheerio": "^1.2.0",
+    "dotenv": "^18.0.9",
+    "express": "^5.3.0",
+    "nodemailer": "^10.4.0",
+    "pdfkit": "^0.20.2",
+    "@azure/msal-node": "7.2.2"
+  },
+  "engines": {
+    "node": ">=24.0.0"
   }
 }
