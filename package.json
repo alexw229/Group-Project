@@ -9,6 +9,7 @@
     "export": "node database/export-snapshot.js",
     "test": "node tests/validate-data.js",
     "test:break": "node tests/break-the-data.js",
+    "test:a11y": "node tests/unit-a11y.js",
     "compare": "node tests/compare-snapshots.js"
   },
   "repository": {

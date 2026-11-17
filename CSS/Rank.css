@@ -15,7 +15,7 @@
 #Ranking > h1 {
     margin-bottom: 12px;
     color: #20385f;
-    font-size: clamp(28px, 2.7vw, 46px);
+    font-size: clamp(1.75rem, 2.7vw, 2.875rem);
     font-weight: 800;
     line-height: 1.12;
     letter-spacing: -1px;
@@ -145,7 +145,7 @@
     background: #2d56a2;
     color: white;
     font-family: Arial, sans-serif;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
 }
 .ranking-menu label {
@@ -154,7 +154,7 @@
     padding: 8px 16px;
     border-bottom: 1px solid #e2e5e5;
     font-family: Arial, sans-serif;
-    font-size: 18px;
+    font-size: 1.125rem;
     white-space: nowrap;
     cursor: pointer;
 }
@@ -172,7 +172,7 @@
     clear: both;
     margin: 0 0 4px;
    font-family: Arial, sans-serif;
-   font-size: 18px;
+   font-size: 1.125rem;
 }
 
 /* Score filter: two range inputs stacked on one track. Only the handles take clicks. */
@@ -276,7 +276,7 @@
 #ranking-table thead th {
     background: #2d56a2;
     color: white;
-    font-size: 20px;
+    font-size: 1.25rem;
     font-weight: bold;
 }
 
@@ -289,7 +289,7 @@
 #ranking-table tbody tr:nth-child(even) { background: #f7f9f9; }
 #ranking-table tbody td {
    border-bottom: 1px solid #d8d8d8;
-   font-size: 18px;
+   font-size: 1.125rem;
 }
 #ranking-table tbody tr:last-child td {
    border-bottom: 4px solid #2d56a2;
@@ -343,7 +343,7 @@
 
 .ranking-hero h1 {
     color: white;
-    font-size: clamp(30px, 3vw, 48px);
+    font-size: clamp(1.875rem, 3vw, 3rem);
     margin-bottom: 12px;
     text-shadow:
         1px 2px 0 rgba(4,22,33,.84),
@@ -352,7 +352,7 @@
 
 .ranking-hero p {
     color: #d1dcf1;
-    font-size: 14px;
+    font-size: .875rem;
     line-height: 1.7;
     max-width: 700px;
 }
@@ -370,7 +370,7 @@
             rgba(116,155,232,.07)
         );
     color: #d0e1ff;
-    font-size: 10px;
+    font-size: .625rem;
     font-weight: 800;
     letter-spacing: 1.6px;
 }
@@ -415,7 +415,7 @@ header nav {
 header nav a,
 header nav .cf-country-menu > summary {
     color: #e4ecff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -473,7 +473,7 @@ header nav .cf-country-menu > summary::after {
     border-bottom: 1px solid #dce5f5;
     background: #f3f6fc;
     color: #3a5680;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
 }
 
@@ -482,7 +482,7 @@ header nav .cf-country-menu > summary::after {
     padding: 9px 11px;
     border-radius: 8px;
     color: #29456c;
-    font-size: 13px;
+    font-size: .8125rem;
     text-decoration: none;
 }
 
@@ -522,7 +522,7 @@ header input[type="search"] {
     border-radius: 8px;
     background: rgba(255,255,255,.97);
     color: #1d3356;
-    font-size: 13px;
+    font-size: .8125rem;
 }
 
 header #search-message {
@@ -534,7 +534,7 @@ header #search-message {
     border-radius: 5px;
     background: #fff;
     color: #922828;
-    font-size: 12px;
+    font-size: .75rem;
 }
 
 header #search-message:empty {
@@ -547,7 +547,7 @@ header button {
     border-radius: 8px;
     background: #2d56a2;
     color: white;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     cursor: pointer;
 }
@@ -561,7 +561,7 @@ header button:hover {
     align-items: center;
     color: #e4ecff;
     text-decoration: none;
-    font-size: 18px;
+    font-size: 1.125rem;
     font-weight: 700;
 }
 
@@ -603,7 +603,7 @@ body {
         #254679
     );
     color: #dae6f8;
-    font-size: 12px;
+    font-size: .75rem;
     text-align: left;
     box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
 }
@@ -631,7 +631,7 @@ body {
 
 .cf-footer-credit {
     color: #e0e9fa;
-    font-size: 12px;
+    font-size: .75rem;
 }
 
 .cf-footer-links {

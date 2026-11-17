@@ -86,6 +86,8 @@ async function showCountryEnergyCharts() {
 		if (!renewableRecords.length) {
 			showUnavailableMessage(renewableCanvas, "Renewable energy data is unavailable");
 		} else {
+			// Colours come from the accessibility menu's palette (js/a11y.js) when it is loaded.
+			const colors = window.cfColors ? window.cfColors() : { bar: "#16803c", line: "#00a7d8" };
 			new Chart(renewableCanvas, {
 				data: {
 					labels: renewableRecords.map(record => record.recordedYear),
@@ -93,8 +95,9 @@ async function showCountryEnergyCharts() {
 						type: "bar",
 						label: "Primary energy (TWh)",
 						data: renewableRecords.map(record => record.primaryEnergy),
-						backgroundColor: "#16803c",
-						borderColor: "#16803c",
+						backgroundColor: colors.bar,
+						borderColor: colors.bar,
+						cfColor: "bar",
 						borderWidth: 1,
 						yAxisID: "energy",
 						barPercentage: 0.7,
@@ -105,9 +108,10 @@ async function showCountryEnergyCharts() {
 						type: "line",
 						label: "Renewable share (%)",
 						data: renewableRecords.map(record => record.renewableShare),
-						borderColor: "#00a7d8",
-						backgroundColor: "#00a7d8",
-						pointBackgroundColor: "#00a7d8",
+						borderColor: colors.line,
+						backgroundColor: colors.line,
+						pointBackgroundColor: colors.line,
+						cfColor: "line",
 						pointBorderColor: "#ffffff",
 						pointBorderWidth: 2,
 						pointRadius: 4,

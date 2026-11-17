@@ -87,7 +87,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-nav a,
 .climaflo-home .cf-country-menu > summary {
     color: #e4ecff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
@@ -127,7 +127,7 @@ REVIEW E07 - Test T11
     border-bottom: 1px solid #dce5f5;
     background: #f3f6fc;
     color: #3a5680;
-    font-size: 12px;
+    font-size: .75rem;
     font-weight: 700;
 }
 .climaflo-home .cf-dropdown a {
@@ -135,7 +135,7 @@ REVIEW E07 - Test T11
     padding: 9px 11px;
     border-radius: 8px;
     color: #29456c;
-    font-size: 13px;
+    font-size: .8125rem;
     text-decoration: none;
 }
 .climaflo-home .cf-dropdown a:hover,
@@ -171,7 +171,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: rgba(255, 255, 255, .97);
     color: #1d3356;
-    font-size: 13px;
+    font-size: .8125rem;
 }
 .climaflo-home .cf-search button {
     padding: 11px 15px;
@@ -179,7 +179,7 @@ REVIEW E07 - Test T11
     border-radius: 8px;
     background: #2d56a2;
     color: #fff;
-    font-size: 13px;
+    font-size: .8125rem;
     font-weight: 700;
     cursor: pointer;
     transition: background .15s ease;
@@ -194,7 +194,7 @@ REVIEW E07 - Test T11
     border-radius: 5px;
     background: #fff;
     color: #922828;
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-home #search-message:empty { display: none; }
 
@@ -215,7 +215,7 @@ REVIEW E07 - Test T11
     border-top: 1px solid rgba(153, 180, 231, .35);
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #dae6f8;
-    font-size: 12px;
+    font-size: .75rem;
     text-align: left;
     box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
 }
@@ -241,7 +241,7 @@ REVIEW E07 - Test T11
 }
 .climaflo-home .cf-footer-credit {
     color: #e0e9fa;
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
 .climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
@@ -274,7 +274,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page .country-heading[hidden] { display: none; }
 .climaflo-country-page #country-name {
     margin: 0;
-    font-size: clamp(32px, 5vw, 52px);
+    font-size: clamp(2rem, 5vw, 3.25rem);
     text-transform: uppercase;
 }
 .climaflo-country-page #CountryInfo {
@@ -338,7 +338,7 @@ REVIEW E07 - Test T11
     padding: 14px 18px;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #fff;
-    font-size: clamp(18px, 1.15vw, 22px);
+    font-size: clamp(1.125rem, 1.15vw, 1.375rem);
     text-align: center;
     text-transform: uppercase;
 }
@@ -346,7 +346,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page .key-points-card dl div { padding: 12px 0; border-bottom: 1px solid var(--cf-soft-border); }
 .climaflo-country-page .key-points-card dl div:first-child { padding-top: 0; }
 .climaflo-country-page .key-points-card dl div:last-child { padding-bottom: 0; border-bottom: 0; }
-.climaflo-country-page .key-points-card dd { margin: 3px 0 0; color: var(--cf-navy); font-size: 18px; font-weight: 700; }
+.climaflo-country-page .key-points-card dd { margin: 3px 0 0; color: var(--cf-navy); font-size: 1.125rem; font-weight: 700; }
 .climaflo-country-page .country-topic-grid {
     display: flex;
     flex-direction: column;
@@ -379,7 +379,7 @@ REVIEW E07 - Test T11
     padding: 14px 18px;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #fff;
-    font-size: clamp(18px, 1.15vw, 22px);
+    font-size: clamp(1.125rem, 1.15vw, 1.375rem);
     text-align: center;
 }
 .climaflo-country-page .country-chart-body {
@@ -407,7 +407,7 @@ REVIEW E07 - Test T11
     margin: 0;
     padding: 16px;
     color: var(--cf-muted);
-    font-size: clamp(20px, 2.4vw, 32px);
+    font-size: clamp(1.25rem, 2.4vw, 2rem);
     font-weight: 600;
     line-height: 1.3;
     text-align: center;
@@ -422,11 +422,11 @@ REVIEW E07 - Test T11
     margin: 0;
 }
 .climaflo-country-page .country-topic-card h2 {
-    font-size: clamp(32px, 2vw, 40px);
+    font-size: clamp(2rem, 2vw, 2.5rem);
 }
 .climaflo-country-page .country-topic-card .topic-description { margin-top: 0; color: var(--cf-muted); }
 .climaflo-country-page .country-chart-body .topic-description { margin: 0 0 12px; }
-.climaflo-country-page .topic-year { color: var(--cf-navy); font-size: 13px; }
+.climaflo-country-page .topic-year { color: var(--cf-navy); font-size: .8125rem; }
 .climaflo-country-page .year-data-disclosure {
     width: fit-content;
     max-width: 100%;
@@ -453,7 +453,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page .year-data-disclosure > summary::after {
     margin-left: 12px;
     content: "\25BC";
-    font-size: 12px;
+    font-size: .75rem;
 }
 .climaflo-country-page .year-data-disclosure[open] > summary::after {
     content: "\25B2";
@@ -470,7 +470,7 @@ REVIEW E07 - Test T11
 .climaflo-country-page .energy-year-control label,
 .climaflo-country-page .emissions-year-control label {
     color: var(--cf-navy);
-    font-size: 13px;
+    font-size: .8125rem;
 }
 .climaflo-country-page .energy-year-control select,
 .climaflo-country-page .emissions-year-control select {

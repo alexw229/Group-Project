@@ -1,6 +1,8 @@
 const inputs = [...document.querySelectorAll(".comparison-country")];
 const message = document.getElementById("comparison-message");
+// Fallback colours; the accessibility menu (js/a11y.js) supplies colour-blind-safe ones when chosen.
 const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea"];
+const seriesColor = index => (window.cfColors ? window.cfColors().series : COLORS)[index];
 
 // One entry per chart: which canvas, what to label the y-axis, and where the data comes from.
 const chartSettings = [
@@ -40,7 +42,7 @@ function getSelection(countries) {
 		} else if (selected.some(s => s.countryCode === country.countryCode)) {
 			errors.push(`${country.countryName} is already selected.`);
 		} else {
-			selected.push({ ...country, color: COLORS[index] });
+			selected.push({ ...country, colorIndex: index });
 		}
 	});
 
@@ -59,8 +61,9 @@ async function updateChart(chart, { getHistory, key }, selected) {
 		return {
 			label: country.countryName,
 			data: years.map(year => valueByYear.get(year) ?? null), // null = gap in the line
-			borderColor: country.color,
-			backgroundColor: country.color,
+			borderColor: seriesColor(country.colorIndex),
+			backgroundColor: seriesColor(country.colorIndex),
+			cfColor: `series${country.colorIndex}`, // lets the accessibility menu recolour this line
 			tension: 0.2
 		};
 	});
