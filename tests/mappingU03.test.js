@@ -12,19 +12,18 @@ const {
 	getCountry, getCountryList, getEmissionHistory, getEnergyHistory, getRankingYears, getRankings
 } = require("../js/data");
 
-
 const getUnsortedEmissionHistory = async code => (await getEmissionHistory(code)).reverse();
 
-
-const expectedYears = Array.from({ length: 35 }, (_, i) => 1990 + i);
 let expectedFrance;
 let expectedNamibia;
+let expectedYears;
 
 describe("U03 Chart data mapping logic (updateChart, real data) using nambia and france", () => {
 	const chart = { data: { labels: [], datasets: [] }, updateCalls: 0, update() { this.updateCalls++; } };
 
 	beforeAll(async () => {
 		await updateChart(chart, { getHistory: getUnsortedEmissionHistory, key: "co2Total" }, selected);
+		expectedYears =  (await getEmissionHistory("US")).map(r => r.recordedYear).sort((a,b) => a-b);
          expectedFrance = (await getEmissionHistory("FR")).map(r => r.co2Total);
          expectedNamibia = (await getEmissionHistory("NA")).map(r => r.co2Total);
 	});
