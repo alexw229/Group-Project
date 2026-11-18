@@ -34,12 +34,11 @@
 	const ATTRIBUTES = { palette: "data-palette", textSize: "data-text-size", font: "data-font" };
 
 	// Chart colours per palette. "default" is the site's original colours.
-	// redgreen / blueyellow are based on the Okabe-Ito colour-blind-safe set and were checked
-	// with a protanopia / deuteranopia / tritanopia simulation so each pair stays distinct.
+	// Alternative palettes use contrasting colours for different types of colour vision.
 	const PALETTES = {
-		default: { series: ["#16803c", "#2563eb", "#d97706", "#9333ea"], bar: "#16803c", line: "#00a7d8" },
-		redgreen: { series: ["#0072B2", "#E69F00", "#CC79A7", "#333333"], bar: "#0072B2", line: "#E69F00" },
-		blueyellow: { series: ["#C0392B", "#007C80", "#333333", "#E78AC3"], bar: "#007C80", line: "#C0392B" }
+		default: { series: ["#16803c", "#2563eb", "#d97706", "#9333ea", "#dc2626", "#0891b2", "#854d0e", "#be185d"], bar: "#16803c", line: "#00a7d8" },
+		redgreen: { series: ["#0072B2", "#E69F00", "#CC79A7", "#333333", "#56B4E9", "#D55E00", "#009E73", "#F0E442"], bar: "#0072B2", line: "#E69F00" },
+		blueyellow: { series: ["#C0392B", "#007C80", "#333333", "#E78AC3", "#7B3294", "#1B7837", "#E66101", "#5E3C99"], bar: "#007C80", line: "#C0392B" }
 	};
 
 	const isValid = (key, value) => OPTIONS[key].some(([option]) => option === value);
@@ -79,7 +78,7 @@
 		if (settings.font === "readable") loadReadableFont();
 	}
 
-	// Colour for a dataset tag: "series0".."series3", "bar" or "line".
+	// Colour for a dataset tag: "series0".."series7", "bar" or "line".
 	function colourFor(tag) {
 		const palette = PALETTES[settings.palette];
 		const series = /^series(\d+)$/.exec(tag || "");
@@ -95,7 +94,7 @@
 				const colour = colourFor(dataset.cfColor);
 				if (!colour) continue;
 				dataset.borderColor = colour;
-				dataset.backgroundColor = colour;
+				dataset.backgroundColor = dataset.fill === true ? `${colour}1f` : colour;
 				dataset.pointBackgroundColor = colour;
 				changed = true;
 			}
