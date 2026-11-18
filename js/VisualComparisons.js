@@ -1,4 +1,4 @@
-const { getEnergyHistory } = require("./data");
+
 
 const inputs = [...document.querySelectorAll(".comparison-country")];
 const message = document.getElementById("comparison-message");
@@ -231,7 +231,19 @@ async function init() {
 		console.error("Couldn't initialise country comparisons:", error);
 		message.textContent = "The comparisons are unavailable.";
 	}
+	for (const c of ["BR", "CA", "JP"]) {
+  const e = (await getEmissionHistory(c)).find(r => r.recordedYear === 2020);
+  const n = (await getEnergyHistory(c)).find(r => r.recordedYear === 2020);
+  
+  console.log(c,"2020");
+  console.log("co2_total",e.co2Total)
+  console.log("primal energy",n.primaryEnergy);
+  console.log("renewable share",n.renewableShare);
+}
 }
 init();
+if (typeof module !== "undefined") {
+  module.exports = { updateChart};
+}
 
 

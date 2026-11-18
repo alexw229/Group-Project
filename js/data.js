@@ -135,3 +135,7 @@ function getRankings(year) {
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
 
+if (typeof module !== "undefined") {
+  module.exports = {getEmissionHistory,getEnergyHistory, countryByCode, countriesByIsoCode, recordsByTableAndCountry };
+}
+
