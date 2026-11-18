@@ -1,4 +1,4 @@
-// Contact form and newsletter request. Addresses are stored only by the backend.
+// Contact form: one-off newsletter email or optional PDF download.
 (() => {
   const triggers = document.querySelectorAll("[data-contact-popup]");
   if (!triggers.length) return;
@@ -6,44 +6,57 @@
   dialog.className = "cf-contact-dialog";
   dialog.setAttribute("aria-labelledby", "cf-contact-title");
   dialog.innerHTML = `
-        <button type="button" class="cf-contact-close" aria-label="Close contact form" autofocus>×</button>
-        <section class="cf-contact-top">
-            <img src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" class="cf-contact-logo">
-            <p class="cf-contact-label">GET IN TOUCH</p>
-            <h2 id="cf-contact-title">Contact us</h2>
-            <p>Have a question about ClimaFlo? Get in touch with our team.</p>
-            <dl class="cf-contact-details">
-                <div><dt>Email</dt><dd><a href="mailto:ClimaFlo@caledonian.ac.uk">ClimaFlo@caledonian.ac.uk</a></dd></div>
-                <div><dt>Phone</dt><dd><a href="tel:0123456789">0123456789</a></dd></div>
-            </dl>
-        </section>
-        <section class="cf-contact-bottom" aria-labelledby="cf-newsletter-title">
-            <p class="cf-contact-label">STAY CONNECTED</p>
-            <h2 id="cf-newsletter-title">ClimaFlo newsletter</h2>
-            <p>Country insights and climate stories, brought together.</p>
-            <form>
-                <label for="cf-newsletter-email">Your email address</label>
-                <input id="cf-newsletter-email" name="email" type="email" autocomplete="off" placeholder="you@example.com" maxlength="254" required aria-describedby="cf-newsletter-help">
-                <p id="cf-newsletter-help" class="cf-contact-help">Your address is encrypted when saved on the server. After sending, the confirmation shows xxxxxx. Choose monthly below to receive a previous-month roundup on the 1st at 09:00 UK time. Confirm your email to activate it; unsubscribe from any monthly email.</p>
-                <label for="cf-newsletter-country">Country for your newsletter</label>
-                <select id="cf-newsletter-country" name="country" required><option value="">Loading countries…</option></select>
-                <label class="cf-newsletter-consent"><input type="checkbox" name="monthly"> Send me the monthly newsletter (email confirmation required).</label>
-                <label class="cf-newsletter-consent"><input type="checkbox" name="consent" required> I agree to encrypted storage of my email and the newsletter option selected above.</label>
-                <button type="submit" class="cf-newsletter-submit">Email my newsletter</button>
-                <a class="cf-newsletter-preview" href="/api/newsletter/pdf?country=gb" download>Download a sample PDF</a>
-                <p class="cf-newsletter-status" role="status" aria-live="polite"></p>
-            </form>
-        </section>`;
+    <button type="button" class="cf-contact-close" aria-label="Close contact and newsletter">&times;</button>
+    <section class="cf-contact-top" aria-labelledby="cf-contact-title">
+      <img src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" class="cf-contact-logo">
+      <p class="cf-contact-label">GET IN TOUCH</p>
+      <h2 id="cf-contact-title">Contact us</h2>
+      <p class="cf-contact-intro">Questions about ClimaFlo? You can reach our team here.</p>
+      <dl class="cf-contact-details">
+        <div><dt>Email</dt><dd><a href="mailto:ClimaFlo@caledonian.ac.uk">ClimaFlo@caledonian.ac.uk</a></dd></div>
+        <div><dt>Phone</dt><dd><a href="tel:0123456789">0123456789</a></dd></div>
+      </dl>
+    </section>
+    <section class="cf-contact-bottom" aria-labelledby="cf-newsletter-title">
+      <p class="cf-contact-label">STAY CONNECTED</p>
+      <h2 id="cf-newsletter-title">ClimaFlo newsletter</h2>
+      <p class="cf-newsletter-intro">Get climate news and country updates emailed to you as a PDF.</p>
+      <div class="cf-newsletter-notice" role="status" aria-live="polite" hidden></div>
+      <form>
+        <div class="cf-newsletter-field">
+          <label for="cf-newsletter-email">Email address</label>
+          <input id="cf-newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required aria-describedby="cf-newsletter-help">
+        </div>
+        <div class="cf-newsletter-field">
+          <label for="cf-newsletter-country">Choose a country</label>
+          <select id="cf-newsletter-country" name="country" required><option value="">Loading countries…</option></select>
+        </div>
+        <div class="cf-newsletter-options">
+          <label class="cf-newsletter-consent">
+            <input type="checkbox" name="consent" required>
+            <span>I agree to receive this one-off newsletter email.</span>
+          </label>
+        </div>
+        <p id="cf-newsletter-help" class="cf-contact-help">Your email is used only to send this newsletter. We don't save it or sign you up for monthly emails.</p>
+        <button type="submit" class="cf-newsletter-submit">Email my newsletter</button>
+        <a class="cf-newsletter-download" href="/api/newsletter/pdf?country=gb" download="ClimaFlo-newsletter.pdf">Download PDF instead</a>
+        <p class="cf-contact-help cf-download-help">You can download the PDF without entering an email address.</p>
+        <p class="cf-newsletter-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>`;
   document.body.appendChild(dialog);
   const form = dialog.querySelector("form");
   const email = dialog.querySelector("input");
   const status = dialog.querySelector(".cf-newsletter-status");
+  const notice = dialog.querySelector(".cf-newsletter-notice");
   let opener;
   triggers.forEach((trigger) =>
     trigger.addEventListener("click", (event) => {
       event.preventDefault();
       opener = trigger;
       status.textContent = "";
+      notice.hidden = false;
+      notice.textContent = "Checking email service…";
       if (!dialog.open) dialog.showModal();
       checkServer();
       document.body.classList.add("cf-contact-open");
@@ -69,22 +82,33 @@
   });
   const countries = dialog.querySelector("select");
   const sendButton = dialog.querySelector(".cf-newsletter-submit");
-  const preview = dialog.querySelector(".cf-newsletter-preview");
   const consent = dialog.querySelector('[name="consent"]');
-  const monthlyChoice = dialog.querySelector('[name="monthly"]');
+  const downloadLink = dialog.querySelector('.cf-newsletter-download');
+  function updateDownloadLink() {
+    const code = countries.value;
+    if (!code) {
+      downloadLink.removeAttribute('href');
+      downloadLink.setAttribute('aria-disabled', 'true');
+    } else {
+      downloadLink.href = '/api/newsletter/pdf?country=' + encodeURIComponent(code);
+      downloadLink.removeAttribute('aria-disabled');
+    }
+  }
+  countries.addEventListener('change', updateDownloadLink);
   let sending = false;
-  let serverAvailable = false;
   async function checkServer() {
     try {
-      const response = await fetch('/api/newsletter/status', {signal: AbortSignal.timeout(5000)});
+      const response = await fetch('/api/newsletter/status', {
+        cache: 'no-store', signal: AbortSignal.timeout(5000)
+      });
       if (!response.ok) throw new Error('offline');
       const settings = await response.json();
-      serverAvailable = settings.pdfReady === true;
-      if (!settings.monthlyReady) { monthlyChoice.checked = false; monthlyChoice.disabled = true; } else { monthlyChoice.disabled = false; }
-      if (!sending && !settings.emailReady) status.textContent = 'PDF downloads are ready. Email delivery is not connected yet.';
+      notice.hidden = Boolean(settings.emailReady);
+      notice.textContent = settings.emailReady
+        ? '' : 'Email is not connected. Check the ClimaFlo terminal.';
     } catch (error) {
-      serverAvailable = false;
-      if (!sending) status.textContent = 'Start the project with npm start and open http://localhost:3000 to use the newsletter.';
+      notice.hidden = false;
+      notice.textContent = 'Could not check the email service. Start ClimaFlo with npm start and try again.';
     }
   }
   // Remove the old demo's plaintext value when upgrading this form.
@@ -109,41 +133,15 @@
         ?.toLowerCase();
       countries.value = list.find(c => c.countryCode === selected)?.countryCode
         || list.find(c => c.countryCode === 'gb')?.countryCode || list[0]?.countryCode || '';
-      updatePreview();
+      updateDownloadLink();
     } catch (error) {
       countries.replaceChildren(new Option("Countries unavailable", ""));
+      updateDownloadLink();
       sendButton.disabled = true;
       status.textContent =
         "Country data could not load. Reload the page to try again.";
     }
   }
-  function updatePreview() {
-    preview.href =
-      "/api/newsletter/pdf?country=" + encodeURIComponent(countries.value);
-  }
-  countries.addEventListener("change", updatePreview);
-  preview.addEventListener("click", async (event) => {
-    event.preventDefault();
-    if (!serverAvailable) await checkServer();
-    if (!countries.value || !serverAvailable) {
-      event.preventDefault();
-      status.textContent =
-        "Start the project with npm start, then open http://localhost:3000 to generate the PDF.";
-      return;
-    }
-    try {
-      status.textContent = 'Creating your PDF…';
-      const response = await fetch(preview.href, {signal: AbortSignal.timeout(30000)});
-      if (!response.ok) throw new Error('The PDF could not be created. Please try again.');
-      if (!response.headers.get('content-type')?.includes('application/pdf')) throw new Error('The newsletter server returned an unexpected response.');
-      const url = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a');
-      link.href = url; link.download = 'ClimaFlo-newsletter.pdf';
-      document.body.append(link); link.click(); link.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
-      status.textContent = 'Your PDF download is ready.';
-    } catch (error) { status.textContent = error.message; }
-  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (sending || !form.reportValidity()) return;
@@ -154,13 +152,12 @@
     try {
       const response = await fetch("/api/newsletter", {
         method: "POST",
-        signal: AbortSignal.timeout(45000),
+        signal: AbortSignal.timeout(90000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: email.value.trim(),
           country: countries.value,
           consent: consent.checked,
-          monthly: monthlyChoice.checked,
         }),
       });
       const result = await response
@@ -187,5 +184,4 @@
     }
   });
   loadCountries();
-  checkServer();
 })();

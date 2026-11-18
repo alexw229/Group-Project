@@ -1,6 +1,5 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const crypto = require('node:crypto');
 const cheerio = require('cheerio');
 const PDFDocument = require('pdfkit');
 const root = path.resolve(__dirname, '..');
@@ -114,14 +113,12 @@ function buildSpotlight(data, research) {
   return { ...research, years, energyYear, countries };
 }
 
-async function readContent(code, edition = null) {
+async function readContent(code) {
   const source = await fs.readFile(
     path.join(root, 'js/climate-data.js'),
     'utf8'
   );
-  const data =
-    edition?.data ||
-    JSON.parse(source.slice(source.indexOf('{')).trim().replace(/;$/, ''));
+  const data = JSON.parse(source.slice(source.indexOf('{')).trim().replace(/;$/, ''));
   const country = data.country.find((item) =>
     [item.iso2, item.iso_code].some((v) => String(v).toLowerCase() === code)
   );
@@ -146,8 +143,7 @@ async function readContent(code, edition = null) {
       title: clean($(element).find('.cf-entry-title').text()).slice(0, 180),
       summary: clean($(element).find('.cf-news-summary').text()).slice(0, 1200),
       label: clean($(element).find('.cf-story-meta').text()).slice(0, 200),
-      category: clean($(element).find('.cf-page-tag').text()).slice(0, 100),
-      id: $(element).attr('id')
+      category: clean($(element).find('.cf-page-tag').text()).slice(0, 100)
     }));
   const research = JSON.parse(
     await fs.readFile(path.join(__dirname, 'climate-spotlight.json'), 'utf8')
@@ -163,8 +159,7 @@ async function readContent(code, edition = null) {
     emission: emissionHistory.at(-1),
     energy: energyHistory.at(-1),
     population: populations.at(-1),
-    stories: edition?.stories || stories,
-    edition,
+    stories,
     exportedAt: data.exportedAt
   };
 }
@@ -327,15 +322,13 @@ function createPdf(content) {
     page('YOUR COUNTRY BRIEFING', true);
     text(content.country.name, 26, true);
     text(
-      content.edition
-        ? `${content.edition.period.label} | Monthly climate roundup`
-        : 'Climate and energy newsletter',
+      'Climate and energy newsletter',
       12,
       false,
       green
     );
     text(
-      `Prepared ${new Date().toISOString().slice(0, 10)} | Data ${content.edition ? 'checked' : 'snapshot'} ${String(content.exportedAt).slice(0, 10)}`,
+      `Prepared ${new Date().toISOString().slice(0, 10)} | Data snapshot ${String(content.exportedAt).slice(0, 10)}`,
       9,
       false,
       muted
@@ -369,7 +362,7 @@ function createPdf(content) {
           year(content.emission)
         ],
         [
-          content.edition ? 'Total energy supply' : 'Primary energy',
+          'Primary energy',
           metric(content.energy, 'primary_energy', 'TWh'),
           year(content.energy)
         ],
@@ -398,10 +391,7 @@ function createPdf(content) {
       )
     );
     text(
-      content.edition
-        ? content.edition.changeNote +
-            ' Annual observations are not monthly measurements. Missing values mean unavailable, not zero.'
-        : 'These figures come from the data saved in ClimaFlo. Different measures can have different latest years, so check the year column before comparing them. A missing value means unavailable, not zero.',
+      'These figures come from the data saved in ClimaFlo. Different measures can have different latest years, so check the year column before comparing them. A missing value means unavailable, not zero.',
       9,
       false,
       muted
@@ -454,7 +444,7 @@ function createPdf(content) {
     table(
       [
         'Year',
-        content.edition ? 'Total energy supply (TWh)' : 'Primary energy (TWh)',
+        'Primary energy (TWh)',
         'Renewable share (%)'
       ],
       energyRows.map((r) => [
@@ -471,7 +461,7 @@ function createPdf(content) {
       changeSummary(
         energyRows,
         'primary_energy',
-        content.edition ? 'Total energy supply' : 'Primary energy use'
+        'Primary energy use'
       )
     );
     text(
@@ -483,83 +473,42 @@ function createPdf(content) {
       )
     );
     text(
-      content.edition
-        ? 'TWh means terawatt-hours. This edition uses OWID total energy supply and renewable share under its current methodology. These values are not directly comparable with the older website snapshot. A 10% to 15% share change is 5 percentage points.'
-        : 'TWh stands for terawatt-hours, a unit of energy. Renewable share is a percentage, so a change from 10% to 15% is an increase of 5 percentage points. A rising share does not by itself prove that total energy use or CO2 emissions fell.',
+      'TWh stands for terawatt-hours, a unit of energy. Renewable share is a percentage, so a change from 10% to 15% is an increase of 5 percentage points. A rising share does not by itself prove that total energy use or CO2 emissions fell.',
       9,
       false,
       muted
     );
 
-    page(content.edition ? 'MONTHLY CLIMATE NEWS' : 'FROM THE NEWS PAGE');
+    page('FROM THE NEWS PAGE');
     text('Climate stories to explore', 23, true);
     text(
-      content.edition
-        ? `Articles published ${content.edition.period.start} to ${content.edition.period.end}. Selected from The Guardian climate-crisis feed, newest first. News is fetched separately for this newsletter.`
-        : 'The following entries are extracted from the ClimaFlo News page when you request the newsletter. The current page uses sample stories, not a connected live news feed.',
+      'The following entries are extracted from the ClimaFlo News page when you request the newsletter. The current page uses sample stories, not a connected live news feed.',
       10,
       false,
       muted
     );
     for (const story of content.stories) {
-      ensure(content.edition ? 120 : 170);
+      ensure(170);
       text(story.category || 'ClimaFlo news', 9, true, green, 5);
-      if (content.edition) text(story.title || 'Untitled story', 11, true);
-      else heading(story.title || 'Untitled story');
+      heading(story.title || 'Untitled story');
       text(
         story.summary || 'No summary is available for this entry.',
-        content.edition ? 9.3 : 10,
+        10,
         false,
         navy,
-        content.edition ? 6 : 8
+        8
       );
       text(story.label || 'Source: ClimaFlo News page', 8.5, false, muted, 8);
-      if (story.url) {
-        doc
-          .font('Regular')
-          .fontSize(8.5)
-          .fillColor(green)
-          .text('Read the original article', 45, y, {
-            link: story.url,
-            underline: true
-          });
-        y = doc.y + 8;
-      }
     }
     if (!content.stories.length)
       text('There are no news entries available at the moment.');
-    if (content.edition) {
-      heading('Sources and freshness');
-      text(
-        'Country figures: Our World in Data, drawing on the Global Carbon Project and its energy-data providers. News: The Guardian Open Platform. News covers the previous calendar month; country statistics are annual and may not change between editions.',
-        9
-      );
-      text(
-        `Downloaded ${content.edition.fetchedAt.slice(0, 10)}. ${content.edition.changeNote}`,
-        9,
-        false,
-        muted
-      );
-      for (const [label, url] of [
-        ['CO2 data and sources', 'https://github.com/owid/co2-data'],
-        ['Energy data and methodology', 'https://github.com/owid/energy-data']
-      ]) {
-        doc
-          .font('Regular')
-          .fontSize(8.5)
-          .fillColor(green)
-          .text(label, 45, y, { link: url, underline: true });
-        y = doc.y + 10;
-      }
-    } else {
-      heading('About the data');
-      text(
-        'Country figures use the same saved snapshot as the website. News text comes from its saved News page. Updates appear in newly generated newsletters after those source files change. This is a university project; check original datasets before using the figures for decisions.',
-        9,
-        false,
-        muted
-      );
-    }
+    heading('About the data');
+    text(
+      'Country figures use the same saved snapshot as the website. News text comes from its saved News page. Updates appear in newly generated newsletters after those source files change. This is a university project; check original datasets before using the figures for decisions.',
+      9,
+      false,
+      muted
+    );
     if (content.spotlight) {
       const focus = content.spotlight;
       page('GLOBAL CLIMATE SPOTLIGHT');
@@ -600,7 +549,7 @@ function createPdf(content) {
           ? `${focus.years[0]} to ${focus.years.at(-1)}`
           : 'Insufficient common years';
       text(
-        `Country data ${content.edition ? 'checked' : 'snapshot'}: ${String(content.exportedAt).slice(0, 10)}. Each emissions change uses the same endpoints: ${period}.`,
+        `Country data snapshot: ${String(content.exportedAt).slice(0, 10)}. Each emissions change uses the same endpoints: ${period}.`,
         9,
         false,
         muted
@@ -672,33 +621,9 @@ function createPdf(content) {
   });
 }
 
-async function storeEncrypted(email, country, key, directory) {
-  const iv = crypto.randomBytes(12);
-  const cipher = crypto.createCipheriv('aes-256-gcm', key, iv);
-  const encrypted = Buffer.concat([
-    cipher.update(
-      JSON.stringify({ email, country, createdAt: new Date().toISOString() }),
-      'utf8'
-    ),
-    cipher.final()
-  ]);
-  await fs.mkdir(directory, { recursive: true, mode: 0o700 });
-  const record = {
-    version: 1,
-    iv: iv.toString('base64'),
-    tag: cipher.getAuthTag().toString('base64'),
-    ciphertext: encrypted.toString('base64')
-  };
-  await fs.writeFile(
-    path.join(directory, `${crypto.randomUUID()}.json`),
-    JSON.stringify(record),
-    { flag: 'wx', mode: 0o600 }
-  );
-}
 module.exports = {
   readContent,
   createPdf,
-  storeEncrypted,
   changeSummary,
   buildSpotlight
 };

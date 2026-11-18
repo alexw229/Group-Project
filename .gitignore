@@ -1,8 +1,8 @@
+# Keep the Gmail app password and any local data out of GitHub.
 node_modules/
-database/raw/
-.env
-.DS_Store
 .env
 .env.*
-!.env.example
 .newsletter-private/
+database/raw/
+.DS_Store
+*.zip
