@@ -91,6 +91,13 @@
 		for (const chart of Object.values(window.Chart.instances)) {
 			let changed = false;
 			for (const dataset of chart.data.datasets) {
+				if (Array.isArray(dataset.cfColors)) {
+					const currentColours = Array.isArray(dataset.backgroundColor) ? dataset.backgroundColor : [];
+					dataset.backgroundColor = dataset.cfColors.map((tag, index) =>
+						colourFor(tag) || currentColours[index]
+					);
+					changed = true;
+				}
 				const colour = colourFor(dataset.cfColor);
 				if (!colour) continue;
 				dataset.borderColor = colour;

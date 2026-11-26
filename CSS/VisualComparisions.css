@@ -373,6 +373,22 @@ REVIEW E07 - Test T11
     height: 100% !important;
 }
 
+.comparison-pie-charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.comparison-pie-card {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.comparison-pie-chart {
+    height: clamp(270px, 24vw, 340px);
+}
+
 /* =====================================================================
    SHARED - CLIMAFLO FOOTER. Matches Mainpage, countryinfo and newspage.
    ===================================================================== */
@@ -423,6 +439,9 @@ REVIEW E07 - Test T11
     .comparison-country-controls {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+    .comparison-pie-charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* =====================================================================
@@ -446,6 +465,7 @@ REVIEW E07 - Test T11
     #VisualComparisonsPage { padding: 20px 12px 30px; }
     #Chart { padding: 20px 16px; }
     .comparison-country-controls { grid-template-columns: minmax(0, 1fr); }
+    .comparison-pie-charts { grid-template-columns: minmax(0, 1fr); }
     .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
     .climaflo-home .cf-footer-brand { justify-content: center; }
     .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }

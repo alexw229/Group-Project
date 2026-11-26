@@ -6,6 +6,10 @@ const resetButton = document.getElementById("comparison-reset");
 // Fallback colours; the accessibility menu (js/a11y.js) supplies colour-blind-safe ones when chosen.
 const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea", "#dc2626", "#0891b2", "#854d0e", "#be185d"];
 const seriesColor = index => (window.cfColors ? window.cfColors().series : COLORS)[index];
+const PIE_START_YEAR = 1990;
+const PIE_END_YEAR = 2024;
+const PIE_YEAR_COUNT = PIE_END_YEAR - PIE_START_YEAR + 1;
+const REST_OF_WORLD_COLOR = "#4caf32";
 let refreshVersion = 0;
 
 // One entry per chart: which canvas, what to label the y-axis, and where the data comes from.
@@ -37,6 +41,132 @@ function createChart(canvas, yLabel) {
 			}
 		}
 	});
+}
+
+function createPieChart(canvas, unit) {
+	return new Chart(canvas, {
+		type: "pie",
+		data: {
+			labels: [],
+			datasets: [{
+				data: [],
+				backgroundColor: [],
+				borderColor: "#ffffff",
+				borderWidth: 2,
+				cfColors: []
+			}]
+		},
+		options: {
+			responsive: true,
+			maintainAspectRatio: false,
+			plugins: {
+				legend: {
+					position: "top",
+					labels: { boxWidth: 12, padding: 10 }
+				},
+				tooltip: {
+					callbacks: {
+						label: context => `${context.label}: ${Number(context.raw).toLocaleString(undefined, { maximumFractionDigits: 2 })} ${unit}`
+					}
+				}
+			}
+		}
+	});
+}
+
+function averageValue(history, key, fixedPeriod = false) {
+	const values = (history || [])
+		.filter(record => record.recordedYear >= PIE_START_YEAR && record.recordedYear <= PIE_END_YEAR)
+		.map(record => record[key])
+		.filter(value => Number.isFinite(value));
+
+	if (!values.length) return null;
+	return values.reduce((total, value) => total + value, 0) / (fixedPeriod ? PIE_YEAR_COUNT : values.length);
+}
+
+async function getGlobalAverages(countries) {
+	const yearlyTotals = new Map();
+	for (let year = PIE_START_YEAR; year <= PIE_END_YEAR; year++) {
+		yearlyTotals.set(year, { co2Total: 0, primaryEnergy: 0 });
+	}
+
+	const histories = await Promise.all(countries.map(async country => {
+		const [emissions, energy] = await Promise.all([
+			getEmissionHistory(country.countryCode),
+			getEnergyHistory(country.countryCode)
+		]);
+		return { emissions, energy };
+	}));
+
+	histories.forEach(({ emissions, energy }) => {
+		(emissions || []).forEach(record => {
+			const totals = yearlyTotals.get(record.recordedYear);
+			if (totals && Number.isFinite(record.co2Total)) totals.co2Total += record.co2Total;
+		});
+		(energy || []).forEach(record => {
+			const totals = yearlyTotals.get(record.recordedYear);
+			if (totals && Number.isFinite(record.primaryEnergy)) totals.primaryEnergy += record.primaryEnergy;
+		});
+	});
+
+	const total = [...yearlyTotals.values()].reduce((sums, year) => ({
+		co2Total: sums.co2Total + year.co2Total,
+		primaryEnergy: sums.primaryEnergy + year.primaryEnergy
+	}), { co2Total: 0, primaryEnergy: 0 });
+
+	return {
+		co2Total: total.co2Total / PIE_YEAR_COUNT,
+		primaryEnergy: total.primaryEnergy / PIE_YEAR_COUNT
+	};
+}
+
+function renderPieChart(chart, slices, unit, description) {
+	const total = slices.reduce((sum, slice) => sum + slice.value, 0);
+	const labels = slices.map(slice => {
+		const share = total ? (slice.value / total) * 100 : 0;
+		return `${slice.label} (${share.toFixed(1)}%)`;
+	});
+	const dataset = chart.data.datasets[0];
+	chart.data.labels = labels;
+	dataset.data = slices.map(slice => slice.value);
+	dataset.backgroundColor = slices.map(slice => slice.color);
+	dataset.cfColors = slices.map(slice => slice.cfColor || null);
+	chart.canvas.setAttribute("aria-label", `${description}: ${labels.join(", ") || "no data available"}. Values are in ${unit}.`);
+	chart.update();
+}
+
+async function updateAveragePie(chart, selected, { getHistory, key, globalAverage, unit }, version) {
+	const histories = await Promise.all(selected.map(country => getHistory(country.countryCode)));
+	if (version !== refreshVersion) return;
+
+	const countrySlices = selected.map((country, index) => ({
+		label: country.countryName,
+		value: averageValue(histories[index] || [], key, true),
+		color: seriesColor((country.colorIndex + 2) % COLORS.length),
+		cfColor: `series${(country.colorIndex + 2) % COLORS.length}`
+	})).filter(slice => slice.value != null && slice.value > 0);
+
+	const selectedTotal = countrySlices.reduce((sum, slice) => sum + slice.value, 0);
+	const restOfWorld = Math.max(0, globalAverage - selectedTotal);
+	const slices = restOfWorld > 0
+		? [{ label: "Rest of world", value: restOfWorld, color: REST_OF_WORLD_COLOR, cfColor: null }, ...countrySlices]
+		: countrySlices;
+
+	renderPieChart(chart, slices, unit, "Average global and selected-country totals from 1990 to 2024");
+}
+
+async function updateRenewablePie(chart, selected, version) {
+	const histories = await Promise.all(selected.map(country => getEnergyHistory(country.countryCode)));
+	if (version !== refreshVersion) return;
+
+	const slices = selected.map((country, index) => ({
+		label: country.countryName,
+		value: averageValue(histories[index] || [], "renewableShare"),
+		color: seriesColor((country.colorIndex + 2) % COLORS.length),
+		cfColor: `series${(country.colorIndex + 2) % COLORS.length}`
+	})).filter(slice => slice.value != null && slice.value > 0);
+
+	renderPieChart(chart, slices, "% renewable share", "Average renewable energy shares from 1990 to 2024");
 }
 
 // Reads the input boxes and returns the valid countries plus any error messages.
@@ -93,13 +223,21 @@ async function updateChart(chart, { getHistory, key }, selected, version) {
 
 async function init() {
 	const canvases = chartSettings.map(s => document.getElementById(s.canvasId));
-	if (!message || !chartContainer || !inputs.length || !addCountryButton || !resetButton || canvases.some(c => !c)) return;
+	const pieCanvases = [
+		document.getElementById("AverageEmissionsPieChart"),
+		document.getElementById("AverageEnergyPieChart"),
+		document.getElementById("AverageRenewablePieChart")
+	];
+	if (!message || !chartContainer || !inputs.length || !addCountryButton || !resetButton ||
+		canvases.some(c => !c) || pieCanvases.some(c => !c)) return;
 
 	try {
 		if (typeof Chart === "undefined") throw new Error("The chart library did not load.");
 
-		const countries = await getMappedCountries();
+		const [countries, allCountries] = await Promise.all([getMappedCountries(), getCountryList()]);
+		const globalAverages = await getGlobalAverages(allCountries);
 		const charts = chartSettings.map((s, i) => createChart(canvases[i], s.yLabel));
+		const pieCharts = pieCanvases.map((canvas, index) => createPieChart(canvas, ["million tonnes", "TWh", "% renewable share"][index]));
 		const defaultText = "Select up to eight countries to compare their emissions and energy.";
 		message.textContent = defaultText;
 		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName));
@@ -208,12 +346,27 @@ async function init() {
 			const showCharts = selected.some(country => country.colorIndex === 0);
 			const wasHidden = chartContainer.hidden;
 			chartContainer.hidden = !showCharts;
-			if (showCharts && wasHidden) charts.forEach(chart => chart.resize());
+			if (showCharts && wasHidden) [...charts, ...pieCharts].forEach(chart => chart.resize());
 			message.textContent = errors.length ? errors.join(" ") : defaultText;
 			if (errors.length) return;
 
 			try {
-				await Promise.all(charts.map((chart, i) => updateChart(chart, chartSettings[i], selected, version)));
+				await Promise.all([
+					...charts.map((chart, i) => updateChart(chart, chartSettings[i], selected, version)),
+					updateAveragePie(pieCharts[0], selected, {
+						getHistory: getEmissionHistory,
+						key: "co2Total",
+						globalAverage: globalAverages.co2Total,
+						unit: "million tonnes"
+					}, version),
+					updateAveragePie(pieCharts[1], selected, {
+						getHistory: getEnergyHistory,
+						key: "primaryEnergy",
+						globalAverage: globalAverages.primaryEnergy,
+						unit: "TWh"
+					}, version),
+					updateRenewablePie(pieCharts[2], selected, version)
+				]);
 			} catch (error) {
 				console.error("Couldn't update country comparisons:", error);
 				if (version === refreshVersion) message.textContent = "Couldn't update the comparisons.";
