@@ -31,7 +31,10 @@ function readCsvs(dir = path.join(ROOT, 'database', 'clean')) {
     emission: read('emission_clean.csv'),
     energy: read('energy_clean.csv'),
   };
-  if (fs.existsSync(path.join(dir, 'population_clean.csv'))) csv.population = read('population_clean.csv');
+  // Optional tables: checked only once their cleaned CSV exists.
+  for (const t of ['population', 'temperature']) {
+    if (fs.existsSync(path.join(dir, `${t}_clean.csv`))) csv[t] = read(`${t}_clean.csv`);
+  }
   return csv;
 }
 
@@ -52,7 +55,8 @@ function runChecks(D, CSV, opts = {}) {
   const thisYear = opts.thisYear || new Date().getFullYear();
 
   // 1. Completeness: every CSV row made it through MySQL into the snapshot.
-  const DATA_TABLES = ['emission', 'energy'].concat(CSV.population ? ['population'] : []);
+  const OPTIONAL = { population: ['population'], temperature: ['temperature_anomaly'] };
+  const DATA_TABLES = ['emission', 'energy', ...Object.keys(OPTIONAL).filter(t => CSV[t])];
   for (const t of ['country', ...DATA_TABLES]) {
     fail(Array.isArray(D[t]) && D[t].length === CSV[t].length,
       `${t}: snapshot has the same number of rows as the CSV (${D[t].length} vs ${CSV[t].length})`);
@@ -64,7 +68,7 @@ function runChecks(D, CSV, opts = {}) {
   // 2. Values survive the pipeline unchanged, and blanks stay blank (not 0).
   for (const [t, cols] of [['emission', ['co2_total', 'co2_per_capita', 'land_use_co2']],
                            ['energy', ['primary_energy', 'renewable_share']],
-                           ...(CSV.population ? [['population', ['population']]] : [])]) {
+                           ...Object.keys(OPTIONAL).filter(t => CSV[t]).map(t => [t, OPTIONAL[t]])]) {
     const snap = new Map(D[t].map(r => [key(r), r]));
     const bad = [], zeroed = [], missing = [];
     for (const r of CSV[t]) {
@@ -117,6 +121,10 @@ function runChecks(D, CSV, opts = {}) {
   if (CSV.population) {
     r = out(D.population, x => x.population !== null && x.population < 0);
     fail(r.length === 0, 'population: never negative', r.slice(0, 3));
+  }
+  if (CSV.temperature) {
+    r = out(D.temperature, x => x.temperature_anomaly !== null && Math.abs(x.temperature_anomaly) > 10);
+    fail(r.length === 0, 'temperature: anomaly is within ±10 °C', r.slice(0, 3));
   }
   r = out(D.energy, x => x.renewable_share !== null && (x.renewable_share < 0 || x.renewable_share > 100));
   fail(r.length === 0, 'energy: renewable share is between 0 and 100', r.slice(0, 3));
