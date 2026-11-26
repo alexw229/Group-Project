@@ -16,7 +16,7 @@ const b = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, 'js'
 const A = readSnapshot(a), B = readSnapshot(b);
 let differences = 0;
 
-for (const t of ['country', 'emission', 'energy', 'population', 'climate'].filter(t => A[t] || B[t])) {
+for (const t of ['country', 'emission', 'energy', 'population', 'temperature', 'climate'].filter(t => A[t] || B[t])) {
   const rowKey = r => r.iso_code + (r.recorded_year !== undefined ? '|' + r.recorded_year : '');
   const mapB = new Map((B[t] || []).map(r => [rowKey(r), r]));
   const diffs = [];

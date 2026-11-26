@@ -13,7 +13,8 @@ const recordsByTableAndCountry = {
 	climate: new Map(),
 	emission: new Map(),
 	energy: new Map(),
-	population: new Map()
+	population: new Map(),
+	temperature: new Map()
 };
 
 for (const country of countryRecords) {
@@ -51,7 +52,8 @@ async function getCountry(countryCode) {
 		climate: latestRecord("climate", country.iso_code),
 		emission: latestRecord("emission", country.iso_code),
 		energy: latestRecord("energy", country.iso_code),
-		population: latestRecord("population", country.iso_code, "population")
+		population: latestRecord("population", country.iso_code, "population"),
+		temperature: latestRecord("temperature", country.iso_code, "temperature_anomaly")
 	};
 }
 
@@ -105,6 +107,19 @@ async function getEnergyHistory(countryCode) {
 			recordedYear: Number(record.recorded_year),
 			primaryEnergy: record.primary_energy == null ? null : Number(record.primary_energy),
 			renewableShare: record.renewable_share == null ? null : Number(record.renewable_share)
+		}))
+		.sort((a, b) => a.recordedYear - b.recordedYear);
+}
+
+async function getTemperatureHistory(countryCode) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	if (!country) return null;
+
+	return (recordsByTableAndCountry.temperature.get(country.iso_code) || [])
+		.map(record => ({
+			recordedYear: Number(record.recorded_year),
+			temperatureAnomaly: record.temperature_anomaly == null ? null : Number(record.temperature_anomaly)
 		}))
 		.sort((a, b) => a.recordedYear - b.recordedYear);
 }

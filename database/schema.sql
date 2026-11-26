@@ -50,3 +50,12 @@ CREATE TABLE IF NOT EXISTS population (
   UNIQUE KEY uq_population (iso_code, recorded_year),
   CONSTRAINT fk_country_population FOREIGN KEY (iso_code) REFERENCES country(iso_code)
 );
+
+CREATE TABLE IF NOT EXISTS temperature (
+  id INTEGER NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  iso_code VARCHAR(3) NOT NULL,
+  recorded_year INTEGER NOT NULL,
+  temperature_anomaly FLOAT,
+  UNIQUE KEY uq_temperature (iso_code, recorded_year),
+  CONSTRAINT fk_country_temperature FOREIGN KEY (iso_code) REFERENCES country(iso_code)
+);
