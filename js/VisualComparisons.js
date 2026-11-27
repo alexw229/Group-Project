@@ -12,6 +12,88 @@ const PIE_YEAR_COUNT = PIE_END_YEAR - PIE_START_YEAR + 1;
 const REST_OF_WORLD_COLOR = "#4caf32";
 let refreshVersion = 0;
 
+
+
+const aboutSections = document.querySelectorAll("#VisualComparisonsPage .comparison-chart-card");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (aboutSections.length && !reduceMotion) {
+    const revealSection = section => {
+        section.classList.remove("is-reveal-pending");
+        section.classList.add("is-revealed");
+    };
+	const unrevealsection = section => {
+		section.classList.remove("is-revealed")
+		section.classList.add("is-reveal-pending")
+	};
+    const revealTriggers = new Map();
+    aboutSections.forEach(section => {
+        section.classList.add("is-reveal-pending");
+        revealTriggers.set(section, section);
+    });
+	let observer = null
+    if ("IntersectionObserver" in window) {
+         observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+
+                const section = revealTriggers.get(entry.target);
+                if (section) revealSection(section);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.5 });
+
+        revealTriggers.forEach((section, trigger) => observer.observe(trigger));
+    }
+
+   const revealVisibleSections = () => {
+    aboutSections.forEach(section => {
+        const bounds = section.getBoundingClientRect();
+        const centre = bounds.top + bounds.height / 2;   // the block's vertical centre point
+        if (bounds.height > 0 && centre > 0 && centre < window.innerHeight) {
+            revealSection(section);
+        }
+    });
+};
+
+    let scrollCheckScheduled = false;
+    const scheduleVisibleSectionCheck = () => {
+        if (scrollCheckScheduled) return;
+
+        scrollCheckScheduled = true;
+        window.requestAnimationFrame(() => {
+            scrollCheckScheduled = false;
+            revealVisibleSections();
+        });
+    };
+
+    window.addEventListener("scroll", scheduleVisibleSectionCheck, { passive: true });
+    window.addEventListener("resize", scheduleVisibleSectionCheck);
+    window.setTimeout(revealVisibleSections, 50);
+
+	
+	resetButton.addEventListener("click", () => {
+        revealTriggers.forEach((section, trigger) => {
+            unrevealsection(section);
+            if (observer) observer.observe(trigger);
+        });
+    });
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // One entry per chart: which canvas, what to label the y-axis, and where the data comes from.
 const chartSettings = [
 	{ canvasId: "Mychart", yLabel: "Total CO₂ emissions (million tonnes)", getHistory: getEmissionHistory, key: "co2Total" },
@@ -439,6 +521,7 @@ async function init() {
 			countryMenus.forEach(hideCountryMenu);
 			addCountryButton.disabled = false;
 			refresh();
+
 		});
 
 		document.addEventListener("click", event => {

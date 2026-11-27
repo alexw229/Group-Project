@@ -338,6 +338,22 @@ REVIEW E07 - Test T11
     border-radius: 10px;
     background: #edf3fc;
     box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+}
+.comparison-chart-card.is-reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.comparison-chart-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comparison-chart-card {
+        transition: none;
+    }
 }
 
 .comparison-chart-card h2 {
@@ -351,6 +367,7 @@ REVIEW E07 - Test T11
 
 .comparison-chart-body {
     padding: 14px 18px 18px;
+    
 }
 
 .comparison-chart-body > p {
@@ -359,6 +376,7 @@ REVIEW E07 - Test T11
     font-size: .875rem;
     line-height: 1.5;
 }
+
 
 .visual-comparison-chart {
     position: relative;
