@@ -48,7 +48,7 @@ if (aboutSections.length && !reduceMotion) {
 
     const revealVisibleSections = () => {
         aboutSections.forEach(section => {
-            const trigger = section.querySelector("p") || section;
+            const trigger =  section;
             const bounds = trigger.getBoundingClientRect();
             if (bounds.top < window.innerHeight && bounds.bottom > 0) {
                 revealSection(section);
