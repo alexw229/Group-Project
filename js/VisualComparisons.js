@@ -41,7 +41,7 @@ if (aboutSections.length && !reduceMotion) {
                 if (section) revealSection(section);
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.8 });
+        }, { threshold: 0.6 });
 
         revealTriggers.forEach((section, trigger) => observer.observe(trigger));
     }
