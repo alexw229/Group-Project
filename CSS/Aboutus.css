@@ -248,6 +248,11 @@ REVIEW E07 - Test T11
     transform: translateY(0);
 }
 
+#AboutUsPage > .team:nth-child( n + 2){
+    transition-delay: 0.5s;
+}
+
+
 @media (prefers-reduced-motion: reduce) {
     .team {
         transition: none;
