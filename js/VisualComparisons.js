@@ -46,15 +46,15 @@ if (aboutSections.length && !reduceMotion) {
         revealTriggers.forEach((section, trigger) => observer.observe(trigger));
     }
 
-    const revealVisibleSections = () => {
-        aboutSections.forEach(section => {
-            const trigger =  section;
-            const bounds = trigger.getBoundingClientRect();
-            if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-                revealSection(section);
-            }
-        });
-    };
+   const revealVisibleSections = () => {
+    aboutSections.forEach(section => {
+        const bounds = section.getBoundingClientRect();
+        const centre = bounds.top + bounds.height / 2;   // the block's vertical centre point
+        if (bounds.height > 0 && centre > 0 && centre < window.innerHeight) {
+            revealSection(section);
+        }
+    });
+};
 
     let scrollCheckScheduled = false;
     const scheduleVisibleSectionCheck = () => {
