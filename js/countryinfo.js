@@ -154,6 +154,57 @@ async function showCountry() {
 		} else {
 			setText("emissions-year", "No emissions data available");
 		}
+
+		const temperatureHistory = await getTemperatureHistory(countryCode);
+		const temperatureYearSelect = document.getElementById("temperature-year-select");
+		const temperatureSummary = document.getElementById("temperature-summary");
+		const temperatureDisclosure = document.getElementById("temperature-year-disclosure");
+		if (temperatureDisclosure) {
+			temperatureDisclosure.addEventListener("toggle", () => {
+				if (temperatureDisclosure.open) return;
+				if (temperatureSummary) temperatureSummary.hidden = true;
+				if (temperatureYearSelect) temperatureYearSelect.value = "";
+				setText("temperature-year", "Select a year to view temperature data.");
+			});
+		}
+		const temperatureRecords = (temperatureHistory || []).filter(record =>
+			record.temperatureAnomaly != null
+		);
+
+		if (temperatureYearSelect && temperatureRecords.length) {
+			const placeholder = document.createElement("option");
+			placeholder.value = "";
+			placeholder.textContent = "Select a year";
+			placeholder.selected = true;
+			const years = [...new Set(temperatureRecords
+				.map(record => record.recordedYear)
+			)].sort((a, b) => b - a);
+			temperatureYearSelect.replaceChildren(placeholder, ...years.map(year => {
+				const option = document.createElement("option");
+				option.value = String(year);
+				option.textContent = String(year);
+				return option;
+			}));
+			temperatureYearSelect.value = "";
+
+			temperatureYearSelect.addEventListener("change", () => {
+				if (!temperatureYearSelect.value) {
+					if (temperatureSummary) temperatureSummary.hidden = true;
+					setText("temperature-year", "Select a year to view temperature data.");
+					return;
+				}
+
+				const selectedYear = Number(temperatureYearSelect.value);
+				const selectedRecord = temperatureRecords.find(record => record.recordedYear === selectedYear);
+				if (!selectedRecord) return;
+
+				setText("temperature-year", `Temperature data: ${selectedYear}`);
+				if (temperatureSummary) temperatureSummary.hidden = false;
+				setText("temperature-anomaly", `${selectedRecord.temperatureAnomaly} °C`);
+			});
+		} else {
+			setText("temperature-year", "No temperature data available");
+		}
 		detailsEl.hidden = false;
 	} catch (error) {
 		console.error(error);

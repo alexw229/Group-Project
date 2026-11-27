@@ -4,15 +4,100 @@ async function showCountryEnergyCharts() {
 	const countryCode = new URLSearchParams(window.location.search).get("code")?.toLowerCase();
 
 	if (!primaryCanvas || !renewableCanvas || !countryCode) return;
-	if (typeof Chart === "undefined") {
-		console.error("Chart.js did not load.");
-		return;
-	}
 
 	try {
 		const country = await getCountry(countryCode);
-		const history = await getEnergyHistory(countryCode);
-		if (!country || !history) return;
+		const history = (await getEnergyHistory(countryCode)) || [];
+		if (!country) return;
+
+		function setOverviewText(id, value) {
+			const element = document.getElementById(id);
+			if (!element) throw new Error(`Energy overview element "${id}" is missing.`);
+			element.textContent = value;
+		}
+
+		const primaryRecords = history.filter(record => record.primaryEnergy != null);
+		const renewableShareRecords = history.filter(record => record.renewableShare != null);
+		const formatEnergy = value =>
+			`${Number(value).toLocaleString("en-GB", { maximumFractionDigits: 2 })} TWh`;
+		const formatShare = value =>
+			`${Number(value).toLocaleString("en-GB", { maximumFractionDigits: 2 })}%`;
+
+		function renderEnergySeries(records, prefix, key, formatValue, metricName) {
+			if (!records.length) return;
+
+			const latest = records.reduce((current, record) =>
+				record.recordedYear > current.recordedYear ? record : current
+			);
+			const highest = records.reduce((current, record) =>
+				record[key] > current[key] ? record : current
+			);
+			const lowest = records.reduce((current, record) =>
+				record[key] < current[key] ? record : current
+			);
+			const recentRecords = records.filter(record => record.recordedYear >= latest.recordedYear - 9);
+			const average = recentRecords.reduce((sum, record) => sum + record[key], 0) / recentRecords.length;
+
+			setOverviewText(`${prefix}-latest-year`, String(latest.recordedYear));
+			setOverviewText(`${prefix}-latest-value`, formatValue(latest[key]));
+			setOverviewText(`${prefix}-highest-value`, formatValue(highest[key]));
+			setOverviewText(`${prefix}-highest-year`, String(highest.recordedYear));
+			setOverviewText(`${prefix}-lowest-value`, formatValue(lowest[key]));
+			setOverviewText(`${prefix}-lowest-year`, String(lowest.recordedYear));
+			setOverviewText(`${prefix}-average-value`, formatValue(average));
+			setOverviewText(`${prefix}-average-label`, recentRecords.length === 10
+				? `10-year average ${metricName}`
+				: `Recent average ${metricName}`);
+			setOverviewText(`${prefix}-average-period`, recentRecords.length === 10
+				? `${recentRecords[0].recordedYear}–${latest.recordedYear}`
+				: `${recentRecords.length} available years (${recentRecords[0].recordedYear}–${latest.recordedYear})`);
+			setOverviewText(`${prefix}-history-period`, `${records[0].recordedYear}–${records[records.length - 1].recordedYear}`);
+			setOverviewText(`${prefix}-history-count`, `${records.length} years of records`);
+		}
+
+		renderEnergySeries(primaryRecords, "energy-primary", "primaryEnergy", formatEnergy, "primary energy");
+		renderEnergySeries(renewableShareRecords, "energy-renewable", "renewableShare", formatShare, "renewable share");
+
+		const energyOverviewControls = document.getElementById("energy-overview-controls");
+		const energyOverviewUnavailable = document.getElementById("energy-overview-unavailable");
+		const overviewSlider = document.getElementById("energy-overview-slider");
+		const primaryToggleLabel = document.getElementById("energy-primary-toggle-label");
+		const renewableToggleLabel = document.getElementById("energy-renewable-toggle-label");
+		const primaryOverview = document.getElementById("energy-primary-overview");
+		const renewableOverview = document.getElementById("energy-renewable-overview");
+		const hasPrimaryData = primaryRecords.length > 0;
+		const hasRenewableData = renewableShareRecords.length > 0;
+		const hasEnergyData = hasPrimaryData || hasRenewableData;
+		if (!overviewSlider || !primaryToggleLabel || !renewableToggleLabel || !primaryOverview || !renewableOverview) {
+			throw new Error("Energy overview controls are incomplete.");
+		}
+
+		document.getElementById("energy-primary-toggle-status").textContent =
+			hasPrimaryData ? "" : "(data unavailable)";
+		document.getElementById("energy-renewable-toggle-status").textContent =
+			hasRenewableData ? "" : "(data unavailable)";
+		energyOverviewControls.hidden = !hasEnergyData;
+		energyOverviewUnavailable.hidden = hasEnergyData;
+		overviewSlider.disabled = !(hasPrimaryData && hasRenewableData);
+		overviewSlider.checked = !hasPrimaryData && hasRenewableData;
+
+		function updateOverviewSelection() {
+			const showPrimary = !overviewSlider.checked;
+			primaryOverview.hidden = !hasPrimaryData || !showPrimary;
+			renewableOverview.hidden = !hasRenewableData || showPrimary;
+			primaryToggleLabel.classList.toggle("is-selected", showPrimary);
+			renewableToggleLabel.classList.toggle("is-selected", !showPrimary);
+			overviewSlider.setAttribute("aria-controls",
+				showPrimary ? "energy-primary-overview" : "energy-renewable-overview");
+		}
+
+		updateOverviewSelection();
+		overviewSlider.addEventListener("change", updateOverviewSelection);
+
+		if (typeof Chart === "undefined") {
+			console.error("Chart.js did not load.");
+			return;
+		}
 
 		function showUnavailableMessage(targetCanvas, message) {
 			targetCanvas.parentElement.classList.add("is-unavailable");
@@ -27,7 +112,6 @@ async function showCountryEnergyCharts() {
 			targetCanvas.parentElement.append(messageElement);
 		}
 
-		const primaryRecords = history.filter(record => record.primaryEnergy != null);
 		if (!primaryRecords.length) {
 			showUnavailableMessage(primaryCanvas, "Primary energy data is unavailable");
 		} else {

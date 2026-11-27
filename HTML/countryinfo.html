@@ -78,7 +78,8 @@
 			<div class="country-topic-grid">
 				<section class="country-topic-card climate-card" aria-labelledby="climate-title">
 					<h2 id="climate-title">Emissions</h2>
-					<details class="year-data-disclosure" id="emissions-year-disclosure">
+					<div class="emissions-disclosures">
+					<details class="year-data-disclosure" id="emissions-year-disclosure" name="emissions-disclosure">
 						<summary>View emissions by year</summary>
 						<div class="emissions-year-control">
 							<label for="emissions-year-select">Year</label>
@@ -88,6 +89,51 @@
 							<p class="topic-year" id="emissions-year">Select a year to view emissions data.</p>
 						</div>
 					</details>
+					<details class="country-overview-card" name="emissions-disclosure">
+						<summary class="country-chart-heading" id="emissions-overview-title">Emissions Overview</summary>
+						<div class="country-overview-body">
+							<fieldset class="emissions-overview-controls" id="emissions-overview-controls">
+								<legend class="cf-visually-hidden">Choose one emissions overview</legend>
+								<div class="emissions-overview-controls-heading" aria-hidden="true">Choose one emissions overview</div>
+								<div class="emissions-overview-options">
+									<label><input type="checkbox" value="co2Total" aria-controls="emissions-overview-data"> Total CO2 <span id="emissions-total-status"></span></label>
+									<label><input type="checkbox" value="landUseCo2" aria-controls="emissions-overview-data"> Land-use CO2 <span id="emissions-land-use-status"></span></label>
+									<label><input type="checkbox" value="co2PerCapita" aria-controls="emissions-overview-data"> CO2 per person <span id="emissions-per-capita-status"></span></label>
+								</div>
+							</fieldset>
+							<p class="country-overview-unavailable" id="emissions-overview-message" role="status" hidden></p>
+							<section class="country-overview-series" id="emissions-overview-data" hidden aria-labelledby="emissions-overview-metric">
+								<h4 class="country-overview-series-title" id="emissions-overview-metric"></h4>
+								<div class="country-overview-latest">
+									<p id="emissions-overview-latest-label"></p>
+									<strong class="country-overview-value" id="emissions-overview-latest-value"></strong>
+								</div>
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span id="emissions-overview-highest-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-highest-value"></strong>
+										<small id="emissions-overview-highest-year"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="emissions-overview-lowest-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-lowest-value"></strong>
+										<small id="emissions-overview-lowest-year"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="emissions-overview-average-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-average-value"></strong>
+										<small id="emissions-overview-average-period"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="emissions-overview-history-period"></strong>
+										<small id="emissions-overview-history-count"></small>
+									</div>
+								</div>
+							</section>
+						</div>
+					</details>
+					</div>
 					<table class="year-data-table" id="emissions-summary" aria-label="Emissions data for selected year" hidden>
 						<thead>
 							<tr>
@@ -141,7 +187,8 @@
 
 				<section class="country-topic-card energy-card" aria-labelledby="energy-title">
 					<h2 id="energy-title">Energy</h2>
-					<details class="year-data-disclosure" id="energy-year-disclosure">
+					<div class="energy-disclosures">
+					<details class="year-data-disclosure" id="energy-year-disclosure" name="energy-disclosure">
 						<summary>View energy by year</summary>
 						<div class="energy-year-control">
 							<label for="energy-year-select">Year</label>
@@ -151,6 +198,85 @@
 							<p class="topic-year" id="energy-year">Select a year to view energy data.</p>
 						</div>
 					</details>
+					<details class="country-overview-card" name="energy-disclosure">
+						<summary class="country-chart-heading" id="energy-overview-title">Energy Overview</summary>
+						<div class="country-overview-body">
+							<p class="country-overview-baseline">Choose which energy information to display.</p>
+							<div class="energy-overview-controls" id="energy-overview-controls">
+								<div class="energy-overview-switch">
+									<span class="energy-overview-switch-label" id="energy-primary-toggle-label">
+										Primary energy <small id="energy-primary-toggle-status"></small>
+									</span>
+									<input class="energy-overview-slider" type="checkbox" role="switch" id="energy-overview-slider" aria-label="Show renewable share" aria-controls="energy-primary-overview">
+									<span class="energy-overview-switch-label" id="energy-renewable-toggle-label">
+										Renewable share <small id="energy-renewable-toggle-status"></small>
+									</span>
+								</div>
+							</div>
+							<p class="country-overview-unavailable" id="energy-overview-unavailable" role="status" hidden>
+								Energy overview is unavailable for this country.
+							</p>
+							<section class="country-overview-series" id="energy-primary-overview">
+								<h4 class="country-overview-series-title">Primary energy</h4>
+								<div class="country-overview-latest">
+									<p>Latest primary energy (<span id="energy-primary-latest-year">Not available</span>)</p>
+									<strong class="country-overview-value" id="energy-primary-latest-value">Not available</strong>
+								</div>
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span>Highest primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-highest-value">Not available</strong>
+										<small id="energy-primary-highest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Lowest primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-lowest-value">Not available</strong>
+										<small id="energy-primary-lowest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="energy-primary-average-label">10-year average primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-average-value">Not available</strong>
+										<small id="energy-primary-average-period">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="energy-primary-history-period">Not available</strong>
+										<small id="energy-primary-history-count">Not available</small>
+									</div>
+								</div>
+							</section>
+							<section class="country-overview-series" id="energy-renewable-overview">
+								<h4 class="country-overview-series-title">Renewable share</h4>
+								<div class="country-overview-latest">
+									<p>Latest renewable share (<span id="energy-renewable-latest-year">Not available</span>)</p>
+									<strong class="country-overview-value" id="energy-renewable-latest-value">Not available</strong>
+								</div>
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span>Highest renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-highest-value">Not available</strong>
+										<small id="energy-renewable-highest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Lowest renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-lowest-value">Not available</strong>
+										<small id="energy-renewable-lowest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="energy-renewable-average-label">10-year average renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-average-value">Not available</strong>
+										<small id="energy-renewable-average-period">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="energy-renewable-history-period">Not available</strong>
+										<small id="energy-renewable-history-count">Not available</small>
+									</div>
+								</div>
+							</section>
+						</div>
+					</details>
+					</div>
 					<table class="year-data-table" id="energy-summary" aria-label="Energy data for selected year" hidden>
 						<thead>
 							<tr>
@@ -188,6 +314,81 @@
 						</div>
 					</section>
 				</section>
+
+				<section class="country-topic-card temperature-card" aria-labelledby="temperature-title">
+					<h2 id="temperature-title">Temperature</h2>
+					<div class="temperature-disclosures">
+					<details class="year-data-disclosure" id="temperature-year-disclosure" name="temperature-disclosure">
+						<summary>View temperature by year</summary>
+						<div class="temperature-year-control">
+							<label for="temperature-year-select">Year</label>
+							<select id="temperature-year-select" aria-label="Select temperature data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="temperature-year">Select a year to view temperature data.</p>
+						</div>
+					</details>
+					<details class="country-overview-card" name="temperature-disclosure">
+						<summary class="country-chart-heading" id="temperature-overview-title">Temperature Overview</summary>
+						<div class="country-overview-body">
+							<p class="country-overview-baseline">Annual anomalies relative to the dataset's reference average.</p>
+							<p class="country-overview-unavailable" id="temperature-overview-unavailable" role="status" hidden>
+								Temperature overview is unavailable for this country.
+							</p>
+							<div class="country-overview-latest" id="temperature-overview-latest">
+								<p>Latest temperature anomaly (<span id="temperature-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="temperature-latest-value">Not available</strong>
+								<p id="temperature-latest-context"></p>
+							</div>
+							<div class="country-overview-grid" id="temperature-overview-grid">
+								<div class="country-overview-stat">
+									<span>Highest anomaly</span>
+									<strong class="country-overview-value" id="temperature-highest-value">Not available</strong>
+									<small id="temperature-highest-year">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span>Lowest anomaly</span>
+									<strong class="country-overview-value" id="temperature-lowest-value">Not available</strong>
+									<small id="temperature-lowest-year">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span id="temperature-average-label">10-year average anomaly</span>
+									<strong class="country-overview-value" id="temperature-average-value">Not available</strong>
+									<small id="temperature-average-period">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span>Historical data</span>
+									<strong class="country-overview-history-period" id="temperature-history-period">Not available</strong>
+									<small id="temperature-history-count">Not available</small>
+								</div>
+							</div>
+						</div>
+					</details>
+					</div>
+					<table class="year-data-table" id="temperature-summary" aria-label="Temperature data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Temperature anomaly</th>
+								<td id="temperature-anomaly">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="temperature-history-title">
+						<h3 class="country-chart-heading" id="temperature-history-title">Temperature anomaly history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Bar chart showing annual temperature anomaly in °C.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryTemperatureChart" aria-label="Bar chart showing temperature anomaly by year in degrees Celsius" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+				</section>
 			</div>
 		</section>
 	</main>
@@ -216,6 +417,7 @@
 	<script src="../js/countryinfo.js"></script>
 	<script src="../js/country-co2-chart.js"></script>
 	<script src="../js/country-energy-chart.js"></script>
+	<script src="../js/country-temperature-chart.js"></script>
 	<script src="../js/search.js"></script>
 </body>
 </html>

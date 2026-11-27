@@ -5,15 +5,103 @@ async function showCountryCO2Chart() {
 	const countryCode = new URLSearchParams(window.location.search).get("code")?.toLowerCase();
 
 	if (!canvas || !totalCanvas || !landUseCanvas || !countryCode) return;
-	if (typeof Chart === "undefined") {
-		console.error("Chart.js did not load.");
-		return;
-	}
 
 	try {
 		const country = await getCountry(countryCode);
-		const history = await getEmissionHistory(countryCode);
 		if (!country) return;
+		const history = await getEmissionHistory(countryCode);
+		if (!Array.isArray(history)) throw new Error("Emissions history is unavailable.");
+
+		const metrics = {
+			co2Total: { label: "Total CO2", unit: "million tonnes", status: "emissions-total-status" },
+			landUseCo2: { label: "Land-use CO2", unit: "million tonnes", status: "emissions-land-use-status" },
+			co2PerCapita: { label: "CO2 per person", unit: "tonnes per person", status: "emissions-per-capita-status" }
+		};
+		const controls = document.getElementById("emissions-overview-controls");
+		const message = document.getElementById("emissions-overview-message");
+		const overview = document.getElementById("emissions-overview-data");
+		if (!controls || !message || !overview) throw new Error("Emissions overview is incomplete.");
+		const choices = [...controls.querySelectorAll('input[type="checkbox"]')];
+
+		function setOverviewText(id, text) {
+			const element = document.getElementById(id);
+			if (!element) throw new Error(`Emissions overview element "${id}" is missing.`);
+			element.textContent = text;
+		}
+
+		function showOverview(choice) {
+			if (!choice) {
+				overview.hidden = true;
+				message.hidden = false;
+				message.textContent = "Select an emissions overview to display.";
+				return;
+			}
+
+			const metric = metrics[choice.value];
+			const records = history.filter(record => record[choice.value] != null);
+			const latest = records[records.length - 1];
+			const highest = records.reduce((current, record) =>
+				record[choice.value] > current[choice.value] ? record : current
+			);
+			const lowest = records.reduce((current, record) =>
+				record[choice.value] < current[choice.value] ? record : current
+			);
+			const recent = records.filter(record => record.recordedYear >= latest.recordedYear - 9);
+			const average = recent.reduce((sum, record) => sum + record[choice.value], 0) / recent.length;
+			const formatValue = value =>
+				`${value.toLocaleString("en-GB", { maximumFractionDigits: 3 })} ${metric.unit}`;
+
+			setOverviewText("emissions-overview-metric", metric.label);
+			setOverviewText("emissions-overview-latest-label", `Latest ${metric.label} (${latest.recordedYear})`);
+			setOverviewText("emissions-overview-latest-value", formatValue(latest[choice.value]));
+			setOverviewText("emissions-overview-highest-label", `Highest ${metric.label}`);
+			setOverviewText("emissions-overview-highest-value", formatValue(highest[choice.value]));
+			setOverviewText("emissions-overview-highest-year", String(highest.recordedYear));
+			setOverviewText("emissions-overview-lowest-label", `Lowest ${metric.label}`);
+			setOverviewText("emissions-overview-lowest-value", formatValue(lowest[choice.value]));
+			setOverviewText("emissions-overview-lowest-year", String(lowest.recordedYear));
+			setOverviewText("emissions-overview-average-label", recent.length === 10
+				? `10-year average ${metric.label}`
+				: `Recent average ${metric.label}`);
+			setOverviewText("emissions-overview-average-value", formatValue(average));
+			setOverviewText("emissions-overview-average-period", recent.length === 10
+				? `${recent[0].recordedYear}–${latest.recordedYear}`
+				: `${recent.length} available years (${recent[0].recordedYear}–${latest.recordedYear})`);
+			setOverviewText("emissions-overview-history-period", `${records[0].recordedYear}–${latest.recordedYear}`);
+			setOverviewText("emissions-overview-history-count", `${records.length} years of records`);
+			message.hidden = true;
+			overview.hidden = false;
+		}
+
+		for (const choice of choices) {
+			const metric = metrics[choice.value];
+			if (!metric) throw new Error(`Unknown emissions overview "${choice.value}".`);
+			choice.disabled = !history.some(record => record[choice.value] != null);
+			setOverviewText(metric.status, choice.disabled ? "(data unavailable)" : "");
+			choice.addEventListener("change", () => {
+				if (choice.checked) {
+					for (const other of choices) {
+						if (other !== choice) other.checked = false;
+					}
+				}
+				showOverview(choices.find(option => option.checked));
+			});
+		}
+
+		const firstAvailable = choices.find(choice => !choice.disabled);
+		if (firstAvailable) {
+			firstAvailable.checked = true;
+			showOverview(firstAvailable);
+		} else {
+			controls.hidden = true;
+			message.hidden = false;
+			message.textContent = "Emissions overview is unavailable for this country.";
+		}
+
+		if (typeof Chart === "undefined") {
+			console.error("Chart.js did not load.");
+			return;
+		}
 
 		function showUnavailableMessage(targetCanvas, message) {
 			targetCanvas.parentElement.classList.add("is-unavailable");
@@ -29,7 +117,7 @@ async function showCountryCO2Chart() {
 		}
 
 		function createEmissionsChart(targetCanvas, key, label, yLabel, tooltipLabel) {
-			const records = (history || []).filter(record => record[key] != null);
+			const records = history.filter(record => record[key] != null);
 			if (!records.length) {
 				showUnavailableMessage(targetCanvas, `${label} data is unavailable`);
 				return;
@@ -80,7 +168,7 @@ async function showCountryCO2Chart() {
 		createEmissionsChart(totalCanvas, "co2Total", "Total CO2", "Million tonnes", "million tonnes");
 		createEmissionsChart(landUseCanvas, "landUseCo2", "Land-use CO2", "Million tonnes", "million tonnes");
 	} catch (error) {
-		console.error("Couldn't load the country CO2 chart:", error);
+		console.error("Couldn't load the country emissions overview or charts:", error);
 	}
 }
 
