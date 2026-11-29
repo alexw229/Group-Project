@@ -63,7 +63,7 @@
     color: #1c365c;
     background: #fff;
     box-shadow: 0 16px 34px rgba(8, 31, 47, .28);
-    text-align: left;
+    text-align: start; /* left in English, right in Arabic */
 }
 .cf-a11y-heading {
     margin: 0 0 10px;
@@ -143,6 +143,35 @@
     outline-offset: 2px;
 }
 
+/* Language drop-down: same look as the option buttons, label styled like the group headings. */
+.cf-a11y-field { margin: 0 0 12px; }
+.cf-a11y-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #697f9e;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.cf-a11y-field select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    color: #1c365c;
+    background: #f5f8ff;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cf-a11y-field select:hover { background: #edf2ff; }
+.cf-a11y-field select:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 2px;
+}
+
 .cf-a11y-reset {
     padding: 6px 12px;
     border: 1px solid #becde8;
@@ -192,6 +221,79 @@ html[data-font="readable"] body td {
     letter-spacing: .03em !important;
     word-spacing: .12em !important;
     line-height: 1.6 !important;
+}
+
+/* ---------- setting: language ---------- */
+/* German words are often much longer, so let long ones break with a hyphen instead of
+   spilling out of cards and table cells. The browser hyphenates using <html lang="de">. */
+
+html[lang="de"] main {
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+/* Home page news panel: the German heading is too wide to share a line with "Alle anzeigen". */
+html[lang="de"] .cf-news-heading { flex-wrap: wrap; }
+
+/* Chinese can break a line between any two characters, which stacked the search button's
+   "搜索" one character per line. Keep the button's word on one line in every language. */
+form[role="search"] button { white-space: nowrap; }
+
+/* ---------- right-to-left languages (Arabic) ---------- */
+/* With <html dir="rtl"> the browser flips flex and grid layouts and table columns by itself.
+   These rules flip the things the page stylesheets pin to the left or right. */
+
+/* Arabic letters join up, and Hindi (Devanagari) letters hang from one line along the top;
+   letter-spacing pulls them apart, so it's switched off for both.
+   (:root makes this outrank the readable-font spacing rule above.) */
+html:is([lang="ar"], [lang="hi"]):root body,
+html:is([lang="ar"], [lang="hi"]):root body * {
+    letter-spacing: normal !important;
+}
+
+/* Text that was lined up on the left */
+html[dir="rtl"] .map-title,
+html[dir="rtl"] #ranking-table th,
+html[dir="rtl"] #ranking-table td:not([class*="rating-"]) {
+    text-align: right;
+}
+
+/* Pop-ups and labels anchored to one side */
+@media (min-width: 681px) {
+    html[dir="rtl"] .cf-dropdown { left: auto; right: -12px; }
+}
+html[dir="rtl"] #search-message { right: auto; left: 0; }
+html[dir="rtl"] .cf-image-credit { left: auto; right: 7px; }
+html[dir="rtl"] .ranking-menu-panel { left: auto; right: 0; }
+html[dir="rtl"] .cf-a11y-panel { left: 0; right: auto; }
+/* (The carousel's ‹ › arrows need nothing: browsers mirror those characters in Arabic text.) */
+
+/* Label + box pairs joined into one rounded shape: swap which side is rounded */
+html[dir="rtl"] .ranking-year-control label,
+html[dir="rtl"] .comparison-country-controls label { border-radius: 0 8px 8px 0; }
+html[dir="rtl"] .ranking-year-control select { border-radius: 8px 0 0 8px; }
+html[dir="rtl"] .comparison-country-controls input {
+    border-left: 1px solid #becde8;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+}
+html[dir="rtl"] #ranking-table thead th:first-child { border-radius: 0 12px 0 0; }
+html[dir="rtl"] #ranking-table thead th:last-child { border-radius: 12px 0 0; }
+
+/* The score range slider keeps low-to-high running left to right, like the numbers on it */
+html[dir="rtl"] .score-slider { direction: ltr; }
+
+/* Country page: energy switch, table divider and the arrows on drop-down headings */
+html[dir="rtl"] .climaflo-country-page .energy-overview-slider::before { left: auto; right: 4px; }
+html[dir="rtl"] .climaflo-country-page .energy-overview-slider:checked::before { transform: translateX(-32px); }
+html[dir="rtl"] .climaflo-country-page #energy-renewable-toggle-label { text-align: left; }
+html[dir="rtl"] .climaflo-country-page .year-data-table tr > :nth-child(2) {
+    border-left: 0;
+    border-right: 1px solid var(--cf-soft-border);
+}
+html[dir="rtl"] .climaflo-country-page .country-overview-card > summary::after,
+html[dir="rtl"] .climaflo-country-page .year-data-disclosure > summary::after {
+    margin-left: 0;
+    margin-right: 12px;
 }
 
 /* ---------- setting: colour palette (Rankings rating colours) ---------- */

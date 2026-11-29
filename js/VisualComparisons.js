@@ -10,6 +10,9 @@ const PIE_START_YEAR = 1990;
 const PIE_END_YEAR = 2024;
 const PIE_YEAR_COUNT = PIE_END_YEAR - PIE_START_YEAR + 1;
 const REST_OF_WORLD_COLOR = "#4caf32";
+// Chart text is drawn on the canvas, not the page, so it is translated here (js/a11y.js language setting).
+const chartLanguage = window.cfLanguage || { locale: "en-GB", translate: text => text };
+const translateChartText = chartLanguage.translate;
 let refreshVersion = 0;
 
 
@@ -132,16 +135,20 @@ function createChart(canvas, yLabel) {
 		options: {
 			responsive: true,
 			maintainAspectRatio: false,
+			locale: chartLanguage.locale,
 			interaction: { mode: "index", intersect: false },
-			plugins: { legend: { position: "bottom" } },
+			plugins: {
+				legend: { position: "bottom", rtl: chartLanguage.direction === "rtl" },
+				tooltip: { rtl: chartLanguage.direction === "rtl" }
+			},
 			scales: {
 				x: {
-					title: { display: true, text: "Year" },
+					title: { display: true, text: translateChartText("Year") },
 					grid: { color: "rgba(105, 127, 158, 0.16)" },
 					ticks: { maxTicksLimit: 12, maxRotation: 45, minRotation: 45 }
 				},
 				y: {
-					title: { display: true, text: yLabel },
+					title: { display: true, text: translateChartText(yLabel) },
 					grid: { color: "rgba(105, 127, 158, 0.16)" }
 				}
 			}
@@ -165,14 +172,18 @@ function createPieChart(canvas, unit) {
 		options: {
 			responsive: true,
 			maintainAspectRatio: false,
+			locale: chartLanguage.locale,
 			plugins: {
 				legend: {
 					position: "top",
+					rtl: chartLanguage.direction === "rtl",
 					labels: { boxWidth: 12, padding: 10 }
 				},
 				tooltip: {
+					rtl: chartLanguage.direction === "rtl",
 					callbacks: {
-						label: context => `${context.label}: ${Number(context.raw).toLocaleString(undefined, { maximumFractionDigits: 2 })} ${unit}`
+						// Numbers are written en-GB style here; translateChartText rewrites them for German.
+						label: context => `${context.label}: ${translateChartText(`${Number(context.raw).toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${unit}`)}`
 					}
 				}
 			}
@@ -230,14 +241,14 @@ function renderPieChart(chart, slices, unit, description) {
 	const total = slices.reduce((sum, slice) => sum + slice.value, 0);
 	const labels = slices.map(slice => {
 		const share = total ? (slice.value / total) * 100 : 0;
-		return `${slice.label} (${share.toFixed(1)}%)`;
+		return `${translateChartText(slice.label)} (${translateChartText(`${share.toFixed(1)}%`)})`;
 	});
 	const dataset = chart.data.datasets[0];
 	chart.data.labels = labels;
 	dataset.data = slices.map(slice => slice.value);
 	dataset.backgroundColor = slices.map(slice => slice.color);
 	dataset.cfColors = slices.map(slice => slice.cfColor || null);
-	chart.canvas.setAttribute("aria-label", `${description}: ${labels.join(", ") || "no data available"}. Values are in ${unit}.`);
+	chart.canvas.setAttribute("aria-label", `${translateChartText(description)}: ${labels.join(", ") || translateChartText("no data available")}. ${translateChartText(`Values are in ${unit}.`)}`);
 	chart.update();
 }
 
@@ -409,7 +420,7 @@ async function init() {
 		});
 		const defaultText = "Select up to eight countries to compare their emissions and energy.";
 		message.textContent = defaultText;
-		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName));
+		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale));
 		const countryMenus = inputs.map(input => {
 			const menu = document.createElement("div");
 			menu.id = `${input.id}-options`;
