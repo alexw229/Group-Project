@@ -384,17 +384,107 @@ REVIEW E07 - Test T11
 }
 
 
-.visual-comparison-chart {
+.visual-comparison-chart[data-comparison-metric] {
     position: relative;
     width: 100%;
     max-width: 100%;
-    height: clamp(230px, 18vw, 360px);
+    height: auto;
 }
 
-.visual-comparison-chart canvas {
+.comparison-chart-view-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.comparison-chart-view-toggle button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 224px);
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(20, 41, 76, .2);
+}
+
+.comparison-chart-view-toggle button:hover {
+    filter: brightness(1.12);
+}
+
+.comparison-chart-view-toggle button::after {
+    margin-left: 12px;
+    content: "\25BC";
+    font-size: .75rem;
+}
+
+.comparison-chart-view-toggle button[aria-pressed="true"]::after {
+    content: "\25B2";
+}
+
+.comparison-line-chart-wrap {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    height: clamp(190px, 15vw, 300px);
+    margin: 0 auto;
+}
+
+.comparison-line-chart-wrap canvas {
     display: block;
     width: 100% !important;
     height: 100% !important;
+}
+
+.comparison-metric-table-wrap[hidden] {
+    display: none;
+}
+
+.comparison-metric-table-wrap {
+    max-height: 280px;
+    margin-bottom: 12px;
+    overflow: auto;
+}
+
+.comparison-metric-table {
+    width: 100%;
+    border: 1px solid var(--cf-soft-border);
+    border-spacing: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cf-navy);
+}
+
+.comparison-metric-table th,
+.comparison-metric-table td {
+    padding: 9px 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.comparison-metric-table thead th {
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+}
+
+.comparison-metric-table tbody th,
+.comparison-metric-table tfoot th {
+    font-weight: 700;
+}
+
+.comparison-metric-table tbody tr + tr > *,
+.comparison-metric-table tfoot > tr > * {
+    border-top: 1px solid var(--cf-soft-border);
+}
+
+.comparison-metric-table tfoot td {
+    font-weight: 700;
 }
 
 .comparison-pie-charts {
