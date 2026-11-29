@@ -404,7 +404,7 @@ async function init() {
 				const showTable = table.hidden;
 				table.hidden = !showTable;
 				toggle.setAttribute("aria-pressed", String(showTable));
-				toggle.textContent = showTable ? "View line graph" : "View data table";
+				toggle.textContent = showTable ? "Hide data table" : "View data table";
 			});
 		});
 		const defaultText = "Select up to eight countries to compare their emissions and energy.";
