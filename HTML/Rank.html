@@ -8,6 +8,7 @@
 	<!-- Accessibility menu (colours, text size, font). Script stays in <head> so saved settings apply before the page draws. -->
 	<link rel="stylesheet" href="../CSS/a11y.css">
 	<script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
 </head>
 <body>
     <header>
@@ -140,7 +141,8 @@
         </div>
 
     	<div class="cf-footer-links">
-        	<a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+        	<!-- Denver Hepburn – contact and newsletter popup link. -->
+        	<a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
         	<a href="Aboutus.html">About us</a>
         	<a href="newspage.html">News</a>
     	</div>
@@ -150,5 +152,6 @@
 	<script src="../js/data.js"></script>
 	<script src="../js/ranking.js"></script>
 	<script src="../js/search.js"></script>
+    <script src="../js/contact-popup.js" defer></script>
 </body>
 </html>

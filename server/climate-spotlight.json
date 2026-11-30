@@ -1,0 +1,16 @@
+{
+  "reviewedOn": "2026-11-15",
+  "selectionNote": "An editorial selection based on climate-policy performance and emissions significance. It is not a Google search-volume ranking or a list of the five greenest countries.",
+  "sources": [
+    {"id": "CCPI-DK", "title": "CCPI 2027: Denmark", "url": "https://ccpi.org/country/dnk/"},
+    {"id": "CCPI-UK", "title": "CCPI 2027: United Kingdom", "url": "https://ccpi.org/country/gbr/"},
+    {"id": "EDGAR", "title": "European Commission EDGAR: GHG emissions of all world countries, 2026 report", "url": "https://edgar.jrc.ec.europa.eu/report_2026"}
+  ],
+  "countries": [
+    {"code": "dk", "label": "Denmark", "angle": "Climate-policy performance", "source": "CCPI-DK", "context": "Denmark is the highest-ranked country in CCPI 2027, in fourth place. It receives very high ratings for greenhouse-gas emissions and renewable energy. This makes it a useful policy example, although a strong rating does not mean all climate challenges are solved."},
+    {"code": "gb", "label": "UK", "angle": "Climate targets and implementation", "source": "CCPI-UK", "context": "The UK ranks seventh in CCPI 2027 and remains a high performer overall. The assessment highlights progress alongside the need to accelerate electrification and improve energy efficiency. It offers a familiar comparison between climate targets and implementation."},
+    {"code": "cn", "label": "China", "angle": "Global emissions significance", "source": "EDGAR", "context": "China is among the largest greenhouse-gas emitters identified in EDGAR's 2026 report. Its scale makes changes in energy use and emissions particularly relevant to the global picture. A change in renewable share should be considered alongside total energy demand."},
+    {"code": "us", "label": "USA", "angle": "Global emissions significance", "source": "EDGAR", "context": "The United States is also among the largest greenhouse-gas emitters in EDGAR's 2026 report. Comparing total emissions with emissions per person helps show different aspects of its climate impact; neither measure alone describes overall policy performance."},
+    {"code": "in", "label": "India", "angle": "Global emissions significance", "source": "EDGAR", "context": "India is another major greenhouse-gas emitter identified by EDGAR's 2026 report. Looking at its emissions and renewable share together provides a useful comparison with the other selected countries. Country size and the years being compared matter when interpreting the figures."}
+  ]
+}

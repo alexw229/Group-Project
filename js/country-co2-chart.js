@@ -1,8 +1,38 @@
+// Denver Hepburn – prioritise the existing emissions chart for matching map filters.
+function showImpactContext(country, history, canvas, requestedImpact) {
+    if (!requestedImpact || requestedImpact !== getMapImpactCategory(country.climate)) return false;
+
+    const labels = { bad: "Bad", "not-good": "Not Good", okay: "Okay", good: "Good" };
+    const rating = country.climate;
+    const record = history.find(row => row.recordedYear === Number(rating.recorded_year));
+    const value = record?.co2PerCapita;
+    const chartCard = canvas.closest(".country-chart-card");
+    const disclosures = document.querySelector(".emissions-disclosures");
+    const overview = document.getElementById("emissions-overview-title");
+    if (!chartCard || !disclosures || !overview) return false;
+
+    const note = document.createElement("p");
+    note.className = "topic-description";
+    const emissions = Number.isFinite(value)
+        ? ` ${value.toLocaleString("en-GB", { maximumFractionDigits: 3 })} tonnes of CO₂ per person in ${rating.recorded_year}.`
+        : " Emissions for the rating year are unavailable.";
+    note.textContent = `Global emissions impact: ${labels[requestedImpact]} — ${rating.score}/100 (${rating.recorded_year}).${emissions} The rating compares CO₂ emissions per person with other countries in the same year.`;
+    const normalView = document.createElement("a");
+    normalView.href = `countryinfo.html?code=${encodeURIComponent(country.countryCode)}`;
+    normalView.textContent = "View standard country information";
+    const linkRow = document.createElement("p");
+    linkRow.append(normalView);
+    disclosures.before(note, linkRow, chartCard);
+    overview.closest("details").open = true;
+    return true;
+}
+
 async function showCountryCO2Chart() {
 	const canvas = document.getElementById("CountryCO2Chart");
 	const totalCanvas = document.getElementById("CountryTotalCO2Chart");
 	const landUseCanvas = document.getElementById("CountryLandUseCO2Chart");
-	const countryCode = new URLSearchParams(window.location.search).get("code")?.toLowerCase();
+	const params = new URLSearchParams(window.location.search);
+	const countryCode = params.get("code")?.toLowerCase();
 
 	if (!canvas || !totalCanvas || !landUseCanvas || !countryCode) return;
 
@@ -88,7 +118,10 @@ async function showCountryCO2Chart() {
 			});
 		}
 
-		const firstAvailable = choices.find(choice => !choice.disabled);
+		// Denver Hepburn – select CO₂ per person only when arriving via an active map filter.
+		const filteredView = showImpactContext(country, history, canvas, params.get("impact"));
+		const firstAvailable = (filteredView && choices.find(choice => choice.value === "co2PerCapita" && !choice.disabled))
+			|| choices.find(choice => !choice.disabled);
 		if (firstAvailable) {
 			firstAvailable.checked = true;
 			showOverview(firstAvailable);

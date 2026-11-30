@@ -9,15 +9,17 @@
     <!-- Accessibility menu (colours, text size, font). Script stays in <head> so saved settings apply before the page draws. -->
     <link rel="stylesheet" href="../CSS/a11y.css">
     <script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
 </head>
 <body class="climaflo-home">
-    <!-- HOME 01: Full-width navigation, with the existing country search retained. -->
+    <!-- Denver Hepburn – homepage navigation and logo contribution. HOME 01: Full-width navigation, with the existing country search retained. -->
     <header class="cf-header">
         <!-- Transparent ClimaFlo logo. -->
         <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
             <img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
         </a>
 
+        <!-- Denver Hepburn – original navigation and country dropdown contribution; shared header. -->
         <nav class="cf-nav" aria-label="Main navigation">
             <a href="Mainpage.html" aria-current="page">Home</a>
             <details class="cf-country-menu">
@@ -33,6 +35,7 @@
             <a href="Aboutus.html">About us</a>
         </nav>
 
+        <!-- Denver Hepburn – country search layout contribution; shared search form. -->
         <form class="cf-search" role="search" action="#" method="get">
             <label class="cf-visually-hidden" for="site-search">Search for a country</label>
             <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
@@ -43,7 +46,7 @@
     </header>
 
     <main id="MainPage" class="cf-main">
-        <!-- HOME 02: Navy hero introduces the interactive explorer. -->
+        <!-- Denver Hepburn – homepage styling contribution. HOME 02: Navy hero introduces the interactive explorer. -->
         <section class="cf-hero" aria-labelledby="cf-hero-title">
             <div>
                 <p class="cf-eyebrow">DISCOVER OUR PLANET</p>
@@ -52,6 +55,7 @@
             </div>
         </section>
 
+        <!-- Denver Hepburn – original homepage layout contribution; shared page. -->
         <!-- HOME 03: Left insights | existing interactive map | live climate-news carousel. -->
         <div class="cf-layout">
             <aside class="cf-panel cf-explore" aria-labelledby="cf-explore-title">
@@ -85,9 +89,40 @@
                         <h2 id="cf-map-title" class="map-title">Select a country</h2>
                     </div>
                 </div>
+                <!-- Denver Hepburn – climate impact checkbox controls. -->
+                <h3 class="cf-impact-filter-title" id="cf-impact-title">Climate impact filters</h3>
+                <p id="cf-impact-help">Explore how countries compare based on their latest CO₂ emissions per person. Select one or more impact ratings to highlight countries on the map.</p>
+                <fieldset class="cf-impact-filters" aria-describedby="cf-impact-help cf-impact-note">
+                    <legend class="cf-visually-hidden">Climate impact filters</legend>
+                    <div class="cf-impact-options">
+                        <label class="cf-impact-option">
+                            <input type="checkbox" id="impact-bad" name="impact" value="bad">
+                            <span class="cf-impact-colour impact-bad" aria-hidden="true"></span>
+                            <span>Bad</span>
+                        </label>
+                        <label class="cf-impact-option">
+                            <input type="checkbox" id="impact-not-good" name="impact" value="not-good">
+                            <span class="cf-impact-colour impact-not-good" aria-hidden="true"></span>
+                            <span>Not Good</span>
+                        </label>
+                        <label class="cf-impact-option">
+                            <input type="checkbox" id="impact-okay" name="impact" value="okay">
+                            <span class="cf-impact-colour impact-okay" aria-hidden="true"></span>
+                            <span>Okay</span>
+                        </label>
+                        <label class="cf-impact-option">
+                            <input type="checkbox" id="impact-good" name="impact" value="good">
+                            <span class="cf-impact-colour impact-good" aria-hidden="true"></span>
+                            <span>Good</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <p id="cf-impact-note"><span aria-hidden="true">ⓘ</span> Ratings are based on relative CO₂ emissions per person.</p>
+                <p id="cf-impact-status" role="status" aria-live="polite" aria-atomic="true">Loading country impact ratings…</p>
+                <!-- Denver Hepburn – map container and zoom positioning contribution; shared controls. -->
                 <!-- The controls and map share one positioning container so zoom stays in the map's top-right corner. -->
                 <div class="cf-map-viewport">
-                    <object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world">
+                    <object id="world-map" data="../assets/world.svg" type="image/svg+xml" aria-label="Interactive map of the world. Zoom in, then drag or use arrow keys on a focused country to move around.">
                         <p>Map unavailable. Use the country links in the navigation instead.</p>
                     </object>
                     <!-- Keep these IDs unchanged: js/map.js uses them for zoom. -->
@@ -98,6 +133,7 @@
                 </div>
             </section>
 
+            <!-- Denver Hepburn – news carousel panel and News-page navigation (shared). -->
             <aside class="cf-panel cf-news" aria-labelledby="cf-news-title">
                 <div class="cf-news-heading">
                     <div>
@@ -107,15 +143,17 @@
                     <a class="cf-news-all" href="newspage.html">View all</a>
                 </div>
 
-                <!-- newsbar.js reads ONLY the articles shown in newspage.html.
+                <!-- Denver Hepburn – news carousel contribution. newsbar.js reads ONLY the articles shown in newspage.html.
                      Each story links to the original article on the publisher's site. -->
                 <div class="cf-news-status" id="cf-news-status" role="status" aria-live="polite">
                     Loading stories from the News page…
                 </div>
                 <div class="cf-carousel" id="cf-carousel" aria-label="Latest climate news" aria-roledescription="carousel" hidden>
+                    <!-- Denver Hepburn – dynamic news article display (shared). -->
                     <div class="cf-carousel-content" id="cf-carousel-content" aria-live="off">
                         <!-- newsbar.js adds one article at a time here -->
                     </div>
+                    <!-- Denver Hepburn – news carousel previous, next and pause controls (shared). -->
                     <div class="cf-carousel-controls" role="group" aria-label="News carousel controls">
                         <button type="button" id="cf-prev" aria-label="Previous news story" title="Previous story">‹</button>
                         <span id="cf-count" aria-live="off">1 / 1</span>
@@ -123,20 +161,22 @@
                         <button type="button" id="cf-pause" aria-label="Pause automatic rotation">Pause</button>
                     </div>
                 </div>
+                <!-- Denver Hepburn – news source note and retry control (shared). -->
                 <p class="cf-news-note" id="cf-news-note">Synced from the News page · Click a story to read the full article.</p>
                 <button type="button" id="cf-retry" class="cf-news-retry" hidden>Try again</button>
             </aside>
         </div>
     </main>
 
-    <!-- HOME 05: Navy footer matches the navigation header. -->
+    <!-- Denver Hepburn – footer branding contribution. HOME 05: Navy footer matches the navigation header. -->
     <footer id="contact" class="cf-footer">
         <div class="cf-footer-brand">
             <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
             <span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
         </div>
         <div class="cf-footer-links">
-            <a href="mailto:ClimaFlo@caledonian.ac.uk">Contact us</a>
+            <!-- Denver Hepburn – contact and newsletter popup link. -->
+            <a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
             <a href="Aboutus.html">About us</a>
             <a href="newspage.html">News</a>
         </div>
@@ -147,6 +187,8 @@
     <script src="../js/data.js"></script>
     <script src="../js/map.js"></script>
     <script src="../js/search.js"></script>
+    <!-- Denver Hepburn – connect the homepage news carousel script. -->
     <script src="../js/newsbar.js" defer></script>
+    <script src="../js/contact-popup.js" defer></script>
 </body>
 </html>
