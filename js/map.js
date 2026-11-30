@@ -101,24 +101,16 @@ function startMap() {
             ? country.population.population.toLocaleString("en-GB")
             : "Not available";
 
-<<<<<<< HEAD
         // Each line is translated on its own so the line breaks stay in place.
         return [
-            countryName,
-            translate(`Region: ${region}`),
-            translate(`CO₂ emission score: ${score}`),
-            translate(`Population: ${population}`),
-            translate("Click to view climate information")
-        ].join("\n");
-=======
-        return `${countryName}\n` +
-            `Region: ${region}\n` +
-            `CO₂ emission score: ${score}\n` +
-            `Map impact: ${impactLabels[category] || "Not available"}\n` +
-            `Rating year: ${country?.climate?.recorded_year ?? "Not available"}\n` +
-            `Population: ${population}\n` +
-            `Click to view climate information`;
->>>>>>> 498c5ed (Complete climate impact filters, map controls, contextual emissions data and newsletter restoration)
+    countryName,
+    translate(`Region: ${region}`),
+    translate(`CO₂ emission score: ${score}`),
+    translate(`Map impact: ${impactLabels[category] || "Not available"}`),
+    translate(`Rating year: ${country?.climate?.recorded_year ?? "Not available"}`),
+    translate(`Population: ${population}`),
+    translate("Click to view climate information")
+].join("\n");
     }
 
     function setupMap() {
