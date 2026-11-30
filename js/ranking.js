@@ -16,8 +16,8 @@ const clearFiltersButton = document.getElementById("clear-filters");
 const sortComparators = {
 	"score-desc": (a, b) => a.rank - b.rank,
 	"score-asc": (a, b) => b.rank - a.rank,
-	"name-asc": (a, b) => a.countryName.localeCompare(b.countryName),
-	"name-desc": (a, b) => b.countryName.localeCompare(a.countryName)
+	"name-asc": (a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale),
+	"name-desc": (a, b) => b.countryName.localeCompare(a.countryName, window.cfLanguage?.locale)
 };
 
 let regionsActive = false;

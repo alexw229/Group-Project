@@ -30,6 +30,22 @@ for (const tableName of Object.keys(recordsByTableAndCountry)) {
 	}
 }
 
+// Country names in the language chosen in the accessibility menu (js/a11y.js), using the
+// browser's own list of country names. In English, or for a code it doesn't know, the data's name is used.
+const translatedCountryNames = (() => {
+	const language = window.cfLanguage?.code;
+	if (!language || language === "en" || typeof Intl.DisplayNames !== "function") return null;
+	return new Intl.DisplayNames([language], { type: "region", fallback: "none" });
+})();
+
+function countryDisplayName(country) {
+	try {
+		return translatedCountryNames?.of(country.iso2.toUpperCase()) || country.name;
+	} catch (error) {
+		return country.name;
+	}
+}
+
 // With requiredField, years where that value is missing are skipped.
 function latestRecord(tableName, countryIsoCode, requiredField) {
 	const records = (recordsByTableAndCountry[tableName].get(countryIsoCode) || [])
@@ -46,7 +62,7 @@ async function getCountry(countryCode) {
 
 	return {
 		countryCode: country.iso2.toLowerCase(),
-		countryName: country.name,
+		countryName: countryDisplayName(country),
 		capital: country.capital,
 		region: country.region,
 		climate: latestRecord("climate", country.iso_code),
@@ -61,9 +77,9 @@ async function getCountryList() {
 	return countryRecords
 		.map(country => ({
 			countryCode: country.iso2.toLowerCase(),
-			countryName: country.name
+			countryName: countryDisplayName(country)
 		}))
-		.sort((a, b) => a.countryName.localeCompare(b.countryName));
+		.sort((a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale));
 }
 
 async function getMappedCountries() {
@@ -139,14 +155,14 @@ function getRankings(year) {
 			if (!country) return null;
 			return {
 				countryCode: country.iso2.toLowerCase(),
-				countryName: country.name,
+				countryName: countryDisplayName(country),
 				region: country.region,
 				score: record.score,
 				rating: record.rating
 			};
 		})
 		.filter(Boolean)
-		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName))
+		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
 

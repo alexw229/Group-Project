@@ -10,6 +10,9 @@ const PIE_START_YEAR = 1990;
 const PIE_END_YEAR = 2024;
 const PIE_YEAR_COUNT = PIE_END_YEAR - PIE_START_YEAR + 1;
 const REST_OF_WORLD_COLOR = "#4caf32";
+// Chart text is drawn on the canvas, not the page, so it is translated here (js/a11y.js language setting).
+const chartLanguage = window.cfLanguage || { locale: "en-GB", translate: text => text };
+const translateChartText = chartLanguage.translate;
 let refreshVersion = 0;
 
 
@@ -56,20 +59,7 @@ if (aboutSections.length && !reduceMotion) {
     });
 };
 
-    let scrollCheckScheduled = false;
-    const scheduleVisibleSectionCheck = () => {
-        if (scrollCheckScheduled) return;
 
-        scrollCheckScheduled = true;
-        window.requestAnimationFrame(() => {
-            scrollCheckScheduled = false;
-            revealVisibleSections();
-        });
-    };
-
-    window.addEventListener("scroll", scheduleVisibleSectionCheck, { passive: true });
-    window.addEventListener("resize", scheduleVisibleSectionCheck);
-    window.setTimeout(revealVisibleSections, 50);
 
 	
 	resetButton.addEventListener("click", () => {
@@ -96,9 +86,33 @@ if (aboutSections.length && !reduceMotion) {
 
 // One entry per chart: which canvas, what to label the y-axis, and where the data comes from.
 const chartSettings = [
-	{ canvasId: "Mychart", yLabel: "Total CO₂ emissions (million tonnes)", getHistory: getEmissionHistory, key: "co2Total" },
-	{ canvasId: "PrimaryEnergyChart", yLabel: "Primary energy (TWh)", getHistory: getEnergyHistory, key: "primaryEnergy" },
-	{ canvasId: "RenewableShareChart", yLabel: "Renewable energy share (%)", getHistory: getEnergyHistory, key: "renewableShare" }
+	{
+		canvasId: "Mychart",
+		yLabel: "Total CO₂ emissions (million tonnes)",
+		getHistory: getEmissionHistory,
+		key: "co2Total",
+		tableId: "CO2ComparisonTable",
+		averageDifferenceId: "CO2AverageDifference",
+		unit: "million tonnes"
+	},
+	{
+		canvasId: "PrimaryEnergyChart",
+		yLabel: "Primary energy (TWh)",
+		getHistory: getEnergyHistory,
+		key: "primaryEnergy",
+		tableId: "PrimaryEnergyComparisonTable",
+		averageDifferenceId: "PrimaryEnergyAverageDifference",
+		unit: "TWh"
+	},
+	{
+		canvasId: "RenewableShareChart",
+		yLabel: "Renewable energy share (%)",
+		getHistory: getEnergyHistory,
+		key: "renewableShare",
+		tableId: "RenewableShareComparisonTable",
+		averageDifferenceId: "RenewableShareAverageDifference",
+		unit: "%"
+	}
 ];
 
 function createChart(canvas, yLabel) {
@@ -108,16 +122,20 @@ function createChart(canvas, yLabel) {
 		options: {
 			responsive: true,
 			maintainAspectRatio: false,
+			locale: chartLanguage.locale,
 			interaction: { mode: "index", intersect: false },
-			plugins: { legend: { position: "bottom" } },
+			plugins: {
+				legend: { position: "bottom", rtl: chartLanguage.direction === "rtl" },
+				tooltip: { rtl: chartLanguage.direction === "rtl" }
+			},
 			scales: {
 				x: {
-					title: { display: true, text: "Year" },
+					title: { display: true, text: translateChartText("Year") },
 					grid: { color: "rgba(105, 127, 158, 0.16)" },
 					ticks: { maxTicksLimit: 12, maxRotation: 45, minRotation: 45 }
 				},
 				y: {
-					title: { display: true, text: yLabel },
+					title: { display: true, text: translateChartText(yLabel) },
 					grid: { color: "rgba(105, 127, 158, 0.16)" }
 				}
 			}
@@ -141,14 +159,18 @@ function createPieChart(canvas, unit) {
 		options: {
 			responsive: true,
 			maintainAspectRatio: false,
+			locale: chartLanguage.locale,
 			plugins: {
 				legend: {
 					position: "top",
+					rtl: chartLanguage.direction === "rtl",
 					labels: { boxWidth: 12, padding: 10 }
 				},
 				tooltip: {
+					rtl: chartLanguage.direction === "rtl",
 					callbacks: {
-						label: context => `${context.label}: ${Number(context.raw).toLocaleString(undefined, { maximumFractionDigits: 2 })} ${unit}`
+						// Numbers are written en-GB style here; translateChartText rewrites them for German.
+						label: context => `${context.label}: ${translateChartText(`${Number(context.raw).toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${unit}`)}`
 					}
 				}
 			}
@@ -206,14 +228,14 @@ function renderPieChart(chart, slices, unit, description) {
 	const total = slices.reduce((sum, slice) => sum + slice.value, 0);
 	const labels = slices.map(slice => {
 		const share = total ? (slice.value / total) * 100 : 0;
-		return `${slice.label} (${share.toFixed(1)}%)`;
+		return `${translateChartText(slice.label)} (${translateChartText(`${share.toFixed(1)}%`)})`;
 	});
 	const dataset = chart.data.datasets[0];
 	chart.data.labels = labels;
 	dataset.data = slices.map(slice => slice.value);
 	dataset.backgroundColor = slices.map(slice => slice.color);
 	dataset.cfColors = slices.map(slice => slice.cfColor || null);
-	chart.canvas.setAttribute("aria-label", `${description}: ${labels.join(", ") || "no data available"}. Values are in ${unit}.`);
+	chart.canvas.setAttribute("aria-label", `${translateChartText(description)}: ${labels.join(", ") || translateChartText("no data available")}. ${translateChartText(`Values are in ${unit}.`)}`);
 	chart.update();
 }
 
@@ -300,18 +322,69 @@ async function updateChart(chart, { getHistory, key }, selected, version) {
 		};
 	});
 	chart.update();
-	
+
+	return histories;
+}
+
+function updateMetricTable(settings, histories, selected) {
+	const table = document.getElementById(settings.tableId);
+	const averageDifference = document.getElementById(settings.averageDifferenceId);
+	if (!table || !averageDifference) throw new Error(`Comparison table for "${settings.key}" is incomplete.`);
+
+	const body = table.querySelector("tbody");
+	if (!body) throw new Error(`Comparison table body for "${settings.key}" is missing.`);
+	const averages = [];
+	body.replaceChildren();
+
+	selected.forEach((country, index) => {
+		const values = (histories[index] || [])
+			.map(record => record[settings.key])
+			.filter(Number.isFinite);
+		const row = document.createElement("tr");
+		const nameCell = document.createElement("th");
+		const valueCell = document.createElement("td");
+		nameCell.scope = "row";
+		nameCell.textContent = country.countryName;
+
+		if (values.length) {
+			const average = values.reduce((total, value) => total + value, 0) / values.length;
+			averages.push(average);
+			valueCell.textContent = `${average.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${settings.unit}`;
+		} else {
+			valueCell.textContent = "No data";
+		}
+
+		row.append(nameCell, valueCell);
+		body.append(row);
+	});
+
+	if (averages.length < 2) {
+		averageDifference.textContent = "—";
+		return;
+	}
+
+	let totalDifference = 0;
+	let comparisons = 0;
+	for (let first = 0; first < averages.length; first++) {
+		for (let second = first + 1; second < averages.length; second++) {
+			totalDifference += Math.abs(averages[first] - averages[second]);
+			comparisons++;
+		}
+	}
+	const meanDifference = totalDifference / comparisons;
+	averageDifference.textContent = `${meanDifference.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${settings.unit}`;
 }
 
 async function init() {
 	const canvases = chartSettings.map(s => document.getElementById(s.canvasId));
+	const comparisonTables = chartSettings.map(s => document.getElementById(s.tableId));
 	const pieCanvases = [
 		document.getElementById("AverageEmissionsPieChart"),
 		document.getElementById("AverageEnergyPieChart"),
 		document.getElementById("AverageRenewablePieChart")
 	];
 	if (!message || !chartContainer || !inputs.length || !addCountryButton || !resetButton ||
-		canvases.some(c => !c) || pieCanvases.some(c => !c)) return;
+		canvases.some(c => !c) || comparisonTables.some(table => !table) || pieCanvases.some(c => !c)) return;
 
 	try {
 		if (typeof Chart === "undefined") throw new Error("The chart library did not load.");
@@ -320,9 +393,21 @@ async function init() {
 		const globalAverages = await getGlobalAverages(allCountries);
 		const charts = chartSettings.map((s, i) => createChart(canvases[i], s.yLabel));
 		const pieCharts = pieCanvases.map((canvas, index) => createPieChart(canvas, ["million tonnes", "TWh", "% renewable share"][index]));
+		chartSettings.forEach((settings, index) => {
+			const wrapper = canvases[index].closest(".visual-comparison-chart");
+			const table = comparisonTables[index];
+			const toggle = wrapper && wrapper.querySelector(".comparison-chart-view-toggle button");
+			if (!wrapper || !toggle) throw new Error(`Chart view toggle for "${settings.key}" is missing.`);
+			toggle.addEventListener("click", () => {
+				const showTable = table.hidden;
+				table.hidden = !showTable;
+				toggle.setAttribute("aria-pressed", String(showTable));
+				toggle.textContent = showTable ? "Hide data table" : "View data table";
+			});
+		});
 		const defaultText = "Select up to eight countries to compare their emissions and energy.";
 		message.textContent = defaultText;
-		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName));
+		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale));
 		const countryMenus = inputs.map(input => {
 			const menu = document.createElement("div");
 			menu.id = `${input.id}-options`;
@@ -434,7 +519,12 @@ async function init() {
 
 			try {
 				await Promise.all([
-					...charts.map((chart, i) => updateChart(chart, chartSettings[i], selected, version)),
+					...charts.map(async (chart, i) => {
+						const histories = await updateChart(chart, chartSettings[i], selected, version);
+						if (histories && version === refreshVersion) {
+							updateMetricTable(chartSettings[i], histories, selected);
+						}
+					}),
 					updateAveragePie(pieCharts[0], selected, {
 						getHistory: getEmissionHistory,
 						key: "co2Total",

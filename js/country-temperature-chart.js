@@ -79,12 +79,15 @@ async function showCountryTemperatureChart() {
 		}
 
 		const colors = window.cfColors ? window.cfColors() : { bar: "#16803c", line: "#00a7d8" };
+		// Chart text is drawn on the canvas, not the page, so it is translated here (js/a11y.js language setting).
+		const language = window.cfLanguage || { locale: "en-GB", translate: text => text };
+		const translate = language.translate;
 		new Chart(canvas, {
 			type: "bar",
 			data: {
 				labels: records.map(record => record.recordedYear),
 				datasets: [{
-					label: `${country.countryName} temperature anomaly`,
+					label: `${country.countryName} ${translate("temperature anomaly")}`,
 					data: records.map(record => record.temperatureAnomaly),
 					backgroundColor: records.map(record =>
 						record.temperatureAnomaly < 0 ? colors.line : colors.bar
@@ -98,24 +101,26 @@ async function showCountryTemperatureChart() {
 			options: {
 				responsive: true,
 				maintainAspectRatio: false,
+				locale: language.locale,
 				interaction: { mode: "index", intersect: false },
 				plugins: {
 					legend: { display: false },
 					tooltip: {
+						rtl: language.direction === "rtl",
 						callbacks: {
-							label: context => `${context.parsed.y} °C`
+							label: context => translate(`${context.parsed.y} °C`)
 						}
 					}
 				},
 				scales: {
 					x: {
-						title: { display: true, text: "Year" },
+						title: { display: true, text: translate("Year") },
 						ticks: { maxTicksLimit: 12, maxRotation: 45, minRotation: 45 },
 						grid: { color: "rgba(105, 127, 158, 0.16)" }
 					},
 					y: {
 						beginAtZero: true,
-						title: { display: true, text: "Temperature anomaly (°C)" },
+						title: { display: true, text: translate("Temperature anomaly (°C)") },
 						grid: { color: "rgba(105, 127, 158, 0.16)" }
 					}
 				}

@@ -45,7 +45,12 @@ function startMap() {
     	zIndex: "9999"
 	});
 
-    const countryNames = new Intl.DisplayNames(["en"], {
+    // Language chosen in the accessibility menu (js/a11y.js). The map is its own SVG
+    // document, so its labels are translated here rather than by the page translator.
+    const language = window.cfLanguage || { code: "en", translate: text => text };
+    const translate = language.translate;
+
+    const countryNames = new Intl.DisplayNames([language.code], {
         type: "region"
     });
 
@@ -96,13 +101,14 @@ function startMap() {
             ? country.population.population.toLocaleString("en-GB")
             : "Not available";
 
-        return `${countryName}\n` +
-            `Region: ${region}\n` +
-            `CO₂ emission score: ${score}\n` +
-            `Map impact: ${impactLabels[category] || "Not available"}\n` +
-            `Rating year: ${country?.climate?.recorded_year ?? "Not available"}\n` +
-            `Population: ${population}\n` +
-            `Click to view climate information`;
+        // Each line is translated on its own so the line breaks stay in place.
+        return [
+            countryName,
+            translate(`Region: ${region}`),
+            translate(`CO₂ emission score: ${score}`),
+            translate(`Population: ${population}`),
+            translate("Click to view climate information")
+        ].join("\n");
     }
 
     function setupMap() {
@@ -241,7 +247,7 @@ function startMap() {
             path.setAttribute("role", "link");
             path.setAttribute(
                 "aria-label",
-                `${countryName}: open country information`
+                translate(`${countryName}: open country information`)
             );
 
             // Remove the native tooltip to avoid showing two labels.

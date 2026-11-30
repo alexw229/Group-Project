@@ -149,6 +149,10 @@ async function showCountryCO2Chart() {
 			targetCanvas.parentElement.append(messageElement);
 		}
 
+		// Chart text is drawn on the canvas, not the page, so it is translated here (js/a11y.js language setting).
+		const language = window.cfLanguage || { locale: "en-GB", translate: text => text };
+		const translate = language.translate;
+
 		function createEmissionsChart(targetCanvas, key, label, yLabel, tooltipLabel) {
 			const records = history.filter(record => record[key] != null);
 			if (!records.length) {
@@ -161,7 +165,7 @@ async function showCountryCO2Chart() {
 				data: {
 					labels: records.map(record => record.recordedYear),
 					datasets: [{
-						label: `${country.countryName} ${label}`,
+						label: `${country.countryName} ${translate(label)}`,
 						data: records.map(record => record[key]),
 						borderColor: "#16803c",
 						backgroundColor: "rgba(22, 128, 60, 0.12)",
@@ -177,19 +181,23 @@ async function showCountryCO2Chart() {
 				options: {
 					responsive: true,
 					maintainAspectRatio: false,
+					locale: language.locale,
 					interaction: { mode: "index", intersect: false },
 					plugins: {
 						legend: { display: false },
-						tooltip: { callbacks: { label: context => `${context.parsed.y} ${tooltipLabel}` } }
+						tooltip: {
+							rtl: language.direction === "rtl",
+							callbacks: { label: context => translate(`${context.parsed.y} ${tooltipLabel}`) }
+						}
 					},
 					scales: {
 						x: {
-							title: { display: true, text: "Year" },
+							title: { display: true, text: translate("Year") },
 							grid: { color: "rgba(105, 127, 158, 0.16)" }
 						},
 						y: {
 							beginAtZero: false,
-							title: { display: true, text: yLabel },
+							title: { display: true, text: translate(yLabel) },
 							grid: { color: "rgba(105, 127, 158, 0.16)" }
 						}
 					}

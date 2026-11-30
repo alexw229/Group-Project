@@ -591,6 +591,7 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+    box-sizing: border-box; /* keeps the padding inside the 100% width, so the page doesn't scroll sideways */
     width: 100%;
     margin: 0;
     margin-top: 40px;

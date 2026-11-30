@@ -7,8 +7,14 @@
     <meta name="theme-color" content="#102d42">
     <title>ClimaFlo | Visual Comparisons</title>
     <link rel="stylesheet" href="../CSS/VisualComparisions.css">
-    <!-- Accessibility menu (colours, text size, font). Script stays in <head> so saved settings apply before the page draws. -->
+    <!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
     <link rel="stylesheet" href="../CSS/a11y.css">
+    <script src="../js/lang-de.js"></script>
+    <script src="../js/lang-es.js"></script>
+    <script src="../js/lang-fr.js"></script>
+    <script src="../js/lang-ar.js"></script>
+    <script src="../js/lang-hi.js"></script>
+    <script src="../js/lang-zh.js"></script>
     <script src="../js/a11y.js"></script>
     <link rel="stylesheet" href="../CSS/contact-popup.css">
 </head>
@@ -99,9 +105,25 @@
                     <h2>CO₂ emissions</h2>
                     <div class="comparison-chart-body">
                         <p>Total CO₂ emissions in million tonnes.</p>
-                        <div class="visual-comparison-chart">
-                            <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
-                                role="img"></canvas>
+                        <div class="visual-comparison-chart" data-comparison-metric="co2Total">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="CO2ComparisonTable">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="CO2ComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Total CO₂ emissions by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Total CO₂</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in total CO₂</th><td id="CO2AverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
+                                    role="img"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -110,9 +132,25 @@
                     <h2>Primary energy</h2>
                     <div class="comparison-chart-body">
                         <p>Primary energy consumption, measured in TWh.</p>
-                        <div class="visual-comparison-chart">
-                            <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
-                                role="img"></canvas>
+                        <div class="visual-comparison-chart" data-comparison-metric="primaryEnergy">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="PrimaryEnergyComparisonTable" aria-pressed="false">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="PrimaryEnergyComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Primary energy by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Primary energy</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in primary energy</th><td id="PrimaryEnergyAverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
+                                    role="img"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -121,9 +159,25 @@
                     <h2>Renewable energy share</h2>
                     <div class="comparison-chart-body">
                         <p>Renewable energy as a percentage of total energy.</p>
-                        <div class="visual-comparison-chart">
-                            <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
-                                role="img"></canvas>
+                        <div class="visual-comparison-chart" data-comparison-metric="renewableShare">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="RenewableShareComparisonTable" aria-pressed="false">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="RenewableShareComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Renewable energy share by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Renewable energy share</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in renewable energy share</th><td id="RenewableShareAverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
+                                    role="img"></canvas>
+                            </div>
                         </div>
                     </div>
                 </div>

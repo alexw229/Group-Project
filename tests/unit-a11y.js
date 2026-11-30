@@ -105,7 +105,7 @@ async function runTests() {
   // ---------- A3 ----------
   section('A3', 'Settings are saved and applied on the next page before it is drawn');
   const stored = saved(w);
-  check(`Saved in this browser: ${stored}`, stored === '{"palette":"blueyellow","textSize":"larger","font":"readable"}');
+  check(`Saved in this browser: ${stored}`, stored === '{"palette":"blueyellow","textSize":"larger","font":"readable","language":"en"}');
   const next = await openPage('Rank.html', stored);
   check(`Next page has them before the page draws: ${next.attrsBeforeLoad}`,
     next.attrsBeforeLoad === 'blueyellow / larger / readable');

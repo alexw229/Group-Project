@@ -112,6 +112,10 @@ async function showCountryEnergyCharts() {
 			targetCanvas.parentElement.append(messageElement);
 		}
 
+		// Chart text is drawn on the canvas, not the page, so it is translated here (js/a11y.js language setting).
+		const language = window.cfLanguage || { locale: "en-GB", translate: text => text };
+		const translate = language.translate;
+
 		if (!primaryRecords.length) {
 			showUnavailableMessage(primaryCanvas, "Primary energy data is unavailable");
 		} else {
@@ -120,7 +124,7 @@ async function showCountryEnergyCharts() {
 				data: {
 					labels: primaryRecords.map(record => record.recordedYear),
 					datasets: [{
-						label: `${country.countryName} primary energy`,
+						label: `${country.countryName} ${translate("primary energy")}`,
 						data: primaryRecords.map(record => record.primaryEnergy),
 						borderColor: "#16803c",
 						backgroundColor: "rgba(22, 128, 60, 0.12)",
@@ -136,23 +140,25 @@ async function showCountryEnergyCharts() {
 				options: {
 					responsive: true,
 					maintainAspectRatio: false,
+					locale: language.locale,
 					interaction: { mode: "index", intersect: false },
 					plugins: {
 						legend: { display: false },
 						tooltip: {
+							rtl: language.direction === "rtl",
 							callbacks: {
-								label: context => `${context.parsed.y} TWh`
+								label: context => translate(`${context.parsed.y} TWh`)
 							}
 						}
 					},
 					scales: {
 						x: {
-							title: { display: true, text: "Year" },
+							title: { display: true, text: translate("Year") },
 							ticks: { maxTicksLimit: 12, maxRotation: 45, minRotation: 45 }
 						},
 						y: {
 							beginAtZero: true,
-							title: { display: true, text: "Primary energy (TWh)" }
+							title: { display: true, text: translate("Primary energy (TWh)") }
 						}
 					}
 				}
@@ -177,7 +183,7 @@ async function showCountryEnergyCharts() {
 					labels: renewableRecords.map(record => record.recordedYear),
 					datasets: [{
 						type: "bar",
-						label: "Primary energy (TWh)",
+						label: translate("Primary energy (TWh)"),
 						data: renewableRecords.map(record => record.primaryEnergy),
 						backgroundColor: colors.bar,
 						borderColor: colors.bar,
@@ -190,7 +196,7 @@ async function showCountryEnergyCharts() {
 						order: 1
 					}, {
 						type: "line",
-						label: "Renewable share (%)",
+						label: translate("Renewable share (%)"),
 						data: renewableRecords.map(record => record.renewableShare),
 						borderColor: colors.line,
 						backgroundColor: colors.line,
@@ -209,35 +215,37 @@ async function showCountryEnergyCharts() {
 				options: {
 					responsive: true,
 					maintainAspectRatio: false,
+					locale: language.locale,
 					interaction: { mode: "index", intersect: false },
 					plugins: {
-						legend: { position: "bottom" },
+						legend: { position: "bottom", rtl: language.direction === "rtl" },
 						tooltip: {
+							rtl: language.direction === "rtl",
 							callbacks: {
-								label: context => context.datasetIndex === 0
+								label: context => translate(context.datasetIndex === 0
 									? `${context.parsed.y.toFixed(1)} TWh primary energy`
-									: `${context.parsed.y}% renewable share`
+									: `${context.parsed.y}% renewable share`)
 							}
 						}
 					},
 					scales: {
 						x: {
-							title: { display: true, text: "Year" },
+							title: { display: true, text: translate("Year") },
 							ticks: { maxTicksLimit: 12, maxRotation: 45, minRotation: 45 }
 						},
 						energy: {
 							type: "linear",
 							position: "left",
 							beginAtZero: true,
-							title: { display: true, text: "Primary energy (TWh)" },
+							title: { display: true, text: translate("Primary energy (TWh)") },
 							grid: { color: "rgba(105, 127, 158, 0.16)" }
 						},
 						percentage: {
 							type: "linear",
 							position: "right",
 							beginAtZero: true,
-							ticks: { callback: value => `${value}%` },
-							title: { display: true, text: "Renewable share (%)" },
+							ticks: { callback: value => translate(`${value}%`) },
+							title: { display: true, text: translate("Renewable share (%)") },
 							grid: { drawOnChartArea: false }
 						}
 					}

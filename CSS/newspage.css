@@ -276,6 +276,8 @@ REVIEW E07 - Test T11
    NEWSPAGE ONLY - news cards
    ===================================================================== */
 /* News-page cards are the source read by the homepage carousel. */
+
+
 .cf-news-page .cf-news-page-main { max-width: 1410px; }
 .cf-news-page .cf-news-page-hero {
     margin: 0 0 22px;
@@ -327,6 +329,38 @@ REVIEW E07 - Test T11
     font-size: .6875rem;
     line-height: 1.45;
 }
+
+.cf-news-entry {
+    animation: cf-fade-up 1.5s ease both;
+}
+
+#cf-news-list > .cf-news-entry:nth-child(2) {
+    animation-delay: 0.3s;
+}
+
+#cf-news-list > .cf-news-entry:nth-child(3) {
+    animation-delay: 0.6s;
+}
+
+@keyframes cf-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cf-news-entry {
+        animation: none;
+    }
+}
+
+
+.newspages
 /* Column layout keeps the "Read on ..." link at the bottom of every card,
    even when headlines are different lengths. */
 .cf-news-page .cf-directory-card.cf-news-entry { display: flex; flex-direction: column; }
