@@ -59,20 +59,7 @@ if (aboutSections.length && !reduceMotion) {
     });
 };
 
-    let scrollCheckScheduled = false;
-    const scheduleVisibleSectionCheck = () => {
-        if (scrollCheckScheduled) return;
 
-        scrollCheckScheduled = true;
-        window.requestAnimationFrame(() => {
-            scrollCheckScheduled = false;
-            revealVisibleSections();
-        });
-    };
-
-    window.addEventListener("scroll", scheduleVisibleSectionCheck, { passive: true });
-    window.addEventListener("resize", scheduleVisibleSectionCheck);
-    window.setTimeout(revealVisibleSections, 50);
 
 	
 	resetButton.addEventListener("click", () => {

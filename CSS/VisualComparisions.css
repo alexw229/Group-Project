@@ -339,6 +339,7 @@ REVIEW E07 - Test T11
     background: #edf3fc;
     box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
     transition: opacity 1.5s ease, transform 1.5s ease;
+    transition-delay: 0.1 ;
 }
 .comparison-chart-card.is-reveal-pending {
     opacity: 0;
