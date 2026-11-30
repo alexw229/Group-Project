@@ -21,32 +21,9 @@ if (aboutSections.length && !reduceMotion) {
                 if (section) revealSection(section);
                 observer.unobserve(entry.target);
             });
-        }, { threshold: 0.4 });
+        }, { threshold: 0.8 });
 
         revealTriggers.forEach((section, trigger) => observer.observe(trigger));
     }
 
-    const revealVisibleSections = () => {
-        revealTriggers.forEach((section, trigger) => {
-            const bounds = trigger.getBoundingClientRect();
-            if (bounds.top < window.innerHeight && bounds.bottom > 0) {
-                revealSection(section);
-            }
-        });
-    };
-
-    let scrollCheckScheduled = false;
-    const scheduleVisibleSectionCheck = () => {
-        if (scrollCheckScheduled) return;
-
-        scrollCheckScheduled = true;
-        window.requestAnimationFrame(() => {
-            scrollCheckScheduled = false;
-            revealVisibleSections();
-        });
-    };
-
-    window.addEventListener("scroll", scheduleVisibleSectionCheck, { passive: true });
-    window.addEventListener("resize", scheduleVisibleSectionCheck);
-    window.setTimeout(revealVisibleSections, 50);
 }
