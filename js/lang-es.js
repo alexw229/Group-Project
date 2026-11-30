@@ -283,6 +283,18 @@ window.CF_LANGUAGES.es = {
 		"Average renewable energy shares from 1990 to 2024": "Cuotas medias de energías renovables de 1990 a 2024",
 		"million tonnes": "millones de toneladas",
 		"% renewable share": "% de cuota renovable",
+		// Data tables under each comparison chart
+		"View data table": "Ver tabla de datos",
+		"Hide data table": "Ocultar tabla de datos",
+		"Country name": "País",
+		"Total CO₂": "CO₂ total",
+		"Total CO₂ emissions by country": "Emisiones totales de CO₂ por país",
+		"Primary energy by country": "Energía primaria por país",
+		"Renewable energy share by country": "Cuota de energías renovables por país",
+		"Average difference in total CO₂": "Diferencia media en el CO₂ total",
+		"Average difference in primary energy": "Diferencia media en la energía primaria",
+		"Average difference in renewable energy share": "Diferencia media en la cuota de energías renovables",
+		"No data": "Sin datos",
 
 		// ---------- country page (countryinfo.html and its scripts) ----------
 		"Loading…": "Cargando…",
@@ -432,6 +444,7 @@ window.CF_LANGUAGES.es = {
 		"{#value} TWh": "{value} TWh",
 		"{#value}% renewable share": "{value} % de cuota renovable",
 		"{#value} % renewable share": "{value} % de cuota renovable",
+		"{#value} %": "{value}\u00a0%",
 		"{#value}%": "{value} %",
 		"{#value} °C": "{value} °C"
 	},

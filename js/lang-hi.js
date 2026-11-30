@@ -279,6 +279,18 @@ window.CF_LANGUAGES.hi = {
 		"Average renewable energy shares from 1990 to 2024": "1990 से 2024 तक नवीकरणीय ऊर्जा का औसत हिस्सा",
 		"million tonnes": "मिलियन टन",
 		"% renewable share": "% नवीकरणीय हिस्सा",
+		// Data tables under each comparison chart
+		"View data table": "डेटा तालिका देखें",
+		"Hide data table": "डेटा तालिका छिपाएँ",
+		"Country name": "देश का नाम",
+		"Total CO₂": "कुल CO₂",
+		"Total CO₂ emissions by country": "देश के अनुसार कुल CO₂ उत्सर्जन",
+		"Primary energy by country": "देश के अनुसार प्राथमिक ऊर्जा",
+		"Renewable energy share by country": "देश के अनुसार नवीकरणीय ऊर्जा का हिस्सा",
+		"Average difference in total CO₂": "कुल CO₂ में औसत अंतर",
+		"Average difference in primary energy": "प्राथमिक ऊर्जा में औसत अंतर",
+		"Average difference in renewable energy share": "नवीकरणीय ऊर्जा के हिस्से में औसत अंतर",
+		"No data": "कोई डेटा नहीं",
 
 		// ---------- country page (countryinfo.html and its scripts) ----------
 		"Loading…": "लोड हो रहा है…",
@@ -428,6 +440,7 @@ window.CF_LANGUAGES.hi = {
 		"{#value} TWh": "{value} TWh",
 		"{#value}% renewable share": "{value}% नवीकरणीय हिस्सा",
 		"{#value} % renewable share": "{value}% नवीकरणीय ऊर्जा का हिस्सा",
+		"{#value} %": "{value}%",
 		"{#value}%": "{value}%",
 		"{#value} °C": "{value} °C"
 	},

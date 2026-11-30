@@ -276,6 +276,18 @@ window.CF_LANGUAGES["zh-CN"] = {
 		"Average renewable energy shares from 1990 to 2024": "1990 年至 2024 年平均可再生能源占比",
 		"million tonnes": "百万吨",
 		"% renewable share": "% 可再生能源占比",
+		// Data tables under each comparison chart
+		"View data table": "查看数据表",
+		"Hide data table": "隐藏数据表",
+		"Country name": "国家名称",
+		"Total CO₂": "CO₂ 总量",
+		"Total CO₂ emissions by country": "各国二氧化碳总排放量",
+		"Primary energy by country": "各国一次能源",
+		"Renewable energy share by country": "各国可再生能源占比",
+		"Average difference in total CO₂": "二氧化碳总量平均差异",
+		"Average difference in primary energy": "一次能源平均差异",
+		"Average difference in renewable energy share": "可再生能源占比平均差异",
+		"No data": "暂无数据",
 
 		// ---------- country page (countryinfo.html and its scripts) ----------
 		"Loading…": "正在加载…",
@@ -426,6 +438,7 @@ window.CF_LANGUAGES["zh-CN"] = {
 		"{#value} TWh": "{value} TWh",
 		"{#value}% renewable share": "可再生能源占比 {value}%",
 		"{#value} % renewable share": "可再生能源占比 {value}%",
+		"{#value} %": "{value}%",
 		"{#value}%": "{value}%",
 		"{#value} °C": "{value} °C"
 	},

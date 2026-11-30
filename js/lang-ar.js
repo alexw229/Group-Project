@@ -282,6 +282,18 @@ window.CF_LANGUAGES.ar = {
 		"Average renewable energy shares from 1990 to 2024": "متوسط حصص الطاقة المتجددة من 1990 إلى 2024",
 		"million tonnes": "مليون طن",
 		"% renewable share": "% حصة الطاقة المتجددة",
+		// Data tables under each comparison chart
+		"View data table": "عرض جدول البيانات",
+		"Hide data table": "إخفاء جدول البيانات",
+		"Country name": "اسم الدولة",
+		"Total CO₂": "إجمالي CO₂",
+		"Total CO₂ emissions by country": "إجمالي انبعاثات CO₂ حسب الدولة",
+		"Primary energy by country": "الطاقة الأولية حسب الدولة",
+		"Renewable energy share by country": "حصة الطاقة المتجددة حسب الدولة",
+		"Average difference in total CO₂": "متوسط الفرق في إجمالي CO₂",
+		"Average difference in primary energy": "متوسط الفرق في الطاقة الأولية",
+		"Average difference in renewable energy share": "متوسط الفرق في حصة الطاقة المتجددة",
+		"No data": "لا توجد بيانات",
 
 		// ---------- country page (countryinfo.html and its scripts) ----------
 		"Loading…": "جارٍ التحميل…",
@@ -431,6 +443,7 @@ window.CF_LANGUAGES.ar = {
 		"{#value} TWh": "{value} TWh",
 		"{#value}% renewable share": "{value}% حصة الطاقة المتجددة",
 		"{#value} % renewable share": "{value}% حصة الطاقة المتجددة",
+		"{#value} %": "{value}%",
 		"{#value}%": "{value}%",
 		"{#value} °C": "{value} °C"
 	},
