@@ -38,7 +38,7 @@ body.climaflo-home {
 REVIEW E07 - Test T11
 - The flex layout has no wrapping rules. Check narrow screens before changing it.
 */
-/* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
+/* Denver Hepburn – homepage navigation contribution. HOME 01 – Full-width navy navbar with the ClimaFlo logo */
 .climaflo-home .cf-header {
     display: flex;
     justify-content: space-between;
@@ -53,6 +53,7 @@ REVIEW E07 - Test T11
     border-bottom: 1px solid rgba(153, 180, 231, .35);
     box-shadow: 0 6px 22px rgba(6, 30, 48, .26);
 }
+/* Denver Hepburn – logo presentation and header sizing (shared). */
 .climaflo-home .cf-logo {
     flex: 0 0 auto;
     display: inline-flex;
@@ -76,6 +77,7 @@ REVIEW E07 - Test T11
     object-fit: contain;
     filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .18));
 }
+/* Denver Hepburn – original navigation design; subsequently maintained by the group. */
 .climaflo-home .cf-nav {
     display: flex;
     align-items: center;
@@ -84,6 +86,7 @@ REVIEW E07 - Test T11
     flex: 1;
     gap: clamp(12px, 1.5vw, 26px);
 }
+/* Denver Hepburn – navigation link colours and states (shared). */
 .climaflo-home .cf-nav a,
 .climaflo-home .cf-country-menu > summary {
     color: #e4ecff;
@@ -97,10 +100,12 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-nav > a[aria-current="page"],
 .climaflo-home .cf-nav a:hover,
 .climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
+/* Denver Hepburn – country dropdown contribution; shared navigation styles. */
 .climaflo-home .cf-country-menu { position: relative; color: white; }
 .climaflo-home .cf-country-menu > summary { list-style: none; }
 .climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
 .climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
+/* Denver Hepburn – scrollable country dropdown styling (shared). */
 .climaflo-home .cf-dropdown {
     position: absolute;
     top: calc(100% + 15px);
@@ -145,6 +150,7 @@ REVIEW E07 - Test T11
     color: #294e9d;
     box-shadow: inset 0 0 0 2px #b8cbed;
 }
+/* Denver Hepburn – search layout contribution; shared header styles. */
 .climaflo-home .cf-search {
     position: relative;
     display: flex;
@@ -163,6 +169,7 @@ REVIEW E07 - Test T11
     white-space: nowrap;
     border: 0;
 }
+/* Denver Hepburn – country search input and button styling (shared). */
 .climaflo-home .cf-search input {
     width: 100%;
     min-width: 0;
@@ -209,7 +216,7 @@ REVIEW E07 - Test T11
 }
 .map-zoom-controls button:disabled { color: #999; cursor: default; }
 
-/* HOME 02 – Navy / royal-blue hero, with restrained highlights and text depth */
+/* Denver Hepburn – homepage design contribution. HOME 02 – Navy / royal-blue hero, with restrained highlights and text depth */
 .climaflo-home .cf-main {
     flex: 1;
     width: 100%;
@@ -266,6 +273,7 @@ REVIEW E07 - Test T11
     font-size: .875rem;
     line-height: 1.7;
 }
+/* Denver Hepburn – original homepage layout contribution; shared styling. */
 /* HOME 03 – Three-column cards. Deep outlines and layered drop shadows. */
 .climaflo-home .cf-layout {
     display: grid;
@@ -301,6 +309,7 @@ REVIEW E07 - Test T11
     font-size: .8125rem;
     line-height: 1.65;
 }
+/* Denver Hepburn – navigation tiles from the original homepage design; shared styling. */
 /* Left – action tiles with a soft royal-blue accent */
 .climaflo-home .cf-feature-list { display: grid; gap: 11px; }
 .climaflo-home .cf-feature {
@@ -372,6 +381,7 @@ REVIEW E07 - Test T11
     background: #8eaef4;
 }
 
+/* Denver Hepburn – map layout and positioning contribution; shared map container. */
 /* Centre – preserve #Map, #world-map and zoom IDs used by js/map.js */
 .climaflo-home #Map {
     position: relative;
@@ -385,6 +395,7 @@ REVIEW E07 - Test T11
     background: #fff;
     box-shadow: 0 22px 46px rgba(12, 36, 51, .27), 0 5px 12px rgba(12, 36, 51, .08), inset 0 1px 0 #fff;
 }
+/* Denver Hepburn – map heading and positioning contribution (shared). */
 .climaflo-home .cf-map-heading {
     display: flex;
     align-items: center;
@@ -411,6 +422,105 @@ REVIEW E07 - Test T11
     -webkit-text-stroke: 0.25px rgba(9, 43, 58, .55);
     text-shadow: 1px 2px 1px rgba(17, 49, 62, .31);
 }
+/* Denver Hepburn – Climate impact filters – keep controls outside the map and zoom area. */
+.climaflo-home .cf-impact-filters {
+    min-width: 0;
+    margin: 0 0 8px;
+    padding: 12px;
+    border: 1px solid #becde8;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #f5f8ff, #edf2fa);
+    color: var(--cf-ink);
+}
+.climaflo-home .cf-impact-filter-title {
+    margin: 0 0 4px;
+    color: #20385f;
+    font-family: inherit;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: left;
+    text-transform: none;
+}
+.climaflo-home #cf-impact-help {
+    margin: 0 0 8px;
+    color: #405a7f;
+    font-size: .75rem;
+    line-height: 1.4;
+}
+.climaflo-home .cf-impact-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 7px;
+}
+.climaflo-home .cf-impact-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 44px;
+    padding: 7px 9px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cf-ink);
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.climaflo-home .cf-impact-option:hover { background: #edf2ff; }
+.climaflo-home .cf-impact-option:has(input:checked) {
+    border-color: #294e9d;
+    background: #e4ecff;
+}
+.climaflo-home .cf-impact-option input {
+    flex: 0 0 auto;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: #294e9d;
+    cursor: pointer;
+}
+.climaflo-home .cf-impact-option input:focus-visible {
+    outline: 2px solid #294e9d;
+    outline-offset: 3px;
+}
+.climaflo-home .cf-impact-colour {
+    flex: 0 0 auto;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid rgba(20, 41, 76, .5);
+    border-radius: 4px;
+    background: linear-gradient(135deg, var(--impact-start), var(--impact-end));
+}
+/* Denver Hepburn – four impact gradients used by the map and filter swatches. */
+/* Shared by the swatches and SVG map. */
+.climaflo-home .impact-bad { --impact-start: #FF2020; --impact-end: #A80000; }
+.climaflo-home .impact-not-good { --impact-start: #FFDF00; --impact-end: #D9A400; }
+.climaflo-home .impact-okay { --impact-start: #2055ED; --impact-end: #102A9C; }
+.climaflo-home .impact-good { --impact-start: #8DE600; --impact-end: #459900; }
+
+html[data-palette="redgreen"] .climaflo-home .impact-bad { --impact-start: #f0ab76; --impact-end: #b84b00; }
+html[data-palette="redgreen"] .climaflo-home .impact-not-good { --impact-start: #fff1a0; --impact-end: #d5a500; }
+html[data-palette="redgreen"] .climaflo-home .impact-okay { --impact-start: #edb9e1; --impact-end: #a54d92; }
+html[data-palette="redgreen"] .climaflo-home .impact-good { --impact-start: #9bd6f5; --impact-end: #0072b2; }
+html[data-palette="blueyellow"] .climaflo-home .impact-bad { --impact-start: #f38b81; --impact-end: #a12b25; }
+html[data-palette="blueyellow"] .climaflo-home .impact-not-good { --impact-start: #f6c9e4; --impact-end: #b26c9b; }
+html[data-palette="blueyellow"] .climaflo-home .impact-okay { --impact-start: #b0b0b0; --impact-end: #444444; }
+html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a2ead9; --impact-end: #007c80; }
+.climaflo-home #cf-impact-note {
+    margin: 0 0 6px;
+    color: #405a7f;
+    font-size: .75rem;
+    line-height: 1.4;
+}
+.climaflo-home #cf-impact-status {
+    margin: 0 0 10px;
+    color: #405a7f;
+    font-size: .75rem;
+    line-height: 1.4;
+}
+
+/* Denver Hepburn – zoom button positioning contribution; shared controls. */
 /* Zoom control anchor: position relative to the blue map, not the surrounding white card. */
 .climaflo-home .cf-map-viewport {
     position: relative;
@@ -449,7 +559,7 @@ REVIEW E07 - Test T11
 }
 .climaflo-home #Map .map-zoom-controls button:hover:not(:disabled) { background: #e6edff; }
 
-/* Right – live image + headline carousel; inherits the navy/royal theme. */
+/* Denver Hepburn – carousel styling contribution. Right – live image + headline carousel; inherits the navy/royal theme. */
 .climaflo-home .cf-news-heading {
     display: flex;
     align-items: start;
@@ -467,11 +577,13 @@ REVIEW E07 - Test T11
     text-decoration: underline;
     text-underline-offset: 3px;
 }
+/* Denver Hepburn – news carousel layout and loading visibility (shared). */
 .climaflo-home .cf-carousel { display: flex; flex: 1; flex-direction: column; min-height: 0; }
 .climaflo-home .cf-carousel[hidden],
 .climaflo-home .cf-news-retry[hidden],
 .climaflo-home .cf-news-status[hidden] { display: none !important; }
 .climaflo-home .cf-carousel-content { flex: 1; }
+/* Denver Hepburn – news story card styling (shared). */
 .climaflo-home .cf-story {
     padding: 16px 14px;
     border: 1px solid rgba(145, 176, 230, .34);
@@ -479,6 +591,7 @@ REVIEW E07 - Test T11
     background: linear-gradient(150deg, rgba(255,255,255,.10), rgba(255,255,255,.025));
     box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 5px 14px rgba(4,19,31,.14);
 }
+/* Denver Hepburn – news category badge and headline styling (shared). */
 .climaflo-home .cf-story-tag {
     display: inline-block;
     margin: 0;
@@ -500,6 +613,7 @@ REVIEW E07 - Test T11
     text-shadow: 1px 2px 1px rgba(3, 20, 32, .59), 2px 3px 4px rgba(3, 18, 30, .28);
 }
 .climaflo-home .cf-story p { margin: 0 0 14px; color: #d4e0f2; font-size: .75rem; line-height: 1.6; }
+/* Denver Hepburn – news article link styling (shared). */
 .climaflo-home .cf-story-link {
     display: inline-flex;
     align-items: center;
@@ -513,6 +627,7 @@ REVIEW E07 - Test T11
     text-decoration: none;
 }
 .climaflo-home .cf-story-link:hover { background: rgba(114, 162, 239, .40); }
+/* Denver Hepburn – news carousel navigation and pause button styling (shared). */
 .climaflo-home .cf-carousel-controls {
     display: flex;
     align-items: center;
@@ -537,6 +652,7 @@ REVIEW E07 - Test T11
 .climaflo-home .cf-carousel-controls button:disabled { opacity: .45; cursor: default; }
 .climaflo-home #cf-count { flex: 1; text-align: center; color: #e0eaff; font-size: .75rem; }
 .climaflo-home #cf-pause { min-width: 60px; font-size: .75rem; }
+/* Denver Hepburn – news loading, retry and update message styling (shared). */
 .climaflo-home .cf-news-status {
     padding: 16px 13px;
     border: 1px solid rgba(171, 199, 245, .27);
@@ -557,6 +673,7 @@ REVIEW E07 - Test T11
 /* Carousel pictures come from News-page cards; current images are illustrative. */
 .climaflo-home .cf-story { animation: cfStoryEnter .35s ease-out; }
 .climaflo-home .cf-story-photo-link { display: block; text-decoration: none; }
+/* Denver Hepburn – carousel image layout and gradient background (shared). */
 .climaflo-home .cf-news-image-box {
     position: relative;
     width: 100%;
@@ -576,6 +693,7 @@ REVIEW E07 - Test T11
 }
 .climaflo-home .cf-story .cf-news-image { animation: cfImageDrift 7.5s ease-out both; }
 .climaflo-home .cf-story-photo-link:hover .cf-news-image { filter: brightness(1.09); }
+/* Denver Hepburn – carousel image credit styling (shared). */
 .climaflo-home .cf-image-credit {
     position: absolute;
     bottom: 7px;
@@ -590,8 +708,10 @@ REVIEW E07 - Test T11
 }
 .climaflo-home .cf-story-title-link { color: inherit; text-decoration: none; }
 .climaflo-home .cf-story-title-link:hover { color: #d7e5ff; text-decoration: underline; }
+/* Denver Hepburn – news carousel transition and image animation (shared). */
 @keyframes cfStoryEnter { from {opacity: .3; transform: translateY(5px);} to {opacity:1; transform:translateY(0);} }
 @keyframes cfImageDrift { from { transform: scale(1.025); } to { transform: scale(1.09); } }
+/* Denver Hepburn – carousel reduced-motion support (shared). */
 @media (prefers-reduced-motion:reduce) {
     .climaflo-home .cf-story, .climaflo-home .cf-news-image { animation:none !important; }
 }
@@ -600,7 +720,7 @@ REVIEW E07 - Test T11
    SHARED - CLIMAFLO FOOTER. Identical copy in Mainpage, countryinfo
    and newspage .css: keep them in sync.
    ===================================================================== */
-/* HOME 04 – Footer matches navy header exactly */
+/* Denver Hepburn – footer styling contribution. HOME 04 – Footer matches navy header exactly */
 .climaflo-home #contact.cf-footer {
     display: flex;
     justify-content: space-between;
@@ -617,6 +737,7 @@ REVIEW E07 - Test T11
     text-align: left;
     box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
 }
+/* Denver Hepburn – footer logo branding contribution. */
 /* Wide ClimaFlo logo replaces the old footer wordmark text. */
 .climaflo-home .cf-footer-brand {
     display: flex;
