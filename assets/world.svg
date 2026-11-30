@@ -1,11 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 1001" id="world-map">
+<!-- Denver Hepburn – original SVG ocean and country gradients (commit 12250b5). -->
 <!-- MAP COLOURS: Adjust these four hex values to change the gradients. -->
 <defs>
+  <!-- Denver Hepburn – ocean background gradient. -->
   <!-- Dark blue to lighter blue: ocean stays fixed when countries zoom. -->
   <linearGradient id="oceanGradient" x1="0%" y1="0%" x2="0%" y2="100%">
     <stop offset="0%" stop-color="#16488a" />
     <stop offset="100%" stop-color="#5cace0" />
   </linearGradient>
+  <!-- Denver Hepburn – default country gradient. -->
   <!-- Dark green to brighter green: applied to EVERY country path. -->
   <linearGradient id="countryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
     <stop offset="0%" stop-color="#196b3b" />
@@ -14,6 +17,7 @@
 </defs>
 <style>
   path {
+    /* Denver Hepburn – country fill and outline colour. */
     fill: url(#countryGradient);
     stroke: #091f21;
     stroke-width: 1;
@@ -21,6 +25,7 @@
     vector-effect: non-scaling-stroke;
   }
 </style>
+<!-- Denver Hepburn – fixed ocean background behind the country paths. -->
 <!-- The rectangle sits behind the countries and does not zoom with them. -->
 <rect width="100%" height="100%" fill="url(#oceanGradient)" />
   <path id="fj" d="M2000,667.632L2000,670.344L1992.205,670.81ZM1989.587,675.619L1991.96,679.207L1985.453,679.283ZM1.148,667.375L1.148,667.375L1.148,667.375Z"/>

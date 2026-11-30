@@ -165,3 +165,12 @@ function getRankings(year) {
 		.sort((a, b) => b.score - a.score || a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale))
 		.map((country, index) => ({ ...country, rank: index + 1 }));
 }
+
+// Denver Hepburn – share the map rating categories with filtered country information.
+function getMapImpactCategory(climate) {
+    if (!climate || climate.score == null || !Number.isFinite(Number(climate.score))) return null;
+    if (climate.rating === "Poor") return "bad";
+    if (climate.rating === "Good") return "good";
+    if (climate.rating === "Fair") return Number(climate.score) < 50 ? "not-good" : "okay";
+    return null;
+}

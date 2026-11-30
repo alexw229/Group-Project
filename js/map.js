@@ -7,6 +7,16 @@ function startMap() {
     if (!mapObject) return;
 
     const initializedDocuments = new WeakSet();
+    // Denver Hepburn – impact filters and rating categories.
+    const impactInputs = [...document.querySelectorAll('.cf-impact-filters input[name="impact"]')];
+    const impactStatus = document.getElementById("cf-impact-status");
+    const impactLabels = { bad: "Bad", "not-good": "Not Good", okay: "Okay", good: "Good" };
+    let refreshImpact = () => {};
+    impactInputs.forEach(input => input.addEventListener("change", () => refreshImpact()));
+    let refreshPalette = () => {};
+    new MutationObserver(() => refreshPalette()).observe(document.documentElement, {
+        attributes: true, attributeFilter: ["data-palette"]
+    });
 
     // Create the black country-name tooltip.
     const tooltip = document.getElementById("tool-tip")
@@ -74,6 +84,7 @@ function startMap() {
         );
     }
 
+    // Denver Hepburn – country hover tooltip contribution (shared map).
     function showTooltip(event, countryName) {
         tooltip.textContent = countryName;
         tooltip.style.display = "block";
@@ -81,7 +92,7 @@ function startMap() {
     }
 
     // Information shown when hovering over a country.
-    function formatCountrySummary(countryName, country) {
+    function formatCountrySummary(countryName, country, category) {
         const region = country?.region || "Not available";
         const score = country?.climate
             ? `${country.climate.score}/100`
@@ -90,6 +101,7 @@ function startMap() {
             ? country.population.population.toLocaleString("en-GB")
             : "Not available";
 
+<<<<<<< HEAD
         // Each line is translated on its own so the line breaks stay in place.
         return [
             countryName,
@@ -98,6 +110,15 @@ function startMap() {
             translate(`Population: ${population}`),
             translate("Click to view climate information")
         ].join("\n");
+=======
+        return `${countryName}\n` +
+            `Region: ${region}\n` +
+            `CO₂ emission score: ${score}\n` +
+            `Map impact: ${impactLabels[category] || "Not available"}\n` +
+            `Rating year: ${country?.climate?.recorded_year ?? "Not available"}\n` +
+            `Population: ${population}\n` +
+            `Click to view climate information`;
+>>>>>>> 498c5ed (Complete climate impact filters, map controls, contextual emissions data and newsletter restoration)
     }
 
     function setupMap() {
@@ -120,21 +141,31 @@ function startMap() {
                 cursor: pointer;
             }
 
+            /* Denver Hepburn – grab cursor over land and sea when zoomed. */
+            svg.zoomed-map,
             svg.zoomed-map path.map-country {
                 cursor: grab;
+                touch-action: none;
             }
 
+            svg.zoomed-map.is-panning,
             svg.zoomed-map.is-panning path.map-country {
                 cursor: grabbing;
+                user-select: none;
             }
 
             path.map-country:focus {
                 outline: none;
             }
 
+            /* Denver Hepburn – preserve impact colours during country hover and focus. */
+            path.map-country:not([data-impact-highlight]):hover,
+            path.map-country:not([data-impact-highlight]):focus {
+                fill: #a8c77b;
+            }
+
             path.map-country:hover,
             path.map-country:focus {
-                fill: #a8c77b;
                 stroke: #000000;
                 stroke-width: 2;
                 vector-effect: non-scaling-stroke;
@@ -143,6 +174,38 @@ function startMap() {
 
         svg.appendChild(style);
 
+        // Denver Hepburn – share the checkbox colours with the SVG gradients.
+        const ns = "http://www.w3.org/2000/svg";
+        const defs = svg.querySelector("defs") || svg.insertBefore(svgDocument.createElementNS(ns, "defs"), svg.firstChild);
+        const gradients = [];
+        for (const key of Object.keys(impactLabels)) {
+            const gradient = svgDocument.createElementNS(ns, "linearGradient");
+            gradient.id = `cf-impact-${key}`;
+            gradient.setAttribute("x1", "0%");
+            gradient.setAttribute("y1", "0%");
+            gradient.setAttribute("x2", "100%");
+            gradient.setAttribute("y2", "100%");
+            const start = svgDocument.createElementNS(ns, "stop");
+            const end = svgDocument.createElementNS(ns, "stop");
+            start.setAttribute("offset", "0%");
+            end.setAttribute("offset", "100%");
+            gradient.append(start, end);
+            defs.appendChild(gradient);
+            const swatch = document.querySelector(`.cf-impact-colour.impact-${key}`);
+            gradients.push({ swatch, start, end });
+        }
+        refreshPalette = () => {
+            for (const { swatch, start, end } of gradients) {
+                if (!swatch) continue;
+                const colours = getComputedStyle(swatch);
+                start.setAttribute("stop-color", colours.getPropertyValue("--impact-start").trim());
+                end.setAttribute("stop-color", colours.getPropertyValue("--impact-end").trim());
+            }
+        };
+        refreshPalette();
+        const ratings = new Map();
+        let ratingsReady = false;
+
         // Select every country path, excluding SVG definitions.
         const paths = [...svg.querySelectorAll("path[id]")].filter(
             path => !path.closest(
@@ -150,7 +213,35 @@ function startMap() {
             )
         );
 
-        paths.forEach(path => {
+        // Denver Hepburn – highlight selected ratings and restore deselected countries.
+        refreshImpact = () => {
+            if (!ratingsReady) return;
+            const selected = new Set(impactInputs.filter(input => input.checked).map(input => input.value));
+            let highlighted = 0;
+            for (const path of paths) {
+                const category = ratings.get(path);
+                const current = path.getAttribute("data-impact-highlight");
+                if (selected.has(category)) {
+                    highlighted++;
+                    if (current === category) continue;
+                    path.style.setProperty("fill", `url(#cf-impact-${category})`);
+                    path.setAttribute("data-impact-highlight", category);
+                } else if (current) {
+                    path.style.removeProperty("fill");
+                    path.removeAttribute("data-impact-highlight");
+                }
+            }
+            if (impactStatus) {
+                const missing = paths.length - ratings.size;
+                const names = [...selected].map(key => impactLabels[key]).join(", ");
+                impactStatus.textContent = (selected.size
+                    ? `${names}: ${highlighted} of ${ratings.size} rated map areas highlighted.`
+                    : "No categories selected. Original map colours shown.") +
+                    ` ${missing} map areas have no rating.`;
+            }
+        };
+
+        const ratingRequests = paths.map(path => {
             const code = path.id.toLowerCase();
 
             let countryName =
@@ -176,8 +267,14 @@ function startMap() {
 
             // Show and move the black tooltip when hovering.
             let countrySummary = formatCountrySummary(countryName, null);
-            getCountry(code).then(country => {
-                countrySummary = formatCountrySummary(countryName, country);
+            // Denver Hepburn – reuse the climate rating for filters and accessible labels.
+            const ratingRequest = getCountry(code).then(country => {
+                const category = getMapImpactCategory(country?.climate);
+                if (category) ratings.set(path, category);
+                countrySummary = formatCountrySummary(countryName, country, category);
+                path.setAttribute("aria-label", `${countryName}: map impact ${impactLabels[category] || "not available"}; open country information`);
+            }).catch(() => {
+                path.setAttribute("aria-label", `${countryName}: map impact not available; open country information`);
             });
 
 			path.addEventListener("mouseenter", event => {
@@ -203,11 +300,14 @@ function startMap() {
 
             path.addEventListener("blur", hideTooltip);
 
+            // Denver Hepburn – country click navigation contribution (shared map).
             function openCountryInfo() {
                 hideTooltip();
 
-                window.location.href =
-                    `countryinfo.html?code=${encodeURIComponent(code)}`;
+                // Denver Hepburn – pass the impact rating only for highlighted countries.
+                const category = path.getAttribute("data-impact-highlight");
+                const impact = category ? `&impact=${encodeURIComponent(category)}` : "";
+                window.location.href = `countryinfo.html?code=${encodeURIComponent(code)}${impact}`;
             }
 
             path.addEventListener("click", openCountryInfo);
@@ -222,6 +322,12 @@ function startMap() {
                     hideTooltip();
                 }
             });
+            return ratingRequest;
+        });
+        Promise.all(ratingRequests).then(() => {
+            if (mapObject.contentDocument !== svgDocument) return;
+            ratingsReady = true;
+            refreshImpact();
         });
 
         prepareMapZoom(svgDocument, svg);
@@ -229,6 +335,7 @@ function startMap() {
     }
 
     // Zoom the country shapes while keeping the background still.
+    // Denver Hepburn – map zoom contribution; current implementation is shared.
     function prepareMapZoom(svgDocument, svg) {
         if (!zoomInButton || !zoomOutButton) return;
 
@@ -268,9 +375,8 @@ function startMap() {
         let zoom = 1;
         let panX = 0;
         let panY = 0;
-        let dragging = false;
         let dragStart = null;
-        let suppressClickUntil = 0;
+        let moved = false;
 
         function clampPan() {
             const maxPanX = width * (zoom - 1) / 2;
@@ -309,62 +415,72 @@ function startMap() {
             return matrix ? point.matrixTransform(matrix.inverse()) : point;
         }
 
+        // Denver Hepburn – refine the existing group drag controls and keep clicks separate from drags.
         svg.addEventListener("pointerdown", event => {
-            if (zoom <= 1 || event.button !== 0) return;
+            if (!event.isPrimary || event.button !== 0 || dragStart) return;
+            moved = false;
+            if (zoom <= 1) return;
 
             const point = svgPoint(event);
-            dragging = true;
-            dragStart = {
-                x: point.x,
-                y: point.y,
-                panX,
-                panY
-            };
+            dragStart = { id: event.pointerId, x: point.x, y: point.y,
+                clientX: event.clientX, clientY: event.clientY, panX, panY };
             hideTooltip();
         });
 
         svg.addEventListener("pointermove", event => {
-            if (!dragging || !dragStart) return;
-
-            const point = svgPoint(event);
-            const deltaX = point.x - dragStart.x;
-            const deltaY = point.y - dragStart.y;
-
-            if (Math.hypot(deltaX, deltaY) > 2) {
-                suppressClickUntil = performance.now() + 250;
-                if (!svg.hasPointerCapture(event.pointerId)) {
-                    svg.classList.add("is-panning");
-                    svg.setPointerCapture(event.pointerId);
-                }
+            if (!dragStart || event.pointerId !== dragStart.id) return;
+            if (!moved) {
+                // Use screen pixels so the drag threshold stays the same at every zoom.
+                if (Math.hypot(event.clientX - dragStart.clientX,
+                    event.clientY - dragStart.clientY) < 5) return;
+                moved = true;
+                svg.classList.add("is-panning");
+                svg.setPointerCapture(event.pointerId);
             }
-
-            panX = dragStart.panX + deltaX;
-            panY = dragStart.panY + deltaY;
+            const point = svgPoint(event);
+            panX = dragStart.panX + point.x - dragStart.x;
+            panY = dragStart.panY + point.y - dragStart.y;
             updateZoom();
         });
 
         function stopPanning(event) {
-            if (!dragging) return;
-
-            dragging = false;
+            if (!dragStart || event.pointerId !== dragStart.id) return;
+            dragStart = null;
             svg.classList.remove("is-panning");
-
             if (svg.hasPointerCapture(event.pointerId)) {
                 svg.releasePointerCapture(event.pointerId);
             }
-
-            dragStart = null;
         }
 
         svg.addEventListener("pointerup", stopPanning);
         svg.addEventListener("pointercancel", stopPanning);
+        svg.addEventListener("lostpointercapture", stopPanning);
+        svg.addEventListener("pointerleave", event => {
+            if (!moved) stopPanning(event);
+        });
 
         svg.addEventListener("click", event => {
-            if (performance.now() < suppressClickUntil) {
+            if (moved && event.detail !== 0) {
                 event.preventDefault();
                 event.stopPropagation();
+                moved = false;
             }
         }, true);
+
+        // Denver Hepburn – keyboard panning refinement to the shared map controls.
+        // Arrow keys provide a keyboard alternative to dragging the zoomed map.
+        svg.addEventListener("keydown", event => {
+            if (zoom <= 1 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+            switch (event.key) {
+                case "ArrowLeft": panX += width * 0.08; break;
+                case "ArrowRight": panX -= width * 0.08; break;
+                case "ArrowUp": panY += height * 0.08; break;
+                case "ArrowDown": panY -= height * 0.08; break;
+                default: return;
+            }
+            event.preventDefault();
+            updateZoom();
+        });
 
         zoomInButton.onclick = () => {
             zoom = Math.min(3, zoom + 0.25);

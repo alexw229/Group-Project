@@ -1,7 +1,9 @@
+// Denver Hepburn – news carousel contribution; includes subsequent group edits.
 // ClimaFlo carousel: read only the articles defined in HTML/newspage.html.
 // Updating the cards on the News page also updates the homepage carousel.
 // Each story links to the article URL in its News-page title link.
 (() => {
+    // Denver Hepburn – carousel setup and News-page source (shared).
     const carousel = document.getElementById("cf-carousel");
     if (!carousel) return;
 
@@ -22,15 +24,16 @@
     const autoRotationMs = 7500;
     const sourceRefreshMs = 120000;
 
+    // Denver Hepburn – load articles from the existing news page; shared carousel.
     async function readNewsPage() {
         // A cache bypass ensures the homepage picks up News-page edits on refresh.
         const response = await fetch(`${newsUrl.href}?updated=${Date.now()}`, {cache: "no-store"});
         if (!response.ok) throw new Error(`News page returned ${response.status}`);
         const newsDocument = new DOMParser().parseFromString(await response.text(), "text/html");
-        const entries = [...newsDocument.querySelectorAll("#cf-news-list .cf-news-entry[id]")];
+        const entries = newsDocument.querySelectorAll("#cf-news-list .cf-news-entry[id]");
         if (!entries.length) throw new Error("No articles found on the News page");
 
-        const items = entries.map(article => {
+        const items = Array.from(entries, article => {
             const picture = article.querySelector("img.cf-news-image");
             const titleLink = article.querySelector(".cf-entry-title");
             const title = titleLink?.textContent.trim();
@@ -56,6 +59,7 @@
 
     // Returns the full URL for an http(s) article link, or "" for "#anchors",
     // missing links, or anything else (e.g. javascript: URLs).
+    // Denver Hepburn – publisher link validation (shared carousel).
     function externalUrl(href) {
         if (!href || href.startsWith("#")) return "";
         try {
@@ -66,6 +70,7 @@
         }
     }
 
+    // Denver Hepburn – article link behaviour (shared carousel).
     function linkTo(anchor, story) {
         anchor.href = story.url;
         if (story.external) {
@@ -74,6 +79,7 @@
         }
     }
 
+    // Denver Hepburn – original article display contribution; shared carousel.
     function show(index) {
         if (!stories.length) return;
         current = (index + stories.length) % stories.length;
@@ -81,6 +87,7 @@
         const article = document.createElement("article");
         article.className = "cf-story";
 
+        // Denver Hepburn – article image and credit display (shared carousel).
         if (story.image) {
             const imageLink = document.createElement("a");
             imageLink.className = "cf-story-photo-link";
@@ -104,6 +111,7 @@
             article.appendChild(imageLink);
         }
 
+        // Denver Hepburn – article headline, category and summary rendering (shared carousel).
         const tag = document.createElement("span");
         tag.className = "cf-story-tag";
         tag.textContent = story.tag;
@@ -131,19 +139,23 @@
         }
         article.append(tag, heading, summary, link);
         content.replaceChildren(article);
+        // Denver Hepburn – carousel story counter (shared).
         count.textContent = `${current + 1} / ${stories.length}`;
     }
 
+    // Denver Hepburn – automatic rotation controls (shared carousel).
     function stopRotation() {
         clearInterval(rotationTimer);
         rotationTimer = undefined;
     }
+    // Denver Hepburn – original carousel rotation contribution; shared controls.
     function startRotation() {
         stopRotation();
         if (!paused && stories.length > 1 && !document.hidden) {
             rotationTimer = setInterval(() => show(current + 1), autoRotationMs);
         }
     }
+    // Denver Hepburn – pause and play controls (shared carousel).
     function setPaused(value) {
         paused = value;
         pause.textContent = paused ? "Play" : "Pause";
@@ -151,6 +163,7 @@
         startRotation();
     }
 
+    // Denver Hepburn – refresh articles from the News page and retain the current story (shared).
     async function refreshStories() {
         try {
             const items = await readNewsPage();
@@ -179,10 +192,12 @@
         }
     }
 
+    // Denver Hepburn – previous, next and retry controls (shared carousel).
     prev.addEventListener("click", () => { show(current - 1); startRotation(); });
     next.addEventListener("click", () => { show(current + 1); startRotation(); });
     pause.addEventListener("click", () => setPaused(!paused));
     retry.addEventListener("click", refreshStories);
+    // Denver Hepburn – pause rotation on hover, focus and hidden tabs (shared carousel).
     document.addEventListener("visibilitychange", startRotation);
     carousel.addEventListener("mouseenter", stopRotation);
     carousel.addEventListener("mouseleave", startRotation);
@@ -191,6 +206,7 @@
         if (!carousel.contains(event.relatedTarget)) startRotation();
     });
 
+    // Denver Hepburn – initial load and periodic News-page refresh (shared carousel).
     setPaused(paused);
     refreshStories();
     setInterval(refreshStories, sourceRefreshMs);

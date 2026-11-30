@@ -1,3 +1,4 @@
+// Denver Hepburn – country dropdown and search contribution; includes subsequent group edits.
 // Country search and navigation. Uses the original climate dataset and world SVG.
 // No country names are hard-coded here; only countries on the map are listed.
 const searchForm = document.querySelector('form[role="search"]');
@@ -9,11 +10,26 @@ function normalise(text) {
     return String(text || "").trim().toLowerCase();
 }
 
+let mappedCountriesPromise;
+
+// Denver Hepburn – cache mapped countries for search and dropdown.
+function loadMappedCountries() {
+    if (!mappedCountriesPromise) {
+        mappedCountriesPromise = getMappedCountries().catch(error => {
+            mappedCountriesPromise = undefined;
+            throw error;
+        });
+    }
+    return mappedCountriesPromise;
+}
+
+// Denver Hepburn – populate country navigation; shared search code.
 async function loadCountryNavigation() {
     const menu = document.getElementById("cf-country-dropdown");
     if (!menu && !suggestionList && !searchForm) return;
     try {
-        const countries = await getMappedCountries();
+        const countries = await loadMappedCountries();
+        // Denver Hepburn – country search suggestions (shared).
         if (suggestionList) {
             const options = countries.map(country => {
                 const option = document.createElement("option");
@@ -23,6 +39,7 @@ async function loadCountryNavigation() {
             suggestionList.replaceChildren(...options);
         }
 
+        // Denver Hepburn – country dropdown links (shared).
         if (menu) {
             const heading = document.createElement("p");
             heading.className = "cf-dropdown-status";
@@ -42,13 +59,14 @@ async function loadCountryNavigation() {
     }
 }
 
+// Denver Hepburn – country search and matching contribution (shared).
 if (searchForm && searchInput) {
     searchForm.addEventListener("submit", async event => {
         event.preventDefault();
         const query = normalise(searchInput.value);
         if (!query) return;
         try {
-            const countries = await getMappedCountries();
+            const countries = await loadMappedCountries();
             const result = countries.find(country => normalise(country.countryName) === query);
             if (result) {
                 window.location.href = `countryinfo.html?code=${encodeURIComponent(result.countryCode)}`;
