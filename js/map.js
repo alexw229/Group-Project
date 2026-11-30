@@ -103,12 +103,14 @@ function startMap() {
 
         // Each line is translated on its own so the line breaks stay in place.
         return [
-            countryName,
-            translate(`Region: ${region}`),
-            translate(`CO₂ emission score: ${score}`),
-            translate(`Population: ${population}`),
-            translate("Click to view climate information")
-        ].join("\n");
+    countryName,
+    translate(`Region: ${region}`),
+    translate(`CO₂ emission score: ${score}`),
+    translate(`Map impact: ${impactLabels[category] || "Not available"}`),
+    translate(`Rating year: ${country?.climate?.recorded_year ?? "Not available"}`),
+    translate(`Population: ${population}`),
+    translate("Click to view climate information")
+].join("\n");
     }
 
     function setupMap() {
