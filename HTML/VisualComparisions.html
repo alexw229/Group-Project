@@ -58,7 +58,9 @@
     <main id="VisualComparisonsPage">
         <section id="Chart">
             <h1>Visual Comparisons</h1>
+        
             <p>Compare emissions and energy across years. Choose up to eight countries from the suggestions; your choices apply to all charts. Scroll down to view different charts <br> <b>WARNING:</b> some countries may not have recorded data for certian metrics</p>
+        <div class="ontop">
             <div class="comparison-country-controls">
                 <div>
                     <label for="comparison-country-1">Country 1</label>
@@ -97,10 +99,11 @@
                 <button type="button" id="comparison-add-country" disabled>Add country</button>
                 <button type="button" id="comparison-reset" disabled>Reset</button>
             </div>
+        </div>
             
-            <p id="comparison-message" role="status" aria-live="polite">Loading country suggestions…</p>
+            <p id="comparison-message" class="cf-visually-hidden" role="status" aria-live="polite">Loading country suggestions…</p>
             <div id="comparison-charts" hidden>
-            
+        
                 <div class="comparison-chart-card">
                     <h2>CO₂ emissions</h2>
                     <div class="comparison-chart-body">

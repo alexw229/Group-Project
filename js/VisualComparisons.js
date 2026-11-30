@@ -405,8 +405,7 @@ async function init() {
 				toggle.textContent = showTable ? "Hide data table" : "View data table";
 			});
 		});
-		const defaultText = "Select up to eight countries to compare their emissions and energy.";
-		message.textContent = defaultText;
+
 		const sortedCountries = [...countries].sort((a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale));
 		const countryMenus = inputs.map(input => {
 			const menu = document.createElement("div");
@@ -504,7 +503,9 @@ async function init() {
 
 		function showSelectionStatus() {
 			const { errors } = getSelection(countries);
-			message.textContent = errors.length ? errors.join(" ") : defaultText;
+			message.textContent = errors.length
+				? errors.join(" ")
+				: "Select up to eight countries to compare their emissions and energy.";
 		}
 
 		async function refresh() {
@@ -514,7 +515,9 @@ async function init() {
 			const wasHidden = chartContainer.hidden;
 			chartContainer.hidden = !showCharts;
 			if (showCharts && wasHidden) [...charts, ...pieCharts].forEach(chart => chart.resize());
-			message.textContent = errors.length ? errors.join(" ") : defaultText;
+			message.textContent = errors.length
+				? errors.join(" ")
+				: "Select up to eight countries to compare their emissions and energy.";
 			if (errors.length) return;
 
 			try {
@@ -615,7 +618,7 @@ async function init() {
 		});
 
 		document.addEventListener("click", event => {
-			if (!event.target.closest(".comparison-country-controls")) {
+			if (!event.target.closest(".comparison-country-controls, .comparison-actions")) {
 				countryMenus.forEach(hideCountryMenu);
 			}
 		});

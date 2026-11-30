@@ -236,6 +236,22 @@ REVIEW E07 - Test T11
     margin: 24px 0 12px;
 }
 
+.ontop {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .10);
+}
+
+.ontop .comparison-country-controls {
+    margin: 0 0 12px;
+}
+
 .comparison-country-controls > div {
     position: relative;
     display: flex;
