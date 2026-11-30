@@ -145,6 +145,16 @@ function getRankingYears() {
 		.sort((a, b) => b - a);
 }
 
+function getClimateRecord(countryCode, year) {
+	const code = (countryCode || "").trim().toLowerCase();
+	const country = countryByCode.get(code) || countriesByIsoCode.get(code.toUpperCase());
+	const recordedYear = Number(year);
+	if (!country || !Number.isInteger(recordedYear)) return null;
+
+	return (recordsByTableAndCountry.climate.get(country.iso_code) || [])
+		.find(record => Number(record.recorded_year) === recordedYear) || null;
+}
+
 function getRankings(year) {
 	const countries = new Map(countryRecords.map(country => [country.iso_code, country]));
 
