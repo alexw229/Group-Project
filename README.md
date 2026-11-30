@@ -112,6 +112,7 @@ The home page has the main navigation, country search, world map and news carous
 - Move your mouse over a country to highlight it and show its details.
 - Click a country to go to its information page.
 - Use the **+** and **−** buttons to zoom the map. You can drag the map when zoomed in.
+- Use the year slider below the map to show that year's country scores and selected impact colors. Years without a country score are shown as not available and are not highlighted.
 - Keyboard users can focus countries on the map and press **Enter** to open them.
 
 The map uses `assets/world.svg`, with most of the interaction in `js/map.js`. The background stays in place while the country shapes are zoomed.

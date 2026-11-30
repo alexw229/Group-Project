@@ -10,9 +10,28 @@ function startMap() {
     // Denver Hepburn – impact filters and rating categories.
     const impactInputs = [...document.querySelectorAll('.cf-impact-filters input[name="impact"]')];
     const impactStatus = document.getElementById("cf-impact-status");
+    const yearSlider = document.getElementById("map-year-slider");
+    const yearOutput = document.getElementById("cf-map-year-value");
     const impactLabels = { bad: "Bad", "not-good": "Not Good", okay: "Okay", good: "Good" };
+    const ratingYears = typeof getRankingYears === "function"
+        ? getRankingYears().map(Number).filter(Number.isFinite)
+        : [];
+    if (yearSlider && ratingYears.length) {
+        yearSlider.min = String(Math.min(...ratingYears));
+        yearSlider.max = String(Math.max(...ratingYears));
+        if (!ratingYears.includes(Number(yearSlider.value))) {
+            yearSlider.value = yearSlider.max;
+        }
+    }
+    let selectedYear = Number(yearSlider?.value) || ratingYears[0] || 2024;
+    if (yearOutput) yearOutput.value = String(selectedYear);
     let refreshImpact = () => {};
     impactInputs.forEach(input => input.addEventListener("change", () => refreshImpact()));
+    yearSlider?.addEventListener("input", () => {
+        selectedYear = Number(yearSlider.value);
+        if (yearOutput) yearOutput.value = String(selectedYear);
+        refreshImpact();
+    });
     let refreshPalette = () => {};
     new MutationObserver(() => refreshPalette()).observe(document.documentElement, {
         attributes: true, attributeFilter: ["data-palette"]
@@ -195,7 +214,7 @@ function startMap() {
             }
         };
         refreshPalette();
-        const ratings = new Map();
+        const countriesByPath = new Map();
         let ratingsReady = false;
 
         // Select every country path, excluding SVG definitions.
@@ -209,10 +228,24 @@ function startMap() {
         refreshImpact = () => {
             if (!ratingsReady) return;
             const selected = new Set(impactInputs.filter(input => input.checked).map(input => input.value));
+            const ratings = new Map();
             let highlighted = 0;
             for (const path of paths) {
-                const category = ratings.get(path);
+                const details = countriesByPath.get(path);
+                const climate = details
+                    ? getClimateRecord(details.code, selectedYear)
+                    : null;
+                const category = getMapImpactCategory(climate);
+                if (category) ratings.set(path, category);
                 const current = path.getAttribute("data-impact-highlight");
+                if (details) {
+                    const country = { ...details.country, climate };
+                    details.summary = formatCountrySummary(details.name, country, category);
+                    path.setAttribute(
+                        "aria-label",
+                        `${details.name}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`
+                    );
+                }
                 if (selected.has(category)) {
                     highlighted++;
                     if (current === category) continue;
@@ -227,8 +260,8 @@ function startMap() {
                 const missing = paths.length - ratings.size;
                 const names = [...selected].map(key => impactLabels[key]).join(", ");
                 impactStatus.textContent = (selected.size
-                    ? `${names}: ${highlighted} of ${ratings.size} rated map areas highlighted.`
-                    : "No categories selected. Original map colours shown.") +
+                    ? `${names}: ${highlighted} of ${ratings.size} rated map areas highlighted for ${selectedYear}.`
+                    : `No categories selected. Original map colours shown for ${selectedYear}.`) +
                     ` ${missing} map areas have no rating.`;
             }
         };
@@ -258,19 +291,23 @@ function startMap() {
             });
 
             // Show and move the black tooltip when hovering.
+            const details = { code, name: countryName, country: null, summary: "" };
+            countriesByPath.set(path, details);
             let countrySummary = formatCountrySummary(countryName, null);
             // Denver Hepburn – reuse the climate rating for filters and accessible labels.
             const ratingRequest = getCountry(code).then(country => {
-                const category = getMapImpactCategory(country?.climate);
-                if (category) ratings.set(path, category);
-                countrySummary = formatCountrySummary(countryName, country, category);
-                path.setAttribute("aria-label", `${countryName}: map impact ${impactLabels[category] || "not available"}; open country information`);
+                details.country = country;
+                const climate = getClimateRecord(code, selectedYear);
+                const category = getMapImpactCategory(climate);
+                countrySummary = formatCountrySummary(countryName, { ...country, climate }, category);
+                path.setAttribute("aria-label", `${countryName}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`);
             }).catch(() => {
+                countriesByPath.delete(path);
                 path.setAttribute("aria-label", `${countryName}: map impact not available; open country information`);
             });
 
 			path.addEventListener("mouseenter", event => {
-				showTooltip(event, countrySummary);
+				showTooltip(event, details.summary || countrySummary);
 			});
 
             path.addEventListener("mousemove", moveTooltip);
@@ -278,7 +315,7 @@ function startMap() {
 
             // Show the name for keyboard users too.
             path.addEventListener("focus", () => {
-                tooltip.textContent = countrySummary;
+                tooltip.textContent = details.summary || countrySummary;
                 tooltip.style.display = "block";
 
                 const mapPosition = mapObject.getBoundingClientRect();

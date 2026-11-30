@@ -97,7 +97,7 @@
                 </div>
                 <!-- Denver Hepburn – climate impact checkbox controls. -->
                 <h3 class="cf-impact-filter-title" id="cf-impact-title">Climate impact filters</h3>
-                <p id="cf-impact-help">Explore how countries compare based on their latest CO₂ emissions per person. Select one or more impact ratings to highlight countries on the map.</p>
+                <p id="cf-impact-help">Explore country CO₂ emission scores by year. Select one or more impact ratings to highlight countries on the map.</p>
                 <fieldset class="cf-impact-filters" aria-describedby="cf-impact-help cf-impact-note">
                     <legend class="cf-visually-hidden">Climate impact filters</legend>
                     <div class="cf-impact-options">
@@ -136,6 +136,11 @@
                         <button type="button" id="map-zoom-in" aria-label="Zoom in on map" title="Zoom in" disabled>+</button>
                         <button type="button" id="map-zoom-out" aria-label="Zoom out of map" title="Zoom out" disabled>−</button>
                     </div>
+                </div>
+                <div class="cf-map-year">
+                    <label for="map-year-slider">Map score year</label>
+                    <input id="map-year-slider" type="range" min="1990" max="2024" step="1" value="2024" aria-describedby="cf-map-year-value">
+                    <output id="cf-map-year-value" for="map-year-slider">2024</output>
                 </div>
             </section>
 
