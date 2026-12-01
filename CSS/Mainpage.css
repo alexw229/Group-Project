@@ -584,12 +584,12 @@ html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a
 .climaflo-home #map-year-slider::-webkit-slider-runnable-track {
     height: 8px;
     border-radius: 0;
-    background: #000;
+    background: #315593;
 }
 .climaflo-home #map-year-slider::-moz-range-track {
     height: 8px;
     border-radius: 0;
-    background: #000;
+    background: #315593;
 }
 .climaflo-home #map-year-slider::-webkit-slider-thumb {
     width: 30px;
