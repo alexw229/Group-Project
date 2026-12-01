@@ -1,5 +1,6 @@
 const aboutSections = document.querySelectorAll("#MainPage .Cimg");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const innertext = "Error: Country Unavalible. \n Please select another flag.";
 
 if (aboutSections.length && !reduceMotion) {
     const revealSection = section => {
@@ -37,7 +38,7 @@ async function gotoCountryPage(code) {
         window.location.href = `countryinfo.html?code=${encodeURIComponent(code)}`;
      }
      else {
-        alert("Country not found.");
+        alert(innertext);
     }
 }
 
