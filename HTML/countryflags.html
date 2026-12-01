@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d42">
+    <title>ClimaFlo | Explore Climate Data</title>
+    <link rel="stylesheet" href="../CSS/Mainpage.css">
+    <!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
+    <link rel="stylesheet" href="../CSS/a11y.css">
+    <script src="../js/lang-de.js"></script>
+    <script src="../js/lang-es.js"></script>
+    <script src="../js/lang-fr.js"></script>
+    <script src="../js/lang-ar.js"></script>
+    <script src="../js/lang-hi.js"></script>
+    <script src="../js/lang-zh.js"></script>
+    <script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
+    <link rel="stylesheet" href="../CSS/countryflags.css">
+</head>
+
+<body class="climaflo-home">
+    <!-- Denver Hepburn – homepage navigation and logo contribution. HOME 01: Full-width navigation, with the existing country search retained. -->
+    <header class="cf-header">
+        <!-- Transparent ClimaFlo logo. -->
+        <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+            <img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120"
+                height="78">
+        </a>
+
+        <!-- Denver Hepburn – original navigation and country dropdown contribution; shared header. -->
+        <nav class="cf-nav" aria-label="Main navigation">
+            <a href="Mainpage.html" aria-current="page">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <!-- Populated by the existing js/search.js from map + climate data. -->
+                <div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+                    <p class="cf-dropdown-status" role="status">Loading countries…</p>
+                </div>
+            </details>
+            <a href="Rank.html">Rankings</a>
+            <a href="VisualComparisions.html">Comparisons</a>
+            <a href="newspage.html">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+
+        <!-- Denver Hepburn – country search layout contribution; shared search form. -->
+        <form class="cf-search" role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions"
+                autocomplete="off">
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
+
+    <main id="MainPage" class="cf-main">
+        <div class="cf-flag-container">
+            <section class="cf-flag-intro" aria-labelledby="cf-flag-title">
+                <h1 id="cf-flag-title">Flags</h1>
+                <p class="cf-flag-intro-text">Select a Flag to view it's country info.</p>
+            </section>
+            <div class="cf-flag-grid" id="flag-grid">
+                <img class="Cimg" src="../assets/flags/ad.svg" data-country-code="ad" alt="Flag of ad">
+                <img class="Cimg" src="../assets/flags/ae.svg" data-country-code="ae" alt="Flag of ae">
+                <img class="Cimg" src="../assets/flags/af.svg" data-country-code="af" alt="Flag of af">
+                <img class="Cimg" src="../assets/flags/ag.svg" data-country-code="ag" alt="Flag of ag">
+                <img class="Cimg" src="../assets/flags/ai.svg" data-country-code="ai" alt="Flag of ai">
+                <img class="Cimg" src="../assets/flags/al.svg" data-country-code="al" alt="Flag of al">
+                <img class="Cimg" src="../assets/flags/am.svg" data-country-code="am" alt="Flag of am">
+                <img class="Cimg" src="../assets/flags/ao.svg" data-country-code="ao" alt="Flag of ao">
+                <img class="Cimg" src="../assets/flags/aq.svg" data-country-code="aq" alt="Flag of aq">
+                <img class="Cimg" src="../assets/flags/ar.svg" data-country-code="ar" alt="Flag of ar">
+                <img class="Cimg" src="../assets/flags/as.svg" data-country-code="as" alt="Flag of as">
+                <img class="Cimg" src="../assets/flags/at.svg" data-country-code="at" alt="Flag of at">
+                <img class="Cimg" src="../assets/flags/au.svg" data-country-code="au" alt="Flag of au">
+                <img class="Cimg" src="../assets/flags/aw.svg" data-country-code="aw" alt="Flag of aw">
+                <img class="Cimg" src="../assets/flags/ax.svg" data-country-code="ax" alt="Flag of ax">
+                <img class="Cimg" src="../assets/flags/az.svg" data-country-code="az" alt="Flag of az">
+                <img class="Cimg" src="../assets/flags/ba.svg" data-country-code="ba" alt="Flag of ba">
+                <img class="Cimg" src="../assets/flags/bb.svg" data-country-code="bb" alt="Flag of bb">
+                <img class="Cimg" src="../assets/flags/bd.svg" data-country-code="bd" alt="Flag of bd">
+                <img class="Cimg" src="../assets/flags/be.svg" data-country-code="be" alt="Flag of be">
+                <img class="Cimg" src="../assets/flags/bf.svg" data-country-code="bf" alt="Flag of bf">
+                <img class="Cimg" src="../assets/flags/bg.svg" data-country-code="bg" alt="Flag of bg">
+                <img class="Cimg" src="../assets/flags/bh.svg" data-country-code="bh" alt="Flag of bh">
+                <img class="Cimg" src="../assets/flags/bi.svg" data-country-code="bi" alt="Flag of bi">
+                <img class="Cimg" src="../assets/flags/bj.svg" data-country-code="bj" alt="Flag of bj">
+                <img class="Cimg" src="../assets/flags/bl.svg" data-country-code="bl" alt="Flag of bl">
+                <img class="Cimg" src="../assets/flags/bm.svg" data-country-code="bm" alt="Flag of bm">
+                <img class="Cimg" src="../assets/flags/bn.svg" data-country-code="bn" alt="Flag of bn">
+                <img class="Cimg" src="../assets/flags/bo.svg" data-country-code="bo" alt="Flag of bo">
+                <img class="Cimg" src="../assets/flags/bq.svg" data-country-code="bq" alt="Flag of bq">
+                <img class="Cimg" src="../assets/flags/br.svg" data-country-code="br" alt="Flag of br">
+                <img class="Cimg" src="../assets/flags/bs.svg" data-country-code="bs" alt="Flag of bs">
+                <img class="Cimg" src="../assets/flags/bt.svg" data-country-code="bt" alt="Flag of bt">
+                <img class="Cimg" src="../assets/flags/bv.svg" data-country-code="bv" alt="Flag of bv">
+                <img class="Cimg" src="../assets/flags/bw.svg" data-country-code="bw" alt="Flag of bw">
+                <img class="Cimg" src="../assets/flags/by.svg" data-country-code="by" alt="Flag of by">
+                <img class="Cimg" src="../assets/flags/bz.svg" data-country-code="bz" alt="Flag of bz">
+                <img class="Cimg" src="../assets/flags/ca.svg" data-country-code="ca" alt="Flag of ca">
+                <img class="Cimg" src="../assets/flags/cc.svg" data-country-code="cc" alt="Flag of cc">
+                <img class="Cimg" src="../assets/flags/cd.svg" data-country-code="cd" alt="Flag of cd">
+                <img class="Cimg" src="../assets/flags/cf.svg" data-country-code="cf" alt="Flag of cf">
+                <img class="Cimg" src="../assets/flags/cg.svg" data-country-code="cg" alt="Flag of cg">
+                <img class="Cimg" src="../assets/flags/ch.svg" data-country-code="ch" alt="Flag of ch">
+                <img class="Cimg" src="../assets/flags/ci.svg" data-country-code="ci" alt="Flag of ci">
+                <img class="Cimg" src="../assets/flags/ck.svg" data-country-code="ck" alt="Flag of ck">
+                <img class="Cimg" src="../assets/flags/cl.svg" data-country-code="cl" alt="Flag of cl">
+                <img class="Cimg" src="../assets/flags/cm.svg" data-country-code="cm" alt="Flag of cm">
+                <img class="Cimg" src="../assets/flags/cn.svg" data-country-code="cn" alt="Flag of cn">
+                <img class="Cimg" src="../assets/flags/co.svg" data-country-code="co" alt="Flag of co">
+                <img class="Cimg" src="../assets/flags/cr.svg" data-country-code="cr" alt="Flag of cr">
+                <img class="Cimg" src="../assets/flags/cu.svg" data-country-code="cu" alt="Flag of cu">
+                <img class="Cimg" src="../assets/flags/cv.svg" data-country-code="cv" alt="Flag of cv">
+                <img class="Cimg" src="../assets/flags/cw.svg" data-country-code="cw" alt="Flag of cw">
+                <img class="Cimg" src="../assets/flags/cx.svg" data-country-code="cx" alt="Flag of cx">
+                <img class="Cimg" src="../assets/flags/cy.svg" data-country-code="cy" alt="Flag of cy">
+                <img class="Cimg" src="../assets/flags/cz.svg" data-country-code="cz" alt="Flag of cz">
+                <img class="Cimg" src="../assets/flags/de.svg" data-country-code="de" alt="Flag of de">
+                <img class="Cimg" src="../assets/flags/dj.svg" data-country-code="dj" alt="Flag of dj">
+                <img class="Cimg" src="../assets/flags/dk.svg" data-country-code="dk" alt="Flag of dk">
+                <img class="Cimg" src="../assets/flags/dm.svg" data-country-code="dm" alt="Flag of dm">
+                <img class="Cimg" src="../assets/flags/do.svg" data-country-code="do" alt="Flag of do">
+                <img class="Cimg" src="../assets/flags/dz.svg" data-country-code="dz" alt="Flag of dz">
+                <img class="Cimg" src="../assets/flags/ec.svg" data-country-code="ec" alt="Flag of ec">
+                <img class="Cimg" src="../assets/flags/ee.svg" data-country-code="ee" alt="Flag of ee">
+                <img class="Cimg" src="../assets/flags/eg.svg" data-country-code="eg" alt="Flag of eg">
+                <img class="Cimg" src="../assets/flags/eh.svg" data-country-code="eh" alt="Flag of eh">
+                <img class="Cimg" src="../assets/flags/er.svg" data-country-code="er" alt="Flag of er">
+                <img class="Cimg" src="../assets/flags/es.svg" data-country-code="es" alt="Flag of es">
+                <img class="Cimg" src="../assets/flags/et.svg" data-country-code="et" alt="Flag of et">
+                <img class="Cimg" src="../assets/flags/fi.svg" data-country-code="fi" alt="Flag of fi">
+                <img class="Cimg" src="../assets/flags/fj.svg" data-country-code="fj" alt="Flag of fj">
+                <img class="Cimg" src="../assets/flags/fk.svg" data-country-code="fk" alt="Flag of fk">
+                <img class="Cimg" src="../assets/flags/fm.svg" data-country-code="fm" alt="Flag of fm">
+                <img class="Cimg" src="../assets/flags/fo.svg" data-country-code="fo" alt="Flag of fo">
+                <img class="Cimg" src="../assets/flags/fr.svg" data-country-code="fr" alt="Flag of fr">
+                <img class="Cimg" src="../assets/flags/ga.svg" data-country-code="ga" alt="Flag of ga">
+                <img class="Cimg" src="../assets/flags/gb.svg" data-country-code="gb" alt="Flag of gb">
+                <img class="Cimg" src="../assets/flags/gb-eng.svg" data-country-code="gb-eng" alt="Flag of gb-eng">
+                <img class="Cimg" src="../assets/flags/gb-nir.svg" data-country-code="gb-nir" alt="Flag of gb-nir">
+                <img class="Cimg" src="../assets/flags/gb-sct.svg" data-country-code="gb-sct" alt="Flag of gb-sct">
+                <img class="Cimg" src="../assets/flags/gb-wls.svg" data-country-code="gb-wls" alt="Flag of gb-wls">
+                <img class="Cimg" src="../assets/flags/gd.svg" data-country-code="gd" alt="Flag of gd">
+                <img class="Cimg" src="../assets/flags/ge.svg" data-country-code="ge" alt="Flag of ge">
+                <img class="Cimg" src="../assets/flags/gf.svg" data-country-code="gf" alt="Flag of gf">
+                <img class="Cimg" src="../assets/flags/gg.svg" data-country-code="gg" alt="Flag of gg">
+                <img class="Cimg" src="../assets/flags/gh.svg" data-country-code="gh" alt="Flag of gh">
+                <img class="Cimg" src="../assets/flags/gi.svg" data-country-code="gi" alt="Flag of gi">
+                <img class="Cimg" src="../assets/flags/gl.svg" data-country-code="gl" alt="Flag of gl">
+                <img class="Cimg" src="../assets/flags/gm.svg" data-country-code="gm" alt="Flag of gm">
+                <img class="Cimg" src="../assets/flags/gn.svg" data-country-code="gn" alt="Flag of gn">
+                <img class="Cimg" src="../assets/flags/gp.svg" data-country-code="gp" alt="Flag of gp">
+                <img class="Cimg" src="../assets/flags/gq.svg" data-country-code="gq" alt="Flag of gq">
+                <img class="Cimg" src="../assets/flags/gr.svg" data-country-code="gr" alt="Flag of gr">
+                <img class="Cimg" src="../assets/flags/gs.svg" data-country-code="gs" alt="Flag of gs">
+                <img class="Cimg" src="../assets/flags/gt.svg" data-country-code="gt" alt="Flag of gt">
+                <img class="Cimg" src="../assets/flags/gu.svg" data-country-code="gu" alt="Flag of gu">
+                <img class="Cimg" src="../assets/flags/gw.svg" data-country-code="gw" alt="Flag of gw">
+                <img class="Cimg" src="../assets/flags/gy.svg" data-country-code="gy" alt="Flag of gy">
+                <img class="Cimg" src="../assets/flags/hk.svg" data-country-code="hk" alt="Flag of hk">
+                <img class="Cimg" src="../assets/flags/hm.svg" data-country-code="hm" alt="Flag of hm">
+                <img class="Cimg" src="../assets/flags/hn.svg" data-country-code="hn" alt="Flag of hn">
+                <img class="Cimg" src="../assets/flags/hr.svg" data-country-code="hr" alt="Flag of hr">
+                <img class="Cimg" src="../assets/flags/ht.svg" data-country-code="ht" alt="Flag of ht">
+                <img class="Cimg" src="../assets/flags/hu.svg" data-country-code="hu" alt="Flag of hu">
+                <img class="Cimg" src="../assets/flags/id.svg" data-country-code="id" alt="Flag of id">
+                <img class="Cimg" src="../assets/flags/ie.svg" data-country-code="ie" alt="Flag of ie">
+                <img class="Cimg" src="../assets/flags/il.svg" data-country-code="il" alt="Flag of il">
+                <img class="Cimg" src="../assets/flags/im.svg" data-country-code="im" alt="Flag of im">
+                <img class="Cimg" src="../assets/flags/in.svg" data-country-code="in" alt="Flag of in">
+                <img class="Cimg" src="../assets/flags/io.svg" data-country-code="io" alt="Flag of io">
+                <img class="Cimg" src="../assets/flags/iq.svg" data-country-code="iq" alt="Flag of iq">
+                <img class="Cimg" src="../assets/flags/ir.svg" data-country-code="ir" alt="Flag of ir">
+                <img class="Cimg" src="../assets/flags/is.svg" data-country-code="is" alt="Flag of is">
+                <img class="Cimg" src="../assets/flags/it.svg" data-country-code="it" alt="Flag of it">
+                <img class="Cimg" src="../assets/flags/je.svg" data-country-code="je" alt="Flag of je">
+                <img class="Cimg" src="../assets/flags/jm.svg" data-country-code="jm" alt="Flag of jm">
+                <img class="Cimg" src="../assets/flags/jo.svg" data-country-code="jo" alt="Flag of jo">
+                <img class="Cimg" src="../assets/flags/jp.svg" data-country-code="jp" alt="Flag of jp">
+                <img class="Cimg" src="../assets/flags/ke.svg" data-country-code="ke" alt="Flag of ke">
+                <img class="Cimg" src="../assets/flags/kg.svg" data-country-code="kg" alt="Flag of kg">
+                <img class="Cimg" src="../assets/flags/kh.svg" data-country-code="kh" alt="Flag of kh">
+                <img class="Cimg" src="../assets/flags/ki.svg" data-country-code="ki" alt="Flag of ki">
+                <img class="Cimg" src="../assets/flags/km.svg" data-country-code="km" alt="Flag of km">
+                <img class="Cimg" src="../assets/flags/kn.svg" data-country-code="kn" alt="Flag of kn">
+                <img class="Cimg" src="../assets/flags/kp.svg" data-country-code="kp" alt="Flag of kp">
+                <img class="Cimg" src="../assets/flags/kr.svg" data-country-code="kr" alt="Flag of kr">
+                <img class="Cimg" src="../assets/flags/kw.svg" data-country-code="kw" alt="Flag of kw">
+                <img class="Cimg" src="../assets/flags/ky.svg" data-country-code="ky" alt="Flag of ky">
+                <img class="Cimg" src="../assets/flags/kz.svg" data-country-code="kz" alt="Flag of kz">
+                <img class="Cimg" src="../assets/flags/la.svg" data-country-code="la" alt="Flag of la">
+                <img class="Cimg" src="../assets/flags/lb.svg" data-country-code="lb" alt="Flag of lb">
+                <img class="Cimg" src="../assets/flags/lc.svg" data-country-code="lc" alt="Flag of lc">
+                <img class="Cimg" src="../assets/flags/li.svg" data-country-code="li" alt="Flag of li">
+                <img class="Cimg" src="../assets/flags/lk.svg" data-country-code="lk" alt="Flag of lk">
+                <img class="Cimg" src="../assets/flags/lr.svg" data-country-code="lr" alt="Flag of lr">
+                <img class="Cimg" src="../assets/flags/ls.svg" data-country-code="ls" alt="Flag of ls">
+                <img class="Cimg" src="../assets/flags/lt.svg" data-country-code="lt" alt="Flag of lt">
+                <img class="Cimg" src="../assets/flags/lu.svg" data-country-code="lu" alt="Flag of lu">
+                <img class="Cimg" src="../assets/flags/lv.svg" data-country-code="lv" alt="Flag of lv">
+                <img class="Cimg" src="../assets/flags/ly.svg" data-country-code="ly" alt="Flag of ly">
+                <img class="Cimg" src="../assets/flags/ma.svg" data-country-code="ma" alt="Flag of ma">
+                <img class="Cimg" src="../assets/flags/mc.svg" data-country-code="mc" alt="Flag of mc">
+                <img class="Cimg" src="../assets/flags/md.svg" data-country-code="md" alt="Flag of md">
+                <img class="Cimg" src="../assets/flags/me.svg" data-country-code="me" alt="Flag of me">
+                <img class="Cimg" src="../assets/flags/mf.svg" data-country-code="mf" alt="Flag of mf">
+                <img class="Cimg" src="../assets/flags/mg.svg" data-country-code="mg" alt="Flag of mg">
+                <img class="Cimg" src="../assets/flags/mh.svg" data-country-code="mh" alt="Flag of mh">
+                <img class="Cimg" src="../assets/flags/mk.svg" data-country-code="mk" alt="Flag of mk">
+                <img class="Cimg" src="../assets/flags/ml.svg" data-country-code="ml" alt="Flag of ml">
+                <img class="Cimg" src="../assets/flags/mm.svg" data-country-code="mm" alt="Flag of mm">
+                <img class="Cimg" src="../assets/flags/mn.svg" data-country-code="mn" alt="Flag of mn">
+                <img class="Cimg" src="../assets/flags/mo.svg" data-country-code="mo" alt="Flag of mo">
+                <img class="Cimg" src="../assets/flags/mp.svg" data-country-code="mp" alt="Flag of mp">
+                <img class="Cimg" src="../assets/flags/mq.svg" data-country-code="mq" alt="Flag of mq">
+                <img class="Cimg" src="../assets/flags/mr.svg" data-country-code="mr" alt="Flag of mr">
+                <img class="Cimg" src="../assets/flags/ms.svg" data-country-code="ms" alt="Flag of ms">
+                <img class="Cimg" src="../assets/flags/mt.svg" data-country-code="mt" alt="Flag of mt">
+                <img class="Cimg" src="../assets/flags/mu.svg" data-country-code="mu" alt="Flag of mu">
+                <img class="Cimg" src="../assets/flags/mv.svg" data-country-code="mv" alt="Flag of mv">
+                <img class="Cimg" src="../assets/flags/mw.svg" data-country-code="mw" alt="Flag of mw">
+                <img class="Cimg" src="../assets/flags/mx.svg" data-country-code="mx" alt="Flag of mx">
+                <img class="Cimg" src="../assets/flags/my.svg" data-country-code="my" alt="Flag of my">
+                <img class="Cimg" src="../assets/flags/mz.svg" data-country-code="mz" alt="Flag of mz">
+                <img class="Cimg" src="../assets/flags/na.svg" data-country-code="na" alt="Flag of na">
+                <img class="Cimg" src="../assets/flags/nc.svg" data-country-code="nc" alt="Flag of nc">
+                <img class="Cimg" src="../assets/flags/ne.svg" data-country-code="ne" alt="Flag of ne">
+                <img class="Cimg" src="../assets/flags/nf.svg" data-country-code="nf" alt="Flag of nf">
+                <img class="Cimg" src="../assets/flags/ng.svg" data-country-code="ng" alt="Flag of ng">
+                <img class="Cimg" src="../assets/flags/ni.svg" data-country-code="ni" alt="Flag of ni">
+                <img class="Cimg" src="../assets/flags/nl.svg" data-country-code="nl" alt="Flag of nl">
+                <img class="Cimg" src="../assets/flags/no.svg" data-country-code="no" alt="Flag of no">
+                <img class="Cimg" src="../assets/flags/np.svg" data-country-code="np" alt="Flag of np">
+                <img class="Cimg" src="../assets/flags/nr.svg" data-country-code="nr" alt="Flag of nr">
+                <img class="Cimg" src="../assets/flags/nu.svg" data-country-code="nu" alt="Flag of nu">
+                <img class="Cimg" src="../assets/flags/nz.svg" data-country-code="nz" alt="Flag of nz">
+                <img class="Cimg" src="../assets/flags/om.svg" data-country-code="om" alt="Flag of om">
+                <img class="Cimg" src="../assets/flags/pa.svg" data-country-code="pa" alt="Flag of pa">
+                <img class="Cimg" src="../assets/flags/pe.svg" data-country-code="pe" alt="Flag of pe">
+                <img class="Cimg" src="../assets/flags/pf.svg" data-country-code="pf" alt="Flag of pf">
+                <img class="Cimg" src="../assets/flags/pg.svg" data-country-code="pg" alt="Flag of pg">
+                <img class="Cimg" src="../assets/flags/ph.svg" data-country-code="ph" alt="Flag of ph">
+                <img class="Cimg" src="../assets/flags/pk.svg" data-country-code="pk" alt="Flag of pk">
+                <img class="Cimg" src="../assets/flags/pl.svg" data-country-code="pl" alt="Flag of pl">
+                <img class="Cimg" src="../assets/flags/pm.svg" data-country-code="pm" alt="Flag of pm">
+                <img class="Cimg" src="../assets/flags/pn.svg" data-country-code="pn" alt="Flag of pn">
+                <img class="Cimg" src="../assets/flags/pr.svg" data-country-code="pr" alt="Flag of pr">
+                <img class="Cimg" src="../assets/flags/ps.svg" data-country-code="ps" alt="Flag of ps">
+                <img class="Cimg" src="../assets/flags/pt.svg" data-country-code="pt" alt="Flag of pt">
+                <img class="Cimg" src="../assets/flags/pw.svg" data-country-code="pw" alt="Flag of pw">
+                <img class="Cimg" src="../assets/flags/py.svg" data-country-code="py" alt="Flag of py">
+                <img class="Cimg" src="../assets/flags/qa.svg" data-country-code="qa" alt="Flag of qa">
+                <img class="Cimg" src="../assets/flags/re.svg" data-country-code="re" alt="Flag of re">
+                <img class="Cimg" src="../assets/flags/ro.svg" data-country-code="ro" alt="Flag of ro">
+                <img class="Cimg" src="../assets/flags/rs.svg" data-country-code="rs" alt="Flag of rs">
+                <img class="Cimg" src="../assets/flags/ru.svg" data-country-code="ru" alt="Flag of ru">
+                <img class="Cimg" src="../assets/flags/rw.svg" data-country-code="rw" alt="Flag of rw">
+                <img class="Cimg" src="../assets/flags/sa.svg" data-country-code="sa" alt="Flag of sa">
+                <img class="Cimg" src="../assets/flags/sb.svg" data-country-code="sb" alt="Flag of sb">
+                <img class="Cimg" src="../assets/flags/sc.svg" data-country-code="sc" alt="Flag of sc">
+                <img class="Cimg" src="../assets/flags/sd.svg" data-country-code="sd" alt="Flag of sd">
+                <img class="Cimg" src="../assets/flags/se.svg" data-country-code="se" alt="Flag of se">
+                <img class="Cimg" src="../assets/flags/sg.svg" data-country-code="sg" alt="Flag of sg">
+                <img class="Cimg" src="../assets/flags/sh.svg" data-country-code="sh" alt="Flag of sh">
+                <img class="Cimg" src="../assets/flags/si.svg" data-country-code="si" alt="Flag of si">
+                <img class="Cimg" src="../assets/flags/sj.svg" data-country-code="sj" alt="Flag of sj">
+                <img class="Cimg" src="../assets/flags/sk.svg" data-country-code="sk" alt="Flag of sk">
+                <img class="Cimg" src="../assets/flags/sl.svg" data-country-code="sl" alt="Flag of sl">
+                <img class="Cimg" src="../assets/flags/sm.svg" data-country-code="sm" alt="Flag of sm">
+                <img class="Cimg" src="../assets/flags/sn.svg" data-country-code="sn" alt="Flag of sn">
+                <img class="Cimg" src="../assets/flags/so.svg" data-country-code="so" alt="Flag of so">
+                <img class="Cimg" src="../assets/flags/sr.svg" data-country-code="sr" alt="Flag of sr">
+                <img class="Cimg" src="../assets/flags/ss.svg" data-country-code="ss" alt="Flag of ss">
+                <img class="Cimg" src="../assets/flags/st.svg" data-country-code="st" alt="Flag of st">
+                <img class="Cimg" src="../assets/flags/sv.svg" data-country-code="sv" alt="Flag of sv">
+                <img class="Cimg" src="../assets/flags/sx.svg" data-country-code="sx" alt="Flag of sx">
+                <img class="Cimg" src="../assets/flags/sy.svg" data-country-code="sy" alt="Flag of sy">
+                <img class="Cimg" src="../assets/flags/sz.svg" data-country-code="sz" alt="Flag of sz">
+                <img class="Cimg" src="../assets/flags/tc.svg" data-country-code="tc" alt="Flag of tc">
+                <img class="Cimg" src="../assets/flags/td.svg" data-country-code="td" alt="Flag of td">
+                <img class="Cimg" src="../assets/flags/tf.svg" data-country-code="tf" alt="Flag of tf">
+                <img class="Cimg" src="../assets/flags/tg.svg" data-country-code="tg" alt="Flag of tg">
+                <img class="Cimg" src="../assets/flags/th.svg" data-country-code="th" alt="Flag of th">
+                <img class="Cimg" src="../assets/flags/tj.svg" data-country-code="tj" alt="Flag of tj">
+                <img class="Cimg" src="../assets/flags/tk.svg" data-country-code="tk" alt="Flag of tk">
+                <img class="Cimg" src="../assets/flags/tl.svg" data-country-code="tl" alt="Flag of tl">
+                <img class="Cimg" src="../assets/flags/tm.svg" data-country-code="tm" alt="Flag of tm">
+                <img class="Cimg" src="../assets/flags/tn.svg" data-country-code="tn" alt="Flag of tn">
+                <img class="Cimg" src="../assets/flags/to.svg" data-country-code="to" alt="Flag of to">
+                <img class="Cimg" src="../assets/flags/tr.svg" data-country-code="tr" alt="Flag of tr">
+                <img class="Cimg" src="../assets/flags/tt.svg" data-country-code="tt" alt="Flag of tt">
+                <img class="Cimg" src="../assets/flags/tv.svg" data-country-code="tv" alt="Flag of tv">
+                <img class="Cimg" src="../assets/flags/tw.svg" data-country-code="tw" alt="Flag of tw">
+                <img class="Cimg" src="../assets/flags/tz.svg" data-country-code="tz" alt="Flag of tz">
+                <img class="Cimg" src="../assets/flags/ua.svg" data-country-code="ua" alt="Flag of ua">
+                <img class="Cimg" src="../assets/flags/ug.svg" data-country-code="ug" alt="Flag of ug">
+                <img class="Cimg" src="../assets/flags/um.svg" data-country-code="um" alt="Flag of um">
+                <img class="Cimg" src="../assets/flags/us.svg" data-country-code="us" alt="Flag of us">
+                <img class="Cimg" src="../assets/flags/uy.svg" data-country-code="uy" alt="Flag of uy">
+                <img class="Cimg" src="../assets/flags/uz.svg" data-country-code="uz" alt="Flag of uz">
+                <img class="Cimg" src="../assets/flags/va.svg" data-country-code="va" alt="Flag of va">
+                <img class="Cimg" src="../assets/flags/vc.svg" data-country-code="vc" alt="Flag of vc">
+                <img class="Cimg" src="../assets/flags/ve.svg" data-country-code="ve" alt="Flag of ve">
+                <img class="Cimg" src="../assets/flags/vg.svg" data-country-code="vg" alt="Flag of vg">
+                <img class="Cimg" src="../assets/flags/vi.svg" data-country-code="vi" alt="Flag of vi">
+                <img class="Cimg" src="../assets/flags/vn.svg" data-country-code="vn" alt="Flag of vn">
+                <img class="Cimg" src="../assets/flags/vu.svg" data-country-code="vu" alt="Flag of vu">
+                <img class="Cimg" src="../assets/flags/wf.svg" data-country-code="wf" alt="Flag of wf">
+                <img class="Cimg" src="../assets/flags/ws.svg" data-country-code="ws" alt="Flag of ws">
+                <img class="Cimg" src="../assets/flags/xk.svg" data-country-code="xk" alt="Flag of xk">
+                <img class="Cimg" src="../assets/flags/ye.svg" data-country-code="ye" alt="Flag of ye">
+                <img class="Cimg" src="../assets/flags/yt.svg" data-country-code="yt" alt="Flag of yt">
+                <img class="Cimg" src="../assets/flags/za.svg" data-country-code="za" alt="Flag of za">
+                <img class="Cimg" src="../assets/flags/zm.svg" data-country-code="zm" alt="Flag of zm">
+                <img class="Cimg" src="../assets/flags/zw.svg" data-country-code="zw" alt="Flag of zw">
+            </div>
+        </div>
+
+
+
+    </main>
+    <footer id="contact" class="cf-footer">
+		<div class="cf-footer-brand">
+			<img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+			<span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+		</div>
+		<div class="cf-footer-links">
+			<!-- Denver Hepburn – contact and newsletter popup link. -->
+			<a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
+			<a href="Aboutus.html">About us</a>
+			<a href="newspage.html">News</a>
+		</div>
+	</footer>
+</body>
+
+    <script src="../js/countryflags.js"></script>
+    <script src="../js/climate-data.js"></script>
+    <script src="../js/data.js"></script>
+</html>

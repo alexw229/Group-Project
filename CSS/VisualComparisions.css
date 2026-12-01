@@ -205,28 +205,55 @@ REVIEW E07 - Test T11
     padding: 34px clamp(18px, 3vw, 58px) 48px;
 }
 
+#VisualComparisonsPage .cf-comparisons-hero {
+    margin-bottom: 27px;
+    padding: clamp(24px, 3vw, 38px);
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(91, 128, 214, .27), transparent 36%),
+        linear-gradient(111deg, #0e2346 0%, #183762 65%, #2b528d 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+#VisualComparisonsPage .cf-comparisons-eyebrow {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(116, 155, 232, .22), rgba(116, 155, 232, .07));
+    color: #d0e1ff;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+#VisualComparisonsPage .cf-comparisons-hero h1 {
+    margin: 0 0 12px;
+    color: #f8faff;
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.5px;
+    text-shadow: 1px 2px 0 rgba(4, 22, 33, .84), 2px 4px 6px rgba(3, 18, 30, .51);
+}
+
+#VisualComparisonsPage .cf-comparisons-intro {
+    max-width: 850px;
+    margin: 0;
+    color: #d1dcf1;
+    line-height: 1.65;
+}
+
 #Chart {
     padding: clamp(20px, 3vw, 36px);
     border: 1px solid var(--cf-soft-border);
     border-radius: 17px;
     background: #fff;
     box-shadow: var(--cf-shadow);
-}
-
-#Chart > h1 {
-    margin: 0 0 12px;
-    color: #20385f;
-    font-size: clamp(1.75rem, 3vw, 2.625rem);
-    font-weight: 800;
-    line-height: 1.12;
-    letter-spacing: -.5px;
-}
-
-#Chart > p:first-of-type {
-    max-width: 850px;
-    margin: 0 auto 24px;
-    color: #536b8d;
-    line-height: 1.65;
 }
 
 .comparison-country-controls {
@@ -606,6 +633,7 @@ REVIEW E07 - Test T11
     .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
     #VisualComparisonsPage { padding: 20px 12px 30px; }
     #Chart { padding: 20px 16px; }
+    #VisualComparisonsPage .cf-comparisons-hero { padding: 22px 19px; }
     .comparison-country-controls { grid-template-columns: minmax(0, 1fr); }
     .comparison-pie-charts { grid-template-columns: minmax(0, 1fr); }
     .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
