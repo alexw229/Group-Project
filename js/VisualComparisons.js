@@ -409,8 +409,8 @@ async function init() {
 	try {
 		if (typeof Chart === "undefined") throw new Error("The chart library did not load.");
 
-		const [countries, allCountries] = await Promise.all([getMappedCountries(), getCountryList()]);
-		const globalAverages = await getGlobalAverages(allCountries);
+		const countries = await getCountryList();
+		const globalAverages = await getGlobalAverages(countries);
 		const charts = chartSettings.map((s, i) => createChart(canvases[i], s.yLabel));
 		const pieCharts = pieCanvases.map((canvas, index) => createPieChart(canvas, ["million tonnes", "TWh", "% renewable share"][index]));
 		chartSettings.forEach((settings, index) => {
@@ -493,7 +493,8 @@ async function init() {
 			const query = state.input.value.trim().toLocaleLowerCase();
 			const selectedNames = otherCountryNames(state.input);
 			const matches = sortedCountries.filter(country =>
-				country.countryName.toLocaleLowerCase().includes(query) &&
+				(country.countryName.toLocaleLowerCase().includes(query) ||
+					(country.capital || "").toLocaleLowerCase().includes(query)) &&
 				!selectedNames.has(country.countryName.toLowerCase())
 			);
 			const heading = document.createElement("p");
