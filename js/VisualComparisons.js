@@ -224,12 +224,26 @@ async function getGlobalAverages(countries) {
 	};
 }
 
-function renderPieChart(chart, slices, unit, description) {
+function renderPieChart(chart, slices, unit, description, table) {
 	const total = slices.reduce((sum, slice) => sum + slice.value, 0);
 	const labels = slices.map(slice => {
 		const share = total ? (slice.value / total) * 100 : 0;
 		return `${translateChartText(slice.label)} (${translateChartText(`${share.toFixed(1)}%`)})`;
 	});
+	const body = table.querySelector("tbody");
+	if (!body) throw new Error("Pie chart data table body is missing.");
+	body.replaceChildren();
+	slices.forEach(slice => {
+		const row = document.createElement("tr");
+		const countryCell = document.createElement("th");
+		const valueCell = document.createElement("td");
+		countryCell.scope = "row";
+		countryCell.textContent = slice.label;
+		valueCell.textContent = `${slice.value.toLocaleString("en-GB", { maximumFractionDigits: 2 })} ${unit}`;
+		row.append(countryCell, valueCell);
+		body.append(row);
+	});
+
 	const dataset = chart.data.datasets[0];
 	chart.data.labels = labels;
 	dataset.data = slices.map(slice => slice.value);
@@ -239,7 +253,7 @@ function renderPieChart(chart, slices, unit, description) {
 	chart.update();
 }
 
-async function updateAveragePie(chart, selected, { getHistory, key, globalAverage, unit }, version) {
+async function updateAveragePie(chart, selected, { getHistory, key, globalAverage, unit, table }, version) {
 	const histories = await Promise.all(selected.map(country => getHistory(country.countryCode)));
 	if (version !== refreshVersion) return;
 
@@ -256,10 +270,10 @@ async function updateAveragePie(chart, selected, { getHistory, key, globalAverag
 		? [{ label: "Rest of world", value: restOfWorld, color: REST_OF_WORLD_COLOR, cfColor: null }, ...countrySlices]
 		: countrySlices;
 
-	renderPieChart(chart, slices, unit, "Average global and selected-country totals from 1990 to 2024");
+	renderPieChart(chart, slices, unit, "Average global and selected-country totals from 1990 to 2024", table);
 }
 
-async function updateRenewablePie(chart, selected, version) {
+async function updateRenewablePie(chart, selected, table, version) {
 	const histories = await Promise.all(selected.map(country => getEnergyHistory(country.countryCode)));
 	if (version !== refreshVersion) return;
 
@@ -270,7 +284,7 @@ async function updateRenewablePie(chart, selected, version) {
 		cfColor: `series${(country.colorIndex + 2) % COLORS.length}`
 	})).filter(slice => slice.value != null && slice.value > 0);
 
-	renderPieChart(chart, slices, "% renewable share", "Average renewable energy shares from 1990 to 2024");
+	renderPieChart(chart, slices, "% renewable share", "Average renewable energy shares from 1990 to 2024", table);
 }
 
 // Reads the input boxes and returns the valid countries plus any error messages.
@@ -383,8 +397,14 @@ async function init() {
 		document.getElementById("AverageEnergyPieChart"),
 		document.getElementById("AverageRenewablePieChart")
 	];
+	const pieTables = [
+		document.getElementById("AverageEmissionsPieChartTable"),
+		document.getElementById("AverageEnergyPieChartTable"),
+		document.getElementById("AverageRenewablePieChartTable")
+	];
 	if (!message || !chartContainer || !inputs.length || !addCountryButton || !resetButton ||
-		canvases.some(c => !c) || comparisonTables.some(table => !table) || pieCanvases.some(c => !c)) return;
+		canvases.some(c => !c) || comparisonTables.some(table => !table) ||
+		pieCanvases.some(c => !c) || pieTables.some(table => !table)) return;
 
 	try {
 		if (typeof Chart === "undefined") throw new Error("The chart library did not load.");
@@ -398,6 +418,18 @@ async function init() {
 			const table = comparisonTables[index];
 			const toggle = wrapper && wrapper.querySelector(".comparison-chart-view-toggle button");
 			if (!wrapper || !toggle) throw new Error(`Chart view toggle for "${settings.key}" is missing.`);
+			toggle.addEventListener("click", () => {
+				const showTable = table.hidden;
+				table.hidden = !showTable;
+				toggle.setAttribute("aria-pressed", String(showTable));
+				toggle.textContent = showTable ? "Hide data table" : "View data table";
+			});
+		});
+		pieCanvases.forEach((canvas, index) => {
+			const wrapper = canvas.closest(".visual-comparison-chart");
+			const table = pieTables[index];
+			const toggle = wrapper && wrapper.querySelector(".comparison-chart-view-toggle button");
+			if (!wrapper || !toggle) throw new Error(`Pie chart view toggle ${index + 1} is missing.`);
 			toggle.addEventListener("click", () => {
 				const showTable = table.hidden;
 				table.hidden = !showTable;
@@ -532,15 +564,17 @@ async function init() {
 						getHistory: getEmissionHistory,
 						key: "co2Total",
 						globalAverage: globalAverages.co2Total,
-						unit: "million tonnes"
+						unit: "million tonnes",
+						table: pieTables[0]
 					}, version),
 					updateAveragePie(pieCharts[1], selected, {
 						getHistory: getEnergyHistory,
 						key: "primaryEnergy",
 						globalAverage: globalAverages.primaryEnergy,
-						unit: "TWh"
+						unit: "TWh",
+						table: pieTables[1]
 					}, version),
-					updateRenewablePie(pieCharts[2], selected, version)
+					updateRenewablePie(pieCharts[2], selected, pieTables[2], version)
 				]);
 			} catch (error) {
 				console.error("Couldn't update country comparisons:", error);

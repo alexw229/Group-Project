@@ -189,11 +189,23 @@
                     <div class="comparison-chart-card comparison-pie-card">
                         <h2>Average yearly CO₂ emissions</h2>
                         <div class="comparison-chart-body">
-                            <p>Average emissions added from 1990–2024 (million tonnes).</p>
                             <div class="visual-comparison-chart comparison-pie-chart">
-                                <canvas id="AverageEmissionsPieChart"
-                                    aria-label="Pie chart comparing average annual global and selected-country CO₂ emissions added up from 1990 to 2024"
-                                    role="img"></canvas>
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageEmissionsPieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageEmissionsPieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="CO₂ emissions pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">CO₂ emissions</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageEmissionsPieChart"
+                                        aria-label="Pie chart comparing average annual global and selected-country CO₂ emissions added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -201,23 +213,47 @@
                     <div class="comparison-chart-card comparison-pie-card">
                         <h2>Average yearly primary energy</h2>
                         <div class="comparison-chart-body">
-                            <p>Average primary energy added up from 1990–2024 (TWh).</p>
                             <div class="visual-comparison-chart comparison-pie-chart">
-                                <canvas id="AverageEnergyPieChart"
-                                    aria-label="Pie chart comparing average annual global and selected-country primary energy added up from 1990 to 2024"
-                                    role="img"></canvas>
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageEnergyPieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageEnergyPieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="Primary energy pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">Primary energy</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageEnergyPieChart"
+                                        aria-label="Pie chart comparing average annual global and selected-country primary energy added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="comparison-chart-card comparison-pie-card">
-                        <h2>Average renewable share</h2>
+                        <h2> Compare average renewable share</h2>
                         <div class="comparison-chart-body">
-                            <p>Selected countries' average renewable share, 1990–2024.</p>
                             <div class="visual-comparison-chart comparison-pie-chart">
-                                <canvas id="AverageRenewablePieChart"
-                                    aria-label="Pie chart comparing selected countries' average renewable energy shares added up from 1990 to 2024"
-                                    role="img"></canvas>
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageRenewablePieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageRenewablePieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="Renewable share pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">Renewable share</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageRenewablePieChart"
+                                        aria-label="Pie chart comparing selected countries' average renewable energy shares added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>

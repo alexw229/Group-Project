@@ -517,7 +517,18 @@ REVIEW E07 - Test T11
 }
 
 .comparison-pie-chart {
+    height: auto;
+}
+
+.comparison-pie-canvas-wrap {
+    position: relative;
     height: clamp(270px, 24vw, 340px);
+}
+
+.comparison-pie-canvas-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
 }
 
 /* =====================================================================
