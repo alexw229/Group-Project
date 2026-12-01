@@ -77,7 +77,8 @@ async function getCountryList() {
 	return countryRecords
 		.map(country => ({
 			countryCode: country.iso2.toLowerCase(),
-			countryName: countryDisplayName(country)
+			countryName: countryDisplayName(country),
+			capital: country.capital
 		}))
 		.sort((a, b) => a.countryName.localeCompare(b.countryName, window.cfLanguage?.locale));
 }

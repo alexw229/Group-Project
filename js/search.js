@@ -10,17 +10,17 @@ function normalise(text) {
     return String(text || "").trim().toLowerCase();
 }
 
-let mappedCountriesPromise;
+let countriesPromise;
 
-// Denver Hepburn – cache mapped countries for search and dropdown.
-function loadMappedCountries() {
-    if (!mappedCountriesPromise) {
-        mappedCountriesPromise = getMappedCountries().catch(error => {
-            mappedCountriesPromise = undefined;
+// Denver Hepburn – cache all dataset countries for search and dropdown.
+function loadCountries() {
+    if (!countriesPromise) {
+        countriesPromise = getCountryList().catch(error => {
+            countriesPromise = undefined;
             throw error;
         });
     }
-    return mappedCountriesPromise;
+    return countriesPromise;
 }
 
 // Denver Hepburn – populate country navigation; shared search code.
@@ -28,7 +28,7 @@ async function loadCountryNavigation() {
     const menu = document.getElementById("cf-country-dropdown");
     if (!menu && !suggestionList && !searchForm) return;
     try {
-        const countries = await loadMappedCountries();
+        const countries = await loadCountries();
         // Denver Hepburn – country search suggestions (shared).
         if (suggestionList) {
             const options = countries.map(country => {
@@ -66,8 +66,11 @@ if (searchForm && searchInput) {
         const query = normalise(searchInput.value);
         if (!query) return;
         try {
-            const countries = await loadMappedCountries();
-            const result = countries.find(country => normalise(country.countryName) === query);
+            const countries = await loadCountries();
+            const result = countries.find(country =>
+                normalise(country.countryName) === query ||
+                normalise(country.capital) === query
+            );
             if (result) {
                 window.location.href = `countryinfo.html?code=${encodeURIComponent(result.countryCode)}`;
             } else if (searchMessage) {
