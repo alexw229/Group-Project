@@ -31,10 +31,17 @@ test("energy options select their corresponding overviews", async () => {
 	assert.equal(primary.checked, true);
 	assert.equal(document.getElementById("energy-primary-overview").hidden, false);
 	assert.equal(document.getElementById("energy-renewable-overview").hidden, true);
+	assert.equal(document.getElementById("energy-primary-latest").hidden, false);
+	assert.equal(document.getElementById("energy-renewable-latest").hidden, true);
+	assert.equal(document.getElementById("energy-primary-heading").hidden, false);
 	renewable.click();
 	assert.equal(renewable.checked, true);
 	assert.equal(document.getElementById("energy-primary-overview").hidden, true);
 	assert.equal(document.getElementById("energy-renewable-overview").hidden, false);
+	assert.equal(document.getElementById("energy-primary-latest").hidden, true);
+	assert.equal(document.getElementById("energy-renewable-latest").hidden, false);
+	assert.equal(document.getElementById("energy-primary-heading").hidden, true);
+	assert.equal(document.getElementById("energy-renewable-heading").hidden, false);
 	primary.click();
 	assert.equal(document.getElementById("energy-primary-overview").hidden, false);
 	assert.equal(document.getElementById("energy-renewable-overview").hidden, true);
@@ -52,6 +59,8 @@ test("unavailable options are disabled and the available metric is selected", as
 		assert.equal(document.getElementById(`energy-${unavailable}-toggle`).disabled, true);
 		assert.equal(document.getElementById(`energy-${selected}-overview`).hidden, false);
 		assert.equal(document.getElementById(`energy-${unavailable}-overview`).hidden, true);
+		assert.equal(document.getElementById(`energy-${selected}-latest`).hidden, false);
+		assert.equal(document.getElementById(`energy-${unavailable}-latest`).hidden, true);
 		window.close();
 	}
 });
@@ -61,5 +70,9 @@ test("no energy data hides the options and shows the unavailable message", async
 	assert.deepEqual(errors, []);
 	assert.equal(document.getElementById("energy-overview-controls").hidden, true);
 	assert.equal(document.getElementById("energy-overview-unavailable").hidden, false);
+	assert.equal(document.getElementById("energy-primary-heading").hidden, true);
+	assert.equal(document.getElementById("energy-renewable-heading").hidden, true);
+	assert.equal(document.getElementById("energy-primary-latest").hidden, true);
+	assert.equal(document.getElementById("energy-renewable-latest").hidden, true);
 	window.close();
 });

@@ -64,10 +64,15 @@ async function showCountryEnergyCharts() {
 		const renewableToggle = document.getElementById("energy-renewable-toggle");
 		const primaryOverview = document.getElementById("energy-primary-overview");
 		const renewableOverview = document.getElementById("energy-renewable-overview");
+		const primaryHeading = document.getElementById("energy-primary-heading");
+		const renewableHeading = document.getElementById("energy-renewable-heading");
+		const primaryLatest = document.getElementById("energy-primary-latest");
+		const renewableLatest = document.getElementById("energy-renewable-latest");
 		const hasPrimaryData = primaryRecords.length > 0;
 		const hasRenewableData = renewableShareRecords.length > 0;
 		const hasEnergyData = hasPrimaryData || hasRenewableData;
-		if (!primaryToggle || !renewableToggle || !primaryOverview || !renewableOverview) {
+		if (!primaryToggle || !renewableToggle || !primaryOverview || !renewableOverview ||
+			!primaryHeading || !renewableHeading || !primaryLatest || !renewableLatest) {
 			throw new Error("Energy overview controls are incomplete.");
 		}
 
@@ -86,6 +91,8 @@ async function showCountryEnergyCharts() {
 			const showPrimary = primaryToggle.checked;
 			primaryOverview.hidden = !hasPrimaryData || !showPrimary;
 			renewableOverview.hidden = !hasRenewableData || showPrimary;
+			primaryHeading.hidden = primaryLatest.hidden = primaryOverview.hidden;
+			renewableHeading.hidden = renewableLatest.hidden = renewableOverview.hidden;
 		}
 
 		updateOverviewSelection();

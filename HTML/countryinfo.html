@@ -99,6 +99,8 @@
 					<details class="country-overview-card" name="emissions-disclosure">
 						<summary class="country-chart-heading" id="emissions-overview-title">Emissions Overview</summary>
 						<div class="country-overview-body">
+							<h4 class="country-overview-series-title" id="emissions-overview-metric" hidden></h4>
+							<div class="emissions-overview-top">
 							<fieldset class="emissions-overview-controls" id="emissions-overview-controls">
 								<legend class="cf-visually-hidden">Choose one emissions overview</legend>
 								<div class="emissions-overview-controls-heading" aria-hidden="true">Choose one emissions overview</div>
@@ -108,13 +110,13 @@
 									<label><input type="checkbox" value="co2PerCapita" aria-controls="emissions-overview-data"> CO2 per person <span id="emissions-per-capita-status"></span></label>
 								</div>
 							</fieldset>
+							<div class="country-overview-latest" id="emissions-overview-latest" hidden>
+								<p id="emissions-overview-latest-label"></p>
+								<strong class="country-overview-value" id="emissions-overview-latest-value"></strong>
+							</div>
+							</div>
 							<p class="country-overview-unavailable" id="emissions-overview-message" role="status" hidden></p>
 							<section class="country-overview-series" id="emissions-overview-data" hidden aria-labelledby="emissions-overview-metric">
-								<h4 class="country-overview-series-title" id="emissions-overview-metric"></h4>
-								<div class="country-overview-latest">
-									<p id="emissions-overview-latest-label"></p>
-									<strong class="country-overview-value" id="emissions-overview-latest-value"></strong>
-								</div>
 								<div class="country-overview-grid">
 									<div class="country-overview-stat">
 										<span id="emissions-overview-highest-label"></span>
@@ -208,33 +210,40 @@
 					<details class="country-overview-card" name="energy-disclosure">
 						<summary class="country-chart-heading" id="energy-overview-title">Energy Overview</summary>
 						<div class="country-overview-body">
-							<p class="country-overview-baseline">Choose which energy information to display.</p>
+							<h4 class="country-overview-series-title" id="energy-primary-heading">Primary energy</h4>
+							<h4 class="country-overview-series-title" id="energy-renewable-heading" hidden>Renewable share</h4>
+							<div class="energy-overview-top">
 							<div class="energy-overview-controls" id="energy-overview-controls">
 								<fieldset class="energy-overview-switch">
 									<legend class="cf-visually-hidden">Choose which energy information to display.</legend>
 									<label>
-										<input type="radio" name="energy-overview" id="energy-primary-toggle" aria-controls="energy-primary-overview" checked>
+										<input type="radio" name="energy-overview" id="energy-primary-toggle" aria-controls="energy-primary-heading energy-primary-latest energy-primary-overview" checked>
 										<span class="energy-overview-switch-label" id="energy-primary-toggle-label">
 											Primary energy <small id="energy-primary-toggle-status"></small>
 										</span>
 									</label>
 									<label>
-										<input type="radio" name="energy-overview" id="energy-renewable-toggle" aria-controls="energy-renewable-overview">
+										<input type="radio" name="energy-overview" id="energy-renewable-toggle" aria-controls="energy-renewable-heading energy-renewable-latest energy-renewable-overview">
 										<span class="energy-overview-switch-label" id="energy-renewable-toggle-label">
 											Renewable share <small id="energy-renewable-toggle-status"></small>
 										</span>
 									</label>
 								</fieldset>
+								<p class="country-overview-baseline">Choose which energy information to display.</p>
+							</div>
+							<div class="country-overview-latest" id="energy-primary-latest">
+								<p>Latest primary energy (<span id="energy-primary-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="energy-primary-latest-value">Not available</strong>
+							</div>
+							<div class="country-overview-latest" id="energy-renewable-latest" hidden>
+								<p>Latest renewable share (<span id="energy-renewable-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="energy-renewable-latest-value">Not available</strong>
+							</div>
 							</div>
 							<p class="country-overview-unavailable" id="energy-overview-unavailable" role="status" hidden>
 								Energy overview is unavailable for this country.
 							</p>
-							<section class="country-overview-series" id="energy-primary-overview">
-								<h4 class="country-overview-series-title">Primary energy</h4>
-								<div class="country-overview-latest">
-									<p>Latest primary energy (<span id="energy-primary-latest-year">Not available</span>)</p>
-									<strong class="country-overview-value" id="energy-primary-latest-value">Not available</strong>
-								</div>
+							<section class="country-overview-series" id="energy-primary-overview" aria-labelledby="energy-primary-heading">
 								<div class="country-overview-grid">
 									<div class="country-overview-stat">
 										<span>Highest primary energy</span>
@@ -258,12 +267,7 @@
 									</div>
 								</div>
 							</section>
-							<section class="country-overview-series" id="energy-renewable-overview">
-								<h4 class="country-overview-series-title">Renewable share</h4>
-								<div class="country-overview-latest">
-									<p>Latest renewable share (<span id="energy-renewable-latest-year">Not available</span>)</p>
-									<strong class="country-overview-value" id="energy-renewable-latest-value">Not available</strong>
-								</div>
+							<section class="country-overview-series" id="energy-renewable-overview" aria-labelledby="energy-renewable-heading" hidden>
 								<div class="country-overview-grid">
 									<div class="country-overview-stat">
 										<span>Highest renewable share</span>
@@ -344,7 +348,6 @@
 					<details class="country-overview-card" name="temperature-disclosure">
 						<summary class="country-chart-heading" id="temperature-overview-title">Temperature Overview</summary>
 						<div class="country-overview-body">
-							<p class="country-overview-baseline">Annual anomalies relative to the dataset's reference average.</p>
 							<p class="country-overview-unavailable" id="temperature-overview-unavailable" role="status" hidden>
 								Temperature overview is unavailable for this country.
 							</p>

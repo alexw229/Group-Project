@@ -435,7 +435,7 @@ REVIEW E07 - Test T11
 }
 .climaflo-country-page .temperature-disclosures:has(> .country-overview-card[open]) {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
 }
 .climaflo-country-page .energy-disclosures,
 .climaflo-country-page .emissions-disclosures {
@@ -481,8 +481,14 @@ REVIEW E07 - Test T11
     font-weight: 700;
     text-align: left;
 }
-.climaflo-country-page .emissions-disclosures {
+.climaflo-country-page .emissions-disclosures,
+.climaflo-country-page .energy-disclosures:has(> .country-overview-card[open]) {
     grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+}
+.climaflo-country-page .energy-disclosures > .country-overview-card[open],
+.climaflo-country-page .emissions-disclosures > .country-overview-card[open],
+.climaflo-country-page .temperature-disclosures > .country-overview-card[open] {
+    max-width: 760px;
 }
 .climaflo-country-page .emissions-disclosures > .year-data-disclosure,
 .climaflo-country-page .emissions-disclosures > .country-overview-card:not([open]) {
@@ -490,6 +496,7 @@ REVIEW E07 - Test T11
 }
 @container energy (max-width: 550px) {
     .climaflo-country-page .energy-disclosures,
+    .climaflo-country-page .energy-disclosures:has(> .country-overview-card[open]),
     .climaflo-country-page .emissions-disclosures,
     .climaflo-country-page .temperature-disclosures:has(> .country-overview-card[open]) {
         grid-template-columns: 1fr;
@@ -519,10 +526,23 @@ REVIEW E07 - Test T11
 .climaflo-country-page .country-overview-body {
     padding: 14px 18px 18px;
 }
+.climaflo-country-page .emissions-disclosures .country-overview-body,
+.climaflo-country-page .energy-disclosures .country-overview-body,
+.climaflo-country-page .temperature-disclosures .country-overview-body {
+    padding: 12px 14px 14px;
+}
+.climaflo-country-page .emissions-overview-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 10px;
+    margin-bottom: 10px;
+}
 .climaflo-country-page .emissions-overview-controls {
-    width: fit-content;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    width: 100%;
     max-width: 100%;
-    margin: 0 0 16px;
+    margin: 0;
     padding: 0;
     min-width: 0;
     overflow: hidden;
@@ -530,23 +550,33 @@ REVIEW E07 - Test T11
     border-radius: 9px;
     background: #fff;
 }
+.climaflo-country-page .emissions-overview-top .country-overview-latest {
+    width: 100%;
+    margin: 0;
+}
 .climaflo-country-page .emissions-overview-controls-heading {
-    padding: 10px 14px;
+    padding: 6px 10px;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
     color: #fff;
     font-weight: 700;
+    text-align: center;
 }
 .climaflo-country-page .emissions-overview-options {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 18px;
-    padding: 12px 14px;
+    align-content: center;
+    justify-content: center;
+    gap: 6px 8px;
+    padding: 8px 10px;
 }
 .climaflo-country-page .emissions-overview-controls label {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    font-size: .875rem;
+    gap: 4px;
+    font-size: .8125rem;
+}
+.climaflo-country-page .emissions-overview-controls label span:empty {
+    display: none;
 }
 .climaflo-country-page .emissions-overview-controls input {
     appearance: none;
@@ -596,10 +626,40 @@ REVIEW E07 - Test T11
 .climaflo-country-page .emissions-overview-controls[hidden] {
     display: none;
 }
+.climaflo-country-page .energy-overview-top {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
 .climaflo-country-page .energy-overview-controls {
     width: min(100%, 420px);
     max-width: 100%;
-    margin: 0 0 16px;
+    margin: 0;
+}
+.climaflo-country-page .energy-overview-controls .country-overview-baseline {
+    margin: 8px 0 0;
+}
+.climaflo-country-page .energy-disclosures .country-overview-body {
+    text-align: center;
+}
+.climaflo-country-page .energy-disclosures > .country-overview-card > summary {
+    position: relative;
+    justify-content: center;
+    padding-inline: 34px;
+    text-align: center;
+}
+.climaflo-country-page .energy-disclosures > .country-overview-card > summary::after {
+    position: absolute;
+    inset-inline-end: 16px;
+}
+.climaflo-country-page .energy-overview-top .country-overview-latest {
+    width: 100%;
+    margin: 0;
+}
+.climaflo-country-page .energy-overview-top:has(.energy-overview-controls[hidden]) {
+    display: none;
 }
 .climaflo-country-page .energy-overview-switch {
     display: flex;
@@ -748,6 +808,59 @@ REVIEW E07 - Test T11
 .climaflo-country-page .country-overview-stat small {
     margin-top: 4px;
     font-size: .875rem;
+}
+.climaflo-country-page .emissions-disclosures .country-overview-latest,
+.climaflo-country-page .emissions-disclosures .country-overview-stat,
+.climaflo-country-page .energy-disclosures .country-overview-latest,
+.climaflo-country-page .energy-disclosures .country-overview-stat,
+.climaflo-country-page .temperature-disclosures .country-overview-latest,
+.climaflo-country-page .temperature-disclosures .country-overview-stat {
+    min-height: 88px;
+    padding: 10px;
+    text-align: center;
+}
+.climaflo-country-page .emissions-disclosures .country-overview-latest > p:first-child,
+.climaflo-country-page .emissions-disclosures .country-overview-stat > span,
+.climaflo-country-page .energy-disclosures .country-overview-latest > p:first-child,
+.climaflo-country-page .energy-disclosures .country-overview-stat > span,
+.climaflo-country-page .temperature-disclosures .country-overview-latest > p:first-child,
+.climaflo-country-page .temperature-disclosures .country-overview-stat > span {
+    margin: -10px -10px 6px;
+    padding: 6px 10px;
+}
+.climaflo-country-page .emissions-disclosures .country-overview-value,
+.climaflo-country-page .emissions-disclosures .country-overview-history-period,
+.climaflo-country-page .energy-disclosures .country-overview-value,
+.climaflo-country-page .energy-disclosures .country-overview-history-period,
+.climaflo-country-page .temperature-disclosures .country-overview-value,
+.climaflo-country-page .temperature-disclosures .country-overview-history-period {
+    font-size: 1.15rem;
+}
+.climaflo-country-page .emissions-disclosures .country-overview-stat .country-overview-value,
+.climaflo-country-page .emissions-disclosures .country-overview-stat .country-overview-history-period,
+.climaflo-country-page .energy-disclosures .country-overview-stat .country-overview-value,
+.climaflo-country-page .energy-disclosures .country-overview-stat .country-overview-history-period,
+.climaflo-country-page .temperature-disclosures .country-overview-stat .country-overview-value,
+.climaflo-country-page .temperature-disclosures .country-overview-stat .country-overview-history-period {
+    margin: 0;
+}
+.climaflo-country-page .emissions-disclosures .country-overview-stat small,
+.climaflo-country-page .energy-disclosures .country-overview-stat small,
+.climaflo-country-page .temperature-disclosures .country-overview-stat small {
+    margin-top: 0;
+}
+.climaflo-country-page .temperature-disclosures .country-overview-latest {
+    width: calc((100% - 10px) / 2);
+}
+.climaflo-country-page #temperature-overview-latest > p:first-child {
+    line-height: normal;
+}
+.climaflo-country-page .temperature-disclosures .country-overview-latest .country-overview-value {
+    margin: 0 0 2px;
+}
+.climaflo-country-page .temperature-disclosures #temperature-latest-context {
+    font-size: .875rem;
+    line-height: 1.2;
 }
 .climaflo-country-page .country-chart-heading {
     margin: 0;
@@ -970,6 +1083,7 @@ REVIEW E07 - Test T11
     .climaflo-country-page .emissions-disclosures,
     .climaflo-country-page .temperature-disclosures:has(> .country-overview-card[open]) { grid-template-columns: 1fr; }
     .climaflo-country-page .country-overview-grid { grid-template-columns: 1fr; }
+    .climaflo-country-page .temperature-disclosures .country-overview-latest { width: 100%; }
 }
 
 /* =====================================================================

@@ -74,7 +74,9 @@ async function showCountryCO2Chart() {
 		const controls = document.getElementById("emissions-overview-controls");
 		const message = document.getElementById("emissions-overview-message");
 		const overview = document.getElementById("emissions-overview-data");
-		if (!controls || !message || !overview) throw new Error("Emissions overview is incomplete.");
+		const overviewTitle = document.getElementById("emissions-overview-metric");
+		const latestOverview = document.getElementById("emissions-overview-latest");
+		if (!controls || !message || !overview || !overviewTitle || !latestOverview) throw new Error("Emissions overview is incomplete.");
 		const choices = [...controls.querySelectorAll('input[type="checkbox"]')];
 
 		function setOverviewText(id, text) {
@@ -86,6 +88,8 @@ async function showCountryCO2Chart() {
 		function showOverview(choice) {
 			if (!choice) {
 				overview.hidden = true;
+				overviewTitle.hidden = true;
+				latestOverview.hidden = true;
 				message.hidden = false;
 				message.textContent = "Select an emissions overview to display.";
 				return;
@@ -124,6 +128,8 @@ async function showCountryCO2Chart() {
 			setOverviewText("emissions-overview-history-period", `${records[0].recordedYear}–${latest.recordedYear}`);
 			setOverviewText("emissions-overview-history-count", `${records.length} years of records`);
 			message.hidden = true;
+			overviewTitle.hidden = false;
+			latestOverview.hidden = false;
 			overview.hidden = false;
 		}
 

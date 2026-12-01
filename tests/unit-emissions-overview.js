@@ -43,6 +43,7 @@ test("checkboxes switch between metric-specific summaries and allow clearing", a
 	assert.equal(charts, 3);
 	assert.deepEqual(errors, []);
 	assert.equal(text("emissions-overview-latest-value"), "4 million tonnes");
+	assert.equal(document.getElementById("emissions-overview-latest").hidden, false);
 	assert.equal(text("emissions-overview-lowest-value"), "0 million tonnes");
 	assert.equal(text("emissions-overview-average-value"), "2 million tonnes");
 	assert.equal(text("emissions-overview-average-period"), "2 available years (2018–2024)");
@@ -55,6 +56,8 @@ test("checkboxes switch between metric-specific summaries and allow clearing", a
 	perPerson.checked = false;
 	perPerson.dispatchEvent(new window.Event("change", { bubbles: true }));
 	assert.equal(document.getElementById("emissions-overview-data").hidden, true);
+	assert.equal(document.getElementById("emissions-overview-latest").hidden, true);
+	assert.equal(document.getElementById("emissions-overview-metric").hidden, true);
 	assert.match(text("emissions-overview-message"), /Select an emissions overview/);
 	window.close();
 });
