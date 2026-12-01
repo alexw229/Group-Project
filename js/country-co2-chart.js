@@ -1,5 +1,4 @@
-// Denver Hepburn – prioritise the existing emissions chart for matching map filters.
-function showImpactContext(country, history, canvas, requestedImpact, requestedYear) {
+function showImpactContext(country, history, requestedImpact, requestedYear) {
     if (!requestedImpact) return false;
 
     const rating = requestedYear === null
@@ -14,10 +13,9 @@ function showImpactContext(country, history, canvas, requestedImpact, requestedY
     const labels = { bad: "Bad", "not-good": "Not Good", okay: "Okay", good: "Good" };
     const record = history.find(row => row.recordedYear === Number(rating.recorded_year));
     const value = record?.co2PerCapita;
-    const chartCard = canvas.closest(".country-chart-card");
     const disclosures = document.querySelector(".emissions-disclosures");
     const overview = document.getElementById("emissions-overview-title");
-    if (!chartCard || !disclosures || !overview) return false;
+    if (!disclosures || !overview) throw new Error("Emissions filter information is incomplete.");
 
     const note = document.createElement("p");
     note.className = "topic-description";
@@ -149,7 +147,7 @@ async function showCountryCO2Chart() {
 		}
 
 		// Denver Hepburn – select CO₂ per person only when arriving via an active map filter.
-		const filteredView = showImpactContext(country, history, canvas, params.get("impact"), params.get("year"));
+		const filteredView = showImpactContext(country, history, params.get("impact"), params.get("year"));
 		const firstAvailable = (filteredView && choices.find(choice => choice.value === "co2PerCapita" && !choice.disabled))
 			|| choices.find(choice => !choice.disabled);
 		if (firstAvailable) {

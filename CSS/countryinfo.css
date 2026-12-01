@@ -541,7 +541,6 @@ REVIEW E07 - Test T11
     display: grid;
     grid-template-rows: auto 1fr;
     width: 100%;
-    max-width: 100%;
     margin: 0;
     padding: 0;
     min-width: 0;
@@ -635,7 +634,6 @@ REVIEW E07 - Test T11
 }
 .climaflo-country-page .energy-overview-controls {
     width: min(100%, 420px);
-    max-width: 100%;
     margin: 0;
 }
 .climaflo-country-page .energy-overview-controls .country-overview-baseline {
@@ -718,9 +716,6 @@ REVIEW E07 - Test T11
         background: Highlight;
         color: HighlightText;
     }
-}
-.climaflo-country-page .energy-overview-controls[hidden] {
-    display: none;
 }
 .climaflo-country-page .country-overview-series-title {
     margin: 0 0 10px;
@@ -809,44 +804,26 @@ REVIEW E07 - Test T11
     margin-top: 4px;
     font-size: .875rem;
 }
-.climaflo-country-page .emissions-disclosures .country-overview-latest,
-.climaflo-country-page .emissions-disclosures .country-overview-stat,
-.climaflo-country-page .energy-disclosures .country-overview-latest,
-.climaflo-country-page .energy-disclosures .country-overview-stat,
-.climaflo-country-page .temperature-disclosures .country-overview-latest,
-.climaflo-country-page .temperature-disclosures .country-overview-stat {
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-latest,
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-stat {
     min-height: 88px;
     padding: 10px;
     text-align: center;
 }
-.climaflo-country-page .emissions-disclosures .country-overview-latest > p:first-child,
-.climaflo-country-page .emissions-disclosures .country-overview-stat > span,
-.climaflo-country-page .energy-disclosures .country-overview-latest > p:first-child,
-.climaflo-country-page .energy-disclosures .country-overview-stat > span,
-.climaflo-country-page .temperature-disclosures .country-overview-latest > p:first-child,
-.climaflo-country-page .temperature-disclosures .country-overview-stat > span {
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-latest > p:first-child,
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-stat > span {
     margin: -10px -10px 6px;
     padding: 6px 10px;
 }
-.climaflo-country-page .emissions-disclosures .country-overview-value,
-.climaflo-country-page .emissions-disclosures .country-overview-history-period,
-.climaflo-country-page .energy-disclosures .country-overview-value,
-.climaflo-country-page .energy-disclosures .country-overview-history-period,
-.climaflo-country-page .temperature-disclosures .country-overview-value,
-.climaflo-country-page .temperature-disclosures .country-overview-history-period {
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-value,
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-history-period {
     font-size: 1.15rem;
 }
-.climaflo-country-page .emissions-disclosures .country-overview-stat .country-overview-value,
-.climaflo-country-page .emissions-disclosures .country-overview-stat .country-overview-history-period,
-.climaflo-country-page .energy-disclosures .country-overview-stat .country-overview-value,
-.climaflo-country-page .energy-disclosures .country-overview-stat .country-overview-history-period,
-.climaflo-country-page .temperature-disclosures .country-overview-stat .country-overview-value,
-.climaflo-country-page .temperature-disclosures .country-overview-stat .country-overview-history-period {
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-stat .country-overview-value,
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-stat .country-overview-history-period {
     margin: 0;
 }
-.climaflo-country-page .emissions-disclosures .country-overview-stat small,
-.climaflo-country-page .energy-disclosures .country-overview-stat small,
-.climaflo-country-page .temperature-disclosures .country-overview-stat small {
+.climaflo-country-page :is(.emissions-disclosures, .energy-disclosures, .temperature-disclosures) .country-overview-stat small {
     margin-top: 0;
 }
 .climaflo-country-page .temperature-disclosures .country-overview-latest {
