@@ -282,10 +282,7 @@ html[dir="rtl"] #ranking-table thead th:last-child { border-radius: 12px 0 0; }
 /* The score range slider keeps low-to-high running left to right, like the numbers on it */
 html[dir="rtl"] .score-slider { direction: ltr; }
 
-/* Country page: energy switch, table divider and the arrows on drop-down headings */
-html[dir="rtl"] .climaflo-country-page .energy-overview-slider::before { left: auto; right: 4px; }
-html[dir="rtl"] .climaflo-country-page .energy-overview-slider:checked::before { transform: translateX(-32px); }
-html[dir="rtl"] .climaflo-country-page #energy-renewable-toggle-label { text-align: left; }
+/* Country page: table divider and the arrows on drop-down headings */
 html[dir="rtl"] .climaflo-country-page .year-data-table tr > :nth-child(2) {
     border-left: 0;
     border-right: 1px solid var(--cf-soft-border);

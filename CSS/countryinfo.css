@@ -381,6 +381,39 @@ REVIEW E07 - Test T11
     background: #edf3fc;
     box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
 }
+.climaflo-country-page .map-impact-info {
+    margin: 0 0 20px;
+}
+.climaflo-country-page .map-impact-info .country-chart-body .topic-description {
+    margin-bottom: 0;
+    color: #000;
+}
+.climaflo-country-page .map-impact-info .map-impact-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 18px;
+}
+.climaflo-country-page .map-impact-header h3 {
+    flex: 1;
+    margin: 0;
+    font-size: inherit;
+}
+.climaflo-country-page .map-impact-close {
+    flex: none;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.climaflo-country-page .map-impact-close:hover {
+    background: rgba(255, 255, 255, .16);
+}
 .climaflo-country-page .country-overview-card {
     margin: 0;
     overflow: hidden;
@@ -564,71 +597,67 @@ REVIEW E07 - Test T11
     display: none;
 }
 .climaflo-country-page .energy-overview-controls {
-    width: fit-content;
+    width: min(100%, 420px);
     max-width: 100%;
     margin: 0 0 16px;
-    padding: 10px 14px;
-    border: 1px solid var(--cf-soft-border);
-    border-radius: 9px;
-    background: #fff;
 }
 .climaflo-country-page .energy-overview-switch {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 4px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--cf-navy);
+}
+.climaflo-country-page .energy-overview-switch label {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+}
+.climaflo-country-page .energy-overview-switch input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
 }
 .climaflo-country-page .energy-overview-switch-label {
-    flex: 1 1 0;
-    color: var(--cf-muted);
+    display: block;
+    padding: 12px 10px;
+    border-radius: 999px;
+    color: #fff;
     font-size: .875rem;
-    line-height: 1.3;
-}
-.climaflo-country-page #energy-renewable-toggle-label {
-    text-align: right;
-}
-.climaflo-country-page .energy-overview-switch-label.is-selected {
-    color: var(--cf-navy);
     font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    cursor: pointer;
+}
+.climaflo-country-page .energy-overview-switch input:checked + .energy-overview-switch-label {
+    background: #fff;
+    color: var(--cf-navy);
+}
+.climaflo-country-page .energy-overview-switch input:focus-visible + .energy-overview-switch-label {
+    outline: 3px solid #92b6ef;
+    outline-offset: -3px;
+}
+.climaflo-country-page .energy-overview-switch input:disabled + .energy-overview-switch-label {
+    cursor: not-allowed;
+    opacity: .65;
 }
 .climaflo-country-page .energy-overview-switch-label small {
     display: block;
-    color: var(--cf-muted);
     font-size: .7rem;
     font-weight: 400;
 }
-.climaflo-country-page .energy-overview-slider {
-    position: relative;
-    display: block;
-    flex: 0 0 64px;
-    width: 64px;
-    height: 32px;
-    margin: 0;
-    padding: 4px;
-    appearance: none;
-    border: 1px solid #becde8;
-    border-radius: 999px;
-    background: #e9eef7;
-    cursor: pointer;
-}
-.climaflo-country-page .energy-overview-slider::before {
-    position: absolute;
-    top: 4px;
-    left: 4px;
-    content: "";
-    width: 22px;
-    height: 22px;
-    border: 2px solid #fff;
-    border-radius: 50%;
-    background: #2d56a2;
-    box-shadow: 0 1px 4px rgba(20, 41, 76, .3);
-}
-.climaflo-country-page .energy-overview-slider:checked::before {
-    transform: translateX(32px);
-}
-.climaflo-country-page .energy-overview-slider:disabled {
-    cursor: not-allowed;
-    opacity: .65;
+@media (forced-colors: active) {
+    .climaflo-country-page .energy-overview-switch {
+        border: 1px solid ButtonText;
+    }
+    .climaflo-country-page .energy-overview-switch input:checked + .energy-overview-switch-label {
+        background: Highlight;
+        color: HighlightText;
+    }
 }
 .climaflo-country-page .energy-overview-controls[hidden] {
     display: none;

@@ -210,15 +210,21 @@
 						<div class="country-overview-body">
 							<p class="country-overview-baseline">Choose which energy information to display.</p>
 							<div class="energy-overview-controls" id="energy-overview-controls">
-								<div class="energy-overview-switch">
-									<span class="energy-overview-switch-label" id="energy-primary-toggle-label">
-										Primary energy <small id="energy-primary-toggle-status"></small>
-									</span>
-									<input class="energy-overview-slider" type="checkbox" role="switch" id="energy-overview-slider" aria-label="Show renewable share" aria-controls="energy-primary-overview">
-									<span class="energy-overview-switch-label" id="energy-renewable-toggle-label">
-										Renewable share <small id="energy-renewable-toggle-status"></small>
-									</span>
-								</div>
+								<fieldset class="energy-overview-switch">
+									<legend class="cf-visually-hidden">Choose which energy information to display.</legend>
+									<label>
+										<input type="radio" name="energy-overview" id="energy-primary-toggle" aria-controls="energy-primary-overview" checked>
+										<span class="energy-overview-switch-label" id="energy-primary-toggle-label">
+											Primary energy <small id="energy-primary-toggle-status"></small>
+										</span>
+									</label>
+									<label>
+										<input type="radio" name="energy-overview" id="energy-renewable-toggle" aria-controls="energy-renewable-overview">
+										<span class="energy-overview-switch-label" id="energy-renewable-toggle-label">
+											Renewable share <small id="energy-renewable-toggle-status"></small>
+										</span>
+									</label>
+								</fieldset>
 							</div>
 							<p class="country-overview-unavailable" id="energy-overview-unavailable" role="status" hidden>
 								Energy overview is unavailable for this country.

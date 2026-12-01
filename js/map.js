@@ -335,7 +335,9 @@ function startMap() {
 
                 // Denver Hepburn – pass the impact rating only for highlighted countries.
                 const category = path.getAttribute("data-impact-highlight");
-                const impact = category ? `&impact=${encodeURIComponent(category)}` : "";
+                const impact = category
+                    ? `&impact=${encodeURIComponent(category)}&year=${encodeURIComponent(selectedYear)}`
+                    : "";
                 window.location.href = `countryinfo.html?code=${encodeURIComponent(code)}${impact}`;
             }
 

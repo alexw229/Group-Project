@@ -129,6 +129,8 @@ The country page shows the country's flag, capital, region, population, emission
 
 There are also charts for CO₂ emissions, emissions per person, land-use CO₂, primary energy use and renewable energy share. You can choose different years in the emissions and energy sections. Some countries or years won't have all the information, so missing values should be shown as unavailable rather than treated as zero.
 
+When a highlighted country is opened from a map impact filter, its filter information shows the rating and emissions per person for the year selected on the map.
+
 The page is `HTML/countryinfo.html`. Its main scripts are `js/countryinfo.js`, `js/country-co2-chart.js` and `js/country-energy-chart.js`.
 
 ### Rankings

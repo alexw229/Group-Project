@@ -60,15 +60,14 @@ async function showCountryEnergyCharts() {
 
 		const energyOverviewControls = document.getElementById("energy-overview-controls");
 		const energyOverviewUnavailable = document.getElementById("energy-overview-unavailable");
-		const overviewSlider = document.getElementById("energy-overview-slider");
-		const primaryToggleLabel = document.getElementById("energy-primary-toggle-label");
-		const renewableToggleLabel = document.getElementById("energy-renewable-toggle-label");
+		const primaryToggle = document.getElementById("energy-primary-toggle");
+		const renewableToggle = document.getElementById("energy-renewable-toggle");
 		const primaryOverview = document.getElementById("energy-primary-overview");
 		const renewableOverview = document.getElementById("energy-renewable-overview");
 		const hasPrimaryData = primaryRecords.length > 0;
 		const hasRenewableData = renewableShareRecords.length > 0;
 		const hasEnergyData = hasPrimaryData || hasRenewableData;
-		if (!overviewSlider || !primaryToggleLabel || !renewableToggleLabel || !primaryOverview || !renewableOverview) {
+		if (!primaryToggle || !renewableToggle || !primaryOverview || !renewableOverview) {
 			throw new Error("Energy overview controls are incomplete.");
 		}
 
@@ -78,21 +77,20 @@ async function showCountryEnergyCharts() {
 			hasRenewableData ? "" : "(data unavailable)";
 		energyOverviewControls.hidden = !hasEnergyData;
 		energyOverviewUnavailable.hidden = hasEnergyData;
-		overviewSlider.disabled = !(hasPrimaryData && hasRenewableData);
-		overviewSlider.checked = !hasPrimaryData && hasRenewableData;
+		primaryToggle.disabled = !hasPrimaryData;
+		renewableToggle.disabled = !hasRenewableData;
+		primaryToggle.checked = hasPrimaryData;
+		renewableToggle.checked = !hasPrimaryData && hasRenewableData;
 
 		function updateOverviewSelection() {
-			const showPrimary = !overviewSlider.checked;
+			const showPrimary = primaryToggle.checked;
 			primaryOverview.hidden = !hasPrimaryData || !showPrimary;
 			renewableOverview.hidden = !hasRenewableData || showPrimary;
-			primaryToggleLabel.classList.toggle("is-selected", showPrimary);
-			renewableToggleLabel.classList.toggle("is-selected", !showPrimary);
-			overviewSlider.setAttribute("aria-controls",
-				showPrimary ? "energy-primary-overview" : "energy-renewable-overview");
 		}
 
 		updateOverviewSelection();
-		overviewSlider.addEventListener("change", updateOverviewSelection);
+		primaryToggle.addEventListener("change", updateOverviewSelection);
+		renewableToggle.addEventListener("change", updateOverviewSelection);
 
 		if (typeof Chart === "undefined") {
 			console.error("Chart.js did not load.");
