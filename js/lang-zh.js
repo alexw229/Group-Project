@@ -61,6 +61,8 @@ window.CF_LANGUAGES["zh-CN"] = {
 
 		// ---------- page titles ----------
 		"ClimaFlo | Explore Climate Data": "ClimaFlo | 探索气候数据",
+		"Flags": "国旗",
+		"Select a Flag to view it's country info.": "选择一面国旗以查看对应国家的信息。",
 		"ClimaFlo | About Us": "ClimaFlo | 关于我们",
 		"ClimaFlo | News": "ClimaFlo | 新闻",
 		"ClimaFlo | Visual Comparisons": "ClimaFlo | 可视化比较",
@@ -166,6 +168,7 @@ window.CF_LANGUAGES["zh-CN"] = {
 		"Role: Database Developer": "职责：数据库开发",
 		"Role: Documentation": "职责：文档编写",
 		"Partial Role: Backend Developer": "兼任：后端开发",
+		"Partial Role: Frontend Developer": "兼任：前端开发",
 		"Welcome!": "欢迎！",
 		"Our mission is to make global climate data clear, accessible, and meaningful for everyone.":
 			"我们的使命是让全球气候数据对每个人都清晰、易懂且有意义。",

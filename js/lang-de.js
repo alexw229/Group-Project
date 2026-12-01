@@ -66,6 +66,8 @@ window.CF_LANGUAGES.de = {
 
 		// ---------- page titles ----------
 		"ClimaFlo | Explore Climate Data": "ClimaFlo | Klimadaten entdecken",
+		"Flags": "Flaggen",
+		"Select a Flag to view it's country info.": "Wählen Sie eine Flagge aus, um die Länderinformationen anzusehen.",
 		"ClimaFlo | About Us": "ClimaFlo | Über uns",
 		"ClimaFlo | News": "ClimaFlo | Nachrichten",
 		"ClimaFlo | Visual Comparisons": "ClimaFlo | Visuelle Vergleiche",
@@ -175,6 +177,7 @@ window.CF_LANGUAGES.de = {
 		"Role: Database Developer": "Rolle: Datenbankentwicklung",
 		"Role: Documentation": "Rolle: Dokumentation",
 		"Partial Role: Backend Developer": "Nebenrolle: Backend-Entwicklung",
+		"Partial Role: Frontend Developer": "Nebenrolle: Frontend-Entwicklung",
 		"Welcome!": "Willkommen!",
 		"Our mission is to make global climate data clear, accessible, and meaningful for everyone.":
 			"Unser Ziel ist es, globale Klimadaten für alle klar, zugänglich und aussagekräftig zu machen.",

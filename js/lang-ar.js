@@ -62,6 +62,8 @@ window.CF_LANGUAGES.ar = {
 
 		// ---------- page titles ----------
 		"ClimaFlo | Explore Climate Data": "ClimaFlo | استكشف بيانات المناخ",
+		"Flags": "الأعلام",
+		"Select a Flag to view it's country info.": "اختر علماً لعرض معلومات الدولة.",
 		"ClimaFlo | About Us": "ClimaFlo | من نحن",
 		"ClimaFlo | News": "ClimaFlo | الأخبار",
 		"ClimaFlo | Visual Comparisons": "ClimaFlo | مقارنات مرئية",
@@ -171,6 +173,7 @@ window.CF_LANGUAGES.ar = {
 		"Role: Database Developer": "الدور: تطوير قواعد البيانات",
 		"Role: Documentation": "الدور: التوثيق",
 		"Partial Role: Backend Developer": "دور جزئي: تطوير الواجهة الخلفية",
+		"Partial Role: Frontend Developer": "دور جزئي: تطوير الواجهة الأمامية",
 		"Welcome!": "مرحباً بكم!",
 		"Our mission is to make global climate data clear, accessible, and meaningful for everyone.":
 			"مهمتنا أن نجعل بيانات المناخ العالمية واضحة وسهلة الوصول وذات معنى للجميع.",

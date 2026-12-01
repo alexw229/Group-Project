@@ -59,6 +59,8 @@ window.CF_LANGUAGES.hi = {
 
 		// ---------- page titles ----------
 		"ClimaFlo | Explore Climate Data": "ClimaFlo | जलवायु डेटा देखें",
+		"Flags": "झंडे",
+		"Select a Flag to view it's country info.": "देश की जानकारी देखने के लिए कोई झंडा चुनें।",
 		"ClimaFlo | About Us": "ClimaFlo | हमारे बारे में",
 		"ClimaFlo | News": "ClimaFlo | समाचार",
 		"ClimaFlo | Visual Comparisons": "ClimaFlo | दृश्य तुलना",
@@ -168,6 +170,7 @@ window.CF_LANGUAGES.hi = {
 		"Role: Database Developer": "भूमिका: डेटाबेस डेवलपर",
 		"Role: Documentation": "भूमिका: दस्तावेज़ीकरण",
 		"Partial Role: Backend Developer": "आंशिक भूमिका: बैकएंड डेवलपर",
+		"Partial Role: Frontend Developer": "आंशिक भूमिका: फ्रंटएंड डेवलपर",
 		"Welcome!": "स्वागत है!",
 		"Our mission is to make global climate data clear, accessible, and meaningful for everyone.":
 			"हमारा लक्ष्य वैश्विक जलवायु डेटा को सभी के लिए स्पष्ट, सुलभ और सार्थक बनाना है।",
