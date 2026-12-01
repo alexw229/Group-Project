@@ -35,17 +35,19 @@
 
         const items = Array.from(entries, article => {
             const picture = article.querySelector("img.cf-news-image");
+            const video = article.querySelector("video.cf-news-image");
             const titleLink = article.querySelector(".cf-entry-title");
             const title = titleLink?.textContent.trim();
             if (!title) return null;
             const articleUrl = externalUrl(titleLink.getAttribute("href"));
+            const imageSource = picture?.getAttribute("src") || video?.getAttribute("poster") || "";
             return {
                 id: article.id,
                 title,
                 tag: article.dataset.tag || "Climate news",
                 summary: article.querySelector(".cf-news-summary")?.textContent.trim() || "",
-                image: picture ? new URL(picture.getAttribute("src"), newsUrl).href : "",
-                alt: picture?.getAttribute("alt") || "Climate news illustration",
+                image: imageSource ? new URL(imageSource, newsUrl).href : "",
+                alt: picture?.getAttribute("alt") || (video ? "NASA visualization of Arctic sea ice" : "Climate news illustration"),
                 credit: article.querySelector(".cf-image-credit")?.textContent.trim() || "Illustrative image",
                 // Link straight to the publisher's article; fall back to the card on the News page.
                 url: articleUrl || `${newsUrl.pathname}#${encodeURIComponent(article.id)}`,
