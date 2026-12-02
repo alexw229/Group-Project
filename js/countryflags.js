@@ -9,7 +9,8 @@ async function gotoCountryPage(code) {
         window.location.href = `countryinfo.html?code=${encodeURIComponent(code)}`;
      }
      else {
-        alert(innertext);
+        // Alert boxes aren't part of the page, so translate the message here (js/a11y.js language setting).
+        alert(window.cfLanguage ? window.cfLanguage.translate(innertext) : innertext);
     }
 }
 
@@ -43,6 +44,8 @@ async function initializeCountryFlags() {
             nameLabel.className = "country-name";
             nameLabel.textContent = countryName;
             btn.setAttribute("aria-label", countryName);
+            // The HTML alt text has the English name; use the name in the chosen language instead.
+            img.alt = `Flag of ${countryName}`;
 
             img.replaceWith(btn);
             btn.appendChild(img);

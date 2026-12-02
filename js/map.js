@@ -243,7 +243,7 @@ function startMap() {
                     details.summary = formatCountrySummary(details.name, country, category);
                     path.setAttribute(
                         "aria-label",
-                        `${details.name}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`
+                        translate(`${details.name}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`)
                     );
                 }
                 if (selected.has(category)) {
@@ -300,10 +300,10 @@ function startMap() {
                 const climate = getClimateRecord(code, selectedYear);
                 const category = getMapImpactCategory(climate);
                 countrySummary = formatCountrySummary(countryName, { ...country, climate }, category);
-                path.setAttribute("aria-label", `${countryName}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`);
+                path.setAttribute("aria-label", translate(`${countryName}: ${selectedYear} CO₂ emission score ${climate?.score ?? "not available"}; map impact ${impactLabels[category] || "not available"}; open country information`));
             }).catch(() => {
                 countriesByPath.delete(path);
-                path.setAttribute("aria-label", `${countryName}: map impact not available; open country information`);
+                path.setAttribute("aria-label", translate(`${countryName}: map impact not available; open country information`));
             });
 
 			path.addEventListener("mouseenter", event => {

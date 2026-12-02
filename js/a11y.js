@@ -115,6 +115,13 @@
 					dataset.backgroundColor = dataset.cfColors.map((tag, index) =>
 						colourFor(tag) || currentColours[index]
 					);
+					// Bars with one outline colour per bar (temperature chart) get matching outlines.
+					if (Array.isArray(dataset.borderColor)) {
+						const currentBorders = dataset.borderColor;
+						dataset.borderColor = dataset.cfColors.map((tag, index) =>
+							colourFor(tag) || currentBorders[index]
+						);
+					}
 					changed = true;
 				}
 				const colour = colourFor(dataset.cfColor);
@@ -170,7 +177,9 @@
 			patterns: language.patterns || [],
 			locale: language.locale || "en-GB",
 			// What goes between translated sentences: a space, or nothing for Chinese.
-			sentenceSeparator: language.sentenceSeparator ?? " "
+			sentenceSeparator: language.sentenceSeparator ?? " ",
+			// What goes between items of a list such as "Bad, Not Good": "، " in Arabic, "、" in Chinese.
+			listSeparator: language.listSeparator ?? ", "
 		};
 	}
 
@@ -206,8 +215,17 @@
 	}
 
 	// A value filling a template gap, e.g. "Europe" in "Region: Europe" or "19.8/100" in a score.
+	// A list such as "Bad, Not Good" is translated item by item when every item is listed.
 	// Gaps are always shorter than the text around them, so this can't loop forever.
-	const translateGap = value => translateExact(value) ?? translateTemplate(value) ?? value;
+	function translateGap(value) {
+		const single = translateExact(value) ?? translateTemplate(value);
+		if (single != null) return single;
+		const items = value.split(", ");
+		const translated = items.length > 1 ? items.map(item => translateExact(item)) : [];
+		return translated.length && translated.every(item => item != null)
+			? translated.join(dictionary.listSeparator)
+			: value;
+	}
 
 	function translateTemplate(phrase) {
 		for (const { pattern, gaps, text } of dictionary.templates) {

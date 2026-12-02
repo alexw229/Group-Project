@@ -252,6 +252,7 @@ html:is([lang="ar"], [lang="hi"]):root body * {
 
 /* Text that was lined up on the left */
 html[dir="rtl"] .map-title,
+html[dir="rtl"] .cf-impact-filter-title,
 html[dir="rtl"] #ranking-table th,
 html[dir="rtl"] #ranking-table td:not([class*="rating-"]) {
     text-align: right;
@@ -281,6 +282,8 @@ html[dir="rtl"] #ranking-table thead th:last-child { border-radius: 12px 0 0; }
 
 /* The score range slider keeps low-to-high running left to right, like the numbers on it */
 html[dir="rtl"] .score-slider { direction: ltr; }
+/* Same for the home page map's year slider, so 1990 to 2024 runs the way the charts do */
+html[dir="rtl"] #map-year-slider { direction: ltr; }
 
 /* Country page: table divider and the arrows on drop-down headings */
 html[dir="rtl"] .climaflo-country-page .year-data-table tr > :nth-child(2) {
@@ -293,7 +296,7 @@ html[dir="rtl"] .climaflo-country-page .year-data-disclosure > summary::after {
     margin-right: 12px;
 }
 
-/* ---------- setting: colour palette (Rankings rating colours) ---------- */
+/* ---------- setting: colour palette (Rankings ratings, country page temperature values) ---------- */
 /* The rating word is also written in each cell, so colour is never the only cue. */
 
 html[data-palette="redgreen"] #ranking-table tbody td.rating-good { background: #8fbfe0; }
@@ -303,3 +306,13 @@ html[data-palette="redgreen"] #ranking-table tbody td.rating-poor { background: 
 html[data-palette="blueyellow"] #ranking-table tbody td.rating-good { background: #7fc8b8; }
 html[data-palette="blueyellow"] #ranking-table tbody td.rating-fair { background: #f2c9d9; }
 html[data-palette="blueyellow"] #ranking-table tbody td.rating-poor { background: #e07a5f; }
+
+/* Country page temperature overview: warmer (+) and cooler (−) values use the same colours as
+   the temperature chart's bars (window.cfColors() bar / line in js/a11y.js). Where the chart
+   colour is too pale for text, a darker shade of it is used so the number stays readable
+   (at least 5:1 contrast). The + or − sign is always shown, so colour is never the only cue. */
+html[data-palette="redgreen"] .climaflo-country-page .country-overview-value.is-positive { color: #0072B2; }
+html[data-palette="redgreen"] .climaflo-country-page .country-overview-value.is-negative { color: #9A5B00; }
+
+html[data-palette="blueyellow"] .climaflo-country-page .country-overview-value.is-positive { color: #007C80; }
+html[data-palette="blueyellow"] .climaflo-country-page .country-overview-value.is-negative { color: #C0392B; }
