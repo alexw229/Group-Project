@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Rankings</title>
+	<link rel="stylesheet" href="../CSS/Rank.css">
+	<!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
+	<link rel="stylesheet" href="../CSS/a11y.css">
+	<script src="../js/lang-de.js"></script>
+	<script src="../js/lang-es.js"></script>
+	<script src="../js/lang-fr.js"></script>
+	<script src="../js/lang-ar.js"></script>
+	<script src="../js/lang-hi.js"></script>
+	<script src="../js/lang-zh.js"></script>
+	<script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
+</head>
+<body>
+    <header>
+        <a href="Mainpage.html" class="logo" aria-label="ClimaFlo home">
+            <img src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
+        </a>
+
+        <nav aria-label="Main navigation">
+            <a href="Mainpage.html">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+                    <p class="cf-dropdown-status" role="status">Loading countries…</p>
+                </div>
+            </details>
+            <a href="Rank.html" aria-current="page">Rankings</a>
+            <a href="VisualComparisions.html">Comparisons</a>
+            <a href="newspage.html">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+
+        <form role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input
+                type="search"
+                id="site-search"
+                name="q"
+                placeholder="Search countries..."
+                list="country-suggestions"
+                autocomplete="off"
+            >
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
+
+
+
+
+
+
+	<main id="RankingPage">
+		<section class="ranking-hero">
+    		<div>
+        		<p class="ranking-tag">
+            		COUNTRY RANKINGS
+       			</p>
+
+        		<h1>
+            		Rankings
+        		</h1>
+
+        		<p>
+            		Check countries' environmental efficiency rankings and compare performance using climate and emissions data.
+					<br> <b> WARNING:</b> some countries may not have data available for all years, so their rankings may be incomplete or unavailable.
+				</p>
+    		  </div>
+		  </section>
+		<section id="Ranking">
+			
+			<p id="ranking-message" role="status" aria-live="polite">Loading rankings…</p>
+			<div class="ranking-controls ranking-control-section">
+				<div class="ranking-year-control">
+					<label for="ranking-year">Year</label>
+					<select id="ranking-year"></select>
+				</div>
+				<details id="ranking-filter" class="ranking-menu">
+					<summary>Filter</summary>
+					<div class="ranking-menu-panel">
+						<fieldset id="region-filters" class="filter-group">
+							<legend>Region</legend>
+						</fieldset>
+						<fieldset id="rating-filters" class="filter-group">
+							<legend>Rating</legend>
+							<label><input type="checkbox" value="Good"> Good</label>
+							<label><input type="checkbox" value="Fair"> Fair</label>
+							<label><input type="checkbox" value="Poor"> Poor</label>
+						</fieldset>
+						<fieldset class="filter-group">
+							<legend>Score</legend>
+							<p id="score-range-label"></p>
+							<div id="score-slider" class="score-slider">
+								<input type="range" id="score-low" min="0" max="100" step="1" value="0" aria-label="Lowest score">
+								<input type="range" id="score-high" min="0" max="100" step="1" value="100" aria-label="Highest score">
+							</div>
+						</fieldset>
+						<button type="button" id="clear-filters">Clear filters</button>
+					</div>
+				</details>
+				<details id="ranking-sort" class="ranking-menu">
+					<summary>Sort by</summary>
+					<fieldset class="ranking-menu-panel">
+						<legend>Sort rankings by</legend>
+						<label><input type="checkbox" value="score-desc" checked> Score: high to low</label>
+						<label><input type="checkbox" value="score-asc"> Score: low to high</label>
+						<label><input type="checkbox" value="name-asc"> Country: A to Z</label>
+						<label><input type="checkbox" value="name-desc"> Country: Z to A</label>
+					</fieldset>
+				</details>
+			</div>
+			<div class="table-scroll">
+				<table id="ranking-table">
+					<caption>Country CO₂ emissions rankings</caption>
+					<thead>
+						<tr>
+							<th scope="col">Rank</th>
+							<th scope="col">Country</th>
+							<th scope="col">Score</th>
+							<th scope="col">Rating</th>
+						</tr>
+					</thead>
+					<tbody id="ranking-rows"></tbody>
+				</table>
+			</div>
+		</section>
+	</main>
+
+
+
+
+
+
+
+
+	<footer id="contact" class="cf-footer">
+        <div class="cf-footer-brand">
+            <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+            <span class="cf-footer-credit">© ClimaFlo · Group 8 · University project</span>
+        </div>
+
+    	<div class="cf-footer-links">
+        	<!-- Denver Hepburn – contact and newsletter popup link. -->
+        	<a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
+        	<a href="Aboutus.html">About us</a>
+        	<a href="newspage.html">News</a>
+    	</div>
+	</footer>
+
+	<script src="../js/climate-data.js"></script>
+	<script src="../js/data.js"></script>
+	<script src="../js/ranking.js"></script>
+	<script src="../js/search.js"></script>
+    <script src="../js/contact-popup.js" defer></script>
+</body>
+</html>

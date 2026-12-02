@@ -1,0 +1,318 @@
+/*
+ * Accessibility menu + the settings it controls (see js/a11y.js).
+ * Linked on every page after the page's own stylesheet.
+ */
+
+/* ---------- menu button in the header ---------- */
+
+.cf-a11y-menu {
+    position: relative;
+    flex: 0 0 auto;
+    font-family: inherit;
+}
+.cf-a11y-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    list-style: none;
+    border: 1px solid rgba(153, 180, 231, .55);
+    border-radius: 999px;
+    color: #e4ecff;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .15s ease, color .15s ease;
+}
+.cf-a11y-menu > summary::-webkit-details-marker { display: none; }
+.cf-a11y-menu > summary::after { content: " ▾"; }
+.cf-a11y-menu > summary:hover,
+.cf-a11y-menu[open] > summary {
+    color: #fff;
+    background: rgba(146, 182, 239, .18);
+}
+.cf-a11y-menu > summary:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 3px;
+}
+.cf-a11y-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    color: #14294c;
+    background: #92b6ef;
+    font-size: .75rem;
+    letter-spacing: 0;
+}
+
+/* ---------- dropdown panel (matches the Countries dropdown) ---------- */
+
+.cf-a11y-panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1100;
+    width: 290px;
+    max-width: calc(100vw - 30px);
+    padding: 14px 16px 12px;
+    border: 1px solid #becde8;
+    border-radius: 12px;
+    color: #1c365c;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(8, 31, 47, .28);
+    text-align: start; /* left in English, right in Arabic */
+}
+.cf-a11y-heading {
+    margin: 0 0 10px;
+    color: #14294c;
+    font-size: .9375rem;
+    font-weight: 700;
+}
+.cf-a11y-panel fieldset {
+    margin: 0 0 12px;
+    padding: 0;
+    border: 0;
+}
+.cf-a11y-panel legend {
+    margin-bottom: 6px;
+    padding: 0;
+    color: #697f9e;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+/* Radio groups look like segmented buttons; the real radio stays in place for keyboards. */
+.cf-a11y-panel fieldset:has(.cf-a11y-option) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.cf-a11y-panel fieldset:has(.cf-a11y-option) legend { width: 100%; }
+.cf-a11y-option { position: relative; }
+.cf-a11y-option input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+}
+.cf-a11y-option label {
+    display: inline-block;
+    padding: 6px 11px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    color: #1c365c;
+    background: #f5f8ff;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cf-a11y-option label:hover { background: #edf2ff; }
+.cf-a11y-option input:checked + label {
+    border-color: #294e9d;
+    color: #fff;
+    background: #294e9d;
+}
+.cf-a11y-option input:focus-visible + label {
+    outline: 3px solid #92b6ef;
+    outline-offset: 2px;
+}
+
+.cf-a11y-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #1c365c;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cf-a11y-toggle input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: 0;
+    accent-color: #294e9d;
+}
+.cf-a11y-toggle input:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 2px;
+}
+
+/* Language drop-down: same look as the option buttons, label styled like the group headings. */
+.cf-a11y-field { margin: 0 0 12px; }
+.cf-a11y-field label {
+    display: block;
+    margin-bottom: 6px;
+    color: #697f9e;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+.cf-a11y-field select {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    color: #1c365c;
+    background: #f5f8ff;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cf-a11y-field select:hover { background: #edf2ff; }
+.cf-a11y-field select:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 2px;
+}
+
+.cf-a11y-reset {
+    padding: 6px 12px;
+    border: 1px solid #becde8;
+    border-radius: 8px;
+    color: #294e9d;
+    background: #fff;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+.cf-a11y-reset:hover { background: #edf2ff; }
+.cf-a11y-reset:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 2px;
+}
+.cf-a11y-status {
+    min-height: 1.2em;
+    margin: 10px 0 0;
+    color: #3a5577;
+    font-size: .75rem;
+}
+
+/* Narrow screens: icon only, the label is kept for screen readers via aria-label. */
+@media (max-width: 680px) {
+    .cf-a11y-summary-text { display: none; }
+    .cf-a11y-menu > summary { padding: 6px 9px; }
+}
+
+/* ---------- setting: text size ---------- */
+/* Page font sizes are in rem, so changing the root size scales all text. */
+
+html[data-text-size="large"] { font-size: 112.5%; }
+html[data-text-size="larger"] { font-size: 125%; }
+
+/* ---------- setting: easier-to-read font and spacing ---------- */
+/* Atkinson Hyperlegible was designed by the Braille Institute for low-vision readers. */
+
+html[data-font="readable"] body,
+html[data-font="readable"] body * {
+    font-family: "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif !important;
+}
+html[data-font="readable"] body p,
+html[data-font="readable"] body li,
+html[data-font="readable"] body dd,
+html[data-font="readable"] body td {
+    letter-spacing: .03em !important;
+    word-spacing: .12em !important;
+    line-height: 1.6 !important;
+}
+
+/* ---------- setting: language ---------- */
+/* German words are often much longer, so let long ones break with a hyphen instead of
+   spilling out of cards and table cells. The browser hyphenates using <html lang="de">. */
+
+html[lang="de"] main {
+    hyphens: auto;
+    overflow-wrap: break-word;
+}
+/* Home page news panel: the German heading is too wide to share a line with "Alle anzeigen". */
+html[lang="de"] .cf-news-heading { flex-wrap: wrap; }
+
+/* Chinese can break a line between any two characters, which stacked the search button's
+   "搜索" one character per line. Keep the button's word on one line in every language. */
+form[role="search"] button { white-space: nowrap; }
+
+/* ---------- right-to-left languages (Arabic) ---------- */
+/* With <html dir="rtl"> the browser flips flex and grid layouts and table columns by itself.
+   These rules flip the things the page stylesheets pin to the left or right. */
+
+/* Arabic letters join up, and Hindi (Devanagari) letters hang from one line along the top;
+   letter-spacing pulls them apart, so it's switched off for both.
+   (:root makes this outrank the readable-font spacing rule above.) */
+html:is([lang="ar"], [lang="hi"]):root body,
+html:is([lang="ar"], [lang="hi"]):root body * {
+    letter-spacing: normal !important;
+}
+
+/* Text that was lined up on the left */
+html[dir="rtl"] .map-title,
+html[dir="rtl"] .cf-impact-filter-title,
+html[dir="rtl"] #ranking-table th,
+html[dir="rtl"] #ranking-table td:not([class*="rating-"]) {
+    text-align: right;
+}
+
+/* Pop-ups and labels anchored to one side */
+@media (min-width: 681px) {
+    html[dir="rtl"] .cf-dropdown { left: auto; right: -12px; }
+}
+html[dir="rtl"] #search-message { right: auto; left: 0; }
+html[dir="rtl"] .cf-image-credit { left: auto; right: 7px; }
+html[dir="rtl"] .ranking-menu-panel { left: auto; right: 0; }
+html[dir="rtl"] .cf-a11y-panel { left: 0; right: auto; }
+/* (The carousel's ‹ › arrows need nothing: browsers mirror those characters in Arabic text.) */
+
+/* Label + box pairs joined into one rounded shape: swap which side is rounded */
+html[dir="rtl"] .ranking-year-control label,
+html[dir="rtl"] .comparison-country-controls label { border-radius: 0 8px 8px 0; }
+html[dir="rtl"] .ranking-year-control select { border-radius: 8px 0 0 8px; }
+html[dir="rtl"] .comparison-country-controls input {
+    border-left: 1px solid #becde8;
+    border-right: 0;
+    border-radius: 8px 0 0 8px;
+}
+html[dir="rtl"] #ranking-table thead th:first-child { border-radius: 0 12px 0 0; }
+html[dir="rtl"] #ranking-table thead th:last-child { border-radius: 12px 0 0; }
+
+/* The score range slider keeps low-to-high running left to right, like the numbers on it */
+html[dir="rtl"] .score-slider { direction: ltr; }
+/* Same for the home page map's year slider, so 1990 to 2024 runs the way the charts do */
+html[dir="rtl"] #map-year-slider { direction: ltr; }
+
+/* Country page: table divider and the arrows on drop-down headings */
+html[dir="rtl"] .climaflo-country-page .year-data-table tr > :nth-child(2) {
+    border-left: 0;
+    border-right: 1px solid var(--cf-soft-border);
+}
+html[dir="rtl"] .climaflo-country-page .country-overview-card > summary::after,
+html[dir="rtl"] .climaflo-country-page .year-data-disclosure > summary::after {
+    margin-left: 0;
+    margin-right: 12px;
+}
+
+/* ---------- setting: colour palette (Rankings ratings, country page temperature values) ---------- */
+/* The rating word is also written in each cell, so colour is never the only cue. */
+
+html[data-palette="redgreen"] #ranking-table tbody td.rating-good { background: #8fbfe0; }
+html[data-palette="redgreen"] #ranking-table tbody td.rating-fair { background: #faea8c; }
+html[data-palette="redgreen"] #ranking-table tbody td.rating-poor { background: #d9822b; }
+
+html[data-palette="blueyellow"] #ranking-table tbody td.rating-good { background: #7fc8b8; }
+html[data-palette="blueyellow"] #ranking-table tbody td.rating-fair { background: #f2c9d9; }
+html[data-palette="blueyellow"] #ranking-table tbody td.rating-poor { background: #e07a5f; }
+
+/* Country page temperature overview: warmer (+) and cooler (−) values use the same colours as
+   the temperature chart's bars (window.cfColors() bar / line in js/a11y.js). Where the chart
+   colour is too pale for text, a darker shade of it is used so the number stays readable
+   (at least 5:1 contrast). The + or − sign is always shown, so colour is never the only cue. */
+html[data-palette="redgreen"] .climaflo-country-page .country-overview-value.is-positive { color: #0072B2; }
+html[data-palette="redgreen"] .climaflo-country-page .country-overview-value.is-negative { color: #9A5B00; }
+
+html[data-palette="blueyellow"] .climaflo-country-page .country-overview-value.is-positive { color: #007C80; }
+html[data-palette="blueyellow"] .climaflo-country-page .country-overview-value.is-negative { color: #C0392B; }

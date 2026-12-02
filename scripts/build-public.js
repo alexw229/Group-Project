@@ -1,8 +1,12 @@
 // Copies the website's files into public/ for Vercel.
-// Vercel serves static files only from public/ (it ignores express.static in server.js),
-// so this runs as the build step there (`npm run build`). The folders keep their names,
-// so /HTML/Mainpage.html and the pages' ../CSS, ../js links work the same as locally.
-// public/ is a build output and is not committed (see .gitignore).
+// Vercel serves static files only from public/ (it ignores express.static in server.js).
+// The folders keep their names, so /HTML/Mainpage.html and the pages' ../CSS, ../js links
+// work the same as locally.
+//
+// public/ IS committed: Vercel decides which static files to serve from the repo before the
+// build runs, so a public/ made only during the build is never served. After changing
+// anything in HTML, CSS, js, assets or images, run `npm run build` and commit public/ too.
+// (Vercel also runs this as its build step, which keeps the served files up to date.)
 const fs = require('node:fs');
 const path = require('node:path');
 

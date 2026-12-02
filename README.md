@@ -293,7 +293,8 @@ That's the email rate limit. Leave at least 60 seconds between successful reques
 
 ClimaFlo is also deployed on Vercel. You don't need any of this to run it locally.
 
-- **Pages:** Vercel only serves static files from a `public/` folder and ignores `express.static`. Vercel runs `npm run build` (`scripts/build-public.js`), which copies `HTML`, `CSS`, `js`, `assets` and `images` into `public/`. Keep editing the normal folders. `public/` is generated and isn't committed.
+- **Pages:** Vercel only serves static files from a `public/` folder and ignores `express.static`. `npm run build` (`scripts/build-public.js`) copies `HTML`, `CSS`, `js`, `assets` and `images` into `public/`. Keep editing the normal folders, but **after any change to them, run `npm run build` and commit `public/` as well**. Vercel picks its static files from the repo before the build runs, so changes that aren't in the committed `public/` won't appear on the live site.
+- **Who pushes:** the Vercel project is on the free Hobby plan, which blocks deployments of commits from people who aren't on the Vercel account while the GitHub repo is private. Either Alex makes the final push to `main`, or the repo is public.
 - **Newsletter:** Vercel imports `server.js` and serves the app it exports. `npm start` still works locally the same as before.
 - **Email settings:** there's no `.env` on Vercel. Add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS` and `SMTP_FROM` in the Vercel project under **Settings > Environment Variables**, then redeploy. Without them the PDF download still works, but email shows as unavailable.
 - **Login page:** if a teammate gets a Vercel login page, that's Deployment Protection in the Vercel project settings, not a bug.

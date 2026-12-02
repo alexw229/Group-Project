@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Country Info</title>
+	<link rel="stylesheet" href="../CSS/countryinfo.css">
+	<!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
+	<link rel="stylesheet" href="../CSS/a11y.css">
+	<script src="../js/lang-de.js"></script>
+	<script src="../js/lang-es.js"></script>
+	<script src="../js/lang-fr.js"></script>
+	<script src="../js/lang-ar.js"></script>
+	<script src="../js/lang-hi.js"></script>
+	<script src="../js/lang-zh.js"></script>
+	<script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
+</head>
+<body class="climaflo-home climaflo-country-page">
+
+
+	<header class="cf-header">
+		<a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+			<img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
+		</a>
+		<nav class="cf-nav" aria-label="Main navigation">
+			<a href="Mainpage.html">Home</a>
+			<details class="cf-country-menu">
+				<summary>Countries</summary>
+				<div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+					<p class="cf-dropdown-status" role="status">Loading countries...</p>
+				</div>
+			</details>
+			<a href="Rank.html">Rankings</a>
+			<a href="VisualComparisions.html">Comparisons</a>
+			<a href="newspage.html">News</a>
+			<a href="Aboutus.html">About us</a>
+		</nav>
+		<form class="cf-search" role="search" action="#" method="get">
+			<label class="cf-visually-hidden" for="site-search">Search for a country</label>
+			<input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
+			<datalist id="country-suggestions"></datalist>
+			<button type="submit">Search</button>
+			<p id="search-message" role="status" aria-live="polite"></p>
+		</form>
+	</header>
+
+
+
+
+
+
+	<main id="CountryInfoPage">
+		<div class="country-heading" hidden>
+			<h1 id="country-name">Country Info</h1>
+		</div>
+		<section id="CountryInfo">
+			<aside class="country-summary">
+				<div class="country-map-card">
+					<div id="country-map-placeholder">
+						<img id="country-flag" hidden alt="">
+					</div>
+				</div>
+				<section class="key-points-card" aria-labelledby="country-details-heading">
+					<h1 class="key-points-heading" id="country-details-heading">Country details</h1>
+					<dl>
+						<div>
+							<dt>Capital</dt>
+							<dd id="country-capital">Not available</dd>
+						</div>
+						<div>
+							<dt>Region</dt>
+							<dd id="country-region">Not available</dd>
+						</div>
+						<div>
+							<dt>Population</dt>
+							<dd id="country-population">Not available</dd>
+						</div>
+					</dl>
+				</section>
+			</aside>
+
+			<div class="country-topic-grid">
+				<section class="country-topic-card climate-card" aria-labelledby="climate-title">
+					<h2 id="climate-title">Emissions</h2>
+					<div class="emissions-disclosures">
+					<details class="year-data-disclosure" id="emissions-year-disclosure" name="emissions-disclosure">
+						<summary>View emissions by year</summary>
+						<div class="emissions-year-control">
+							<label for="emissions-year-select">Year</label>
+							<select id="emissions-year-select" aria-label="Select emissions data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="emissions-year">Select a year to view emissions data.</p>
+						</div>
+					</details>
+					<details class="country-overview-card" name="emissions-disclosure">
+						<summary class="country-chart-heading" id="emissions-overview-title">Emissions Overview</summary>
+						<div class="country-overview-body">
+							<h4 class="country-overview-series-title" id="emissions-overview-metric" hidden></h4>
+							<div class="emissions-overview-top">
+							<fieldset class="emissions-overview-controls" id="emissions-overview-controls">
+								<legend class="cf-visually-hidden">Choose one emissions overview</legend>
+								<div class="emissions-overview-controls-heading" aria-hidden="true">Choose one emissions overview</div>
+								<div class="emissions-overview-options">
+									<label><input type="checkbox" value="co2Total" aria-controls="emissions-overview-data"> Total CO2 <span id="emissions-total-status"></span></label>
+									<label><input type="checkbox" value="landUseCo2" aria-controls="emissions-overview-data"> Land-use CO2 <span id="emissions-land-use-status"></span></label>
+									<label><input type="checkbox" value="co2PerCapita" aria-controls="emissions-overview-data"> CO2 per person <span id="emissions-per-capita-status"></span></label>
+								</div>
+							</fieldset>
+							<div class="country-overview-latest" id="emissions-overview-latest" hidden>
+								<p id="emissions-overview-latest-label"></p>
+								<strong class="country-overview-value" id="emissions-overview-latest-value"></strong>
+							</div>
+							</div>
+							<p class="country-overview-unavailable" id="emissions-overview-message" role="status" hidden></p>
+							<section class="country-overview-series" id="emissions-overview-data" hidden aria-labelledby="emissions-overview-metric">
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span id="emissions-overview-highest-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-highest-value"></strong>
+										<small id="emissions-overview-highest-year"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="emissions-overview-lowest-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-lowest-value"></strong>
+										<small id="emissions-overview-lowest-year"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="emissions-overview-average-label"></span>
+										<strong class="country-overview-value" id="emissions-overview-average-value"></strong>
+										<small id="emissions-overview-average-period"></small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="emissions-overview-history-period"></strong>
+										<small id="emissions-overview-history-count"></small>
+									</div>
+								</div>
+							</section>
+						</div>
+					</details>
+					</div>
+					<table class="year-data-table" id="emissions-summary" aria-label="Emissions data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Total CO2</th>
+								<td id="emissions-total">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">Land-use CO2</th>
+								<td id="emissions-land-use">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">CO2 per person</th>
+								<td id="emissions-per-capita">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="total-co2-history-title">
+						<h3 class="country-chart-heading" id="total-co2-history-title">Total CO2 history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing total CO2 emissions annually in million tonnes.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryTotalCO2Chart" aria-label="Line chart showing total CO2 emissions by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+					<section class="country-chart-card" aria-labelledby="land-use-co2-history-title">
+						<h3 class="country-chart-heading" id="land-use-co2-history-title">Land-use CO2 history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing annual CO2 emissions from land use in million tonnes.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryLandUseCO2Chart" aria-label="Line chart showing land-use CO2 emissions by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+					<section class="country-chart-card" aria-labelledby="co2-per-person-history-title">
+						<h3 class="country-chart-heading" id="co2-per-person-history-title">CO2 per person history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing tonnes of CO2 emitted per person annually.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryCO2Chart" aria-label="Line chart showing CO2 emissions per person by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section class="country-topic-card energy-card" aria-labelledby="energy-title">
+					<h2 id="energy-title">Energy</h2>
+					<div class="energy-disclosures">
+					<details class="year-data-disclosure" id="energy-year-disclosure" name="energy-disclosure">
+						<summary>View energy by year</summary>
+						<div class="energy-year-control">
+							<label for="energy-year-select">Year</label>
+							<select id="energy-year-select" aria-label="Select energy data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="energy-year">Select a year to view energy data.</p>
+						</div>
+					</details>
+					<details class="country-overview-card" name="energy-disclosure">
+						<summary class="country-chart-heading" id="energy-overview-title">Energy Overview</summary>
+						<div class="country-overview-body">
+							<h4 class="country-overview-series-title" id="energy-primary-heading">Primary energy</h4>
+							<h4 class="country-overview-series-title" id="energy-renewable-heading" hidden>Renewable share</h4>
+							<div class="energy-overview-top">
+							<div class="energy-overview-controls" id="energy-overview-controls">
+								<fieldset class="energy-overview-switch">
+									<legend class="cf-visually-hidden">Choose which energy information to display.</legend>
+									<label>
+										<input type="radio" name="energy-overview" id="energy-primary-toggle" aria-controls="energy-primary-heading energy-primary-latest energy-primary-overview" checked>
+										<span class="energy-overview-switch-label">
+											Primary energy <small id="energy-primary-toggle-status"></small>
+										</span>
+									</label>
+									<label>
+										<input type="radio" name="energy-overview" id="energy-renewable-toggle" aria-controls="energy-renewable-heading energy-renewable-latest energy-renewable-overview">
+										<span class="energy-overview-switch-label">
+											Renewable share <small id="energy-renewable-toggle-status"></small>
+										</span>
+									</label>
+								</fieldset>
+								<p class="country-overview-baseline">Choose which energy information to display.</p>
+							</div>
+							<div class="country-overview-latest" id="energy-primary-latest">
+								<p>Latest primary energy (<span id="energy-primary-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="energy-primary-latest-value">Not available</strong>
+							</div>
+							<div class="country-overview-latest" id="energy-renewable-latest" hidden>
+								<p>Latest renewable share (<span id="energy-renewable-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="energy-renewable-latest-value">Not available</strong>
+							</div>
+							</div>
+							<p class="country-overview-unavailable" id="energy-overview-unavailable" role="status" hidden>
+								Energy overview is unavailable for this country.
+							</p>
+							<section class="country-overview-series" id="energy-primary-overview" aria-labelledby="energy-primary-heading">
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span>Highest primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-highest-value">Not available</strong>
+										<small id="energy-primary-highest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Lowest primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-lowest-value">Not available</strong>
+										<small id="energy-primary-lowest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="energy-primary-average-label">10-year average primary energy</span>
+										<strong class="country-overview-value" id="energy-primary-average-value">Not available</strong>
+										<small id="energy-primary-average-period">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="energy-primary-history-period">Not available</strong>
+										<small id="energy-primary-history-count">Not available</small>
+									</div>
+								</div>
+							</section>
+							<section class="country-overview-series" id="energy-renewable-overview" aria-labelledby="energy-renewable-heading" hidden>
+								<div class="country-overview-grid">
+									<div class="country-overview-stat">
+										<span>Highest renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-highest-value">Not available</strong>
+										<small id="energy-renewable-highest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Lowest renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-lowest-value">Not available</strong>
+										<small id="energy-renewable-lowest-year">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span id="energy-renewable-average-label">10-year average renewable share</span>
+										<strong class="country-overview-value" id="energy-renewable-average-value">Not available</strong>
+										<small id="energy-renewable-average-period">Not available</small>
+									</div>
+									<div class="country-overview-stat">
+										<span>Historical data</span>
+										<strong class="country-overview-history-period" id="energy-renewable-history-period">Not available</strong>
+										<small id="energy-renewable-history-count">Not available</small>
+									</div>
+								</div>
+							</section>
+						</div>
+					</details>
+					</div>
+					<table class="year-data-table" id="energy-summary" aria-label="Energy data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Primary energy</th>
+								<td id="primary-energy">Not available</td>
+							</tr>
+							<tr>
+								<th scope="row">Renewable share</th>
+								<td id="renewable-share">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="primary-energy-history-title">
+						<h3 class="country-chart-heading" id="primary-energy-history-title">Primary energy history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Line graph showing primary energy consumption annually in TWh.</p>
+							<div class="country-chart-wrap energy-chart-wrap">
+								<canvas id="CountryPrimaryEnergyChart" aria-label="Line chart showing primary energy consumption by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+					<section class="country-chart-card" aria-labelledby="energy-renewable-history-title">
+						<h3 class="country-chart-heading" id="energy-renewable-history-title">Primary energy consumption &amp; renewable share</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Primary energy in TWh compared with renewable share percentage.</p>
+							<div class="country-chart-wrap energy-chart-wrap">
+								<canvas id="CountryRenewableEnergyChart" aria-label="Mixed chart showing primary energy consumption and renewable share by year" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+				</section>
+
+				<section class="country-topic-card temperature-card" aria-labelledby="temperature-title">
+					<h2 id="temperature-title">Temperature</h2>
+					<div class="temperature-disclosures">
+					<details class="year-data-disclosure" id="temperature-year-disclosure" name="temperature-disclosure">
+						<summary>View temperature by year</summary>
+						<div class="temperature-year-control">
+							<label for="temperature-year-select">Year</label>
+							<select id="temperature-year-select" aria-label="Select temperature data year">
+								<option value="" selected>No data available</option>
+							</select>
+							<p class="topic-year" id="temperature-year">Select a year to view temperature data.</p>
+						</div>
+					</details>
+					<details class="country-overview-card" name="temperature-disclosure">
+						<summary class="country-chart-heading" id="temperature-overview-title">Temperature Overview</summary>
+						<div class="country-overview-body">
+							<p class="country-overview-unavailable" id="temperature-overview-unavailable" role="status" hidden>
+								Temperature overview is unavailable for this country.
+							</p>
+							<div class="country-overview-latest" id="temperature-overview-latest">
+								<p>Latest temperature anomaly (<span id="temperature-latest-year">Not available</span>)</p>
+								<strong class="country-overview-value" id="temperature-latest-value">Not available</strong>
+								<p id="temperature-latest-context"></p>
+							</div>
+							<div class="country-overview-grid" id="temperature-overview-grid">
+								<div class="country-overview-stat">
+									<span>Highest anomaly</span>
+									<strong class="country-overview-value" id="temperature-highest-value">Not available</strong>
+									<small id="temperature-highest-year">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span>Lowest anomaly</span>
+									<strong class="country-overview-value" id="temperature-lowest-value">Not available</strong>
+									<small id="temperature-lowest-year">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span id="temperature-average-label">10-year average anomaly</span>
+									<strong class="country-overview-value" id="temperature-average-value">Not available</strong>
+									<small id="temperature-average-period">Not available</small>
+								</div>
+								<div class="country-overview-stat">
+									<span>Historical data</span>
+									<strong class="country-overview-history-period" id="temperature-history-period">Not available</strong>
+									<small id="temperature-history-count">Not available</small>
+								</div>
+							</div>
+						</div>
+					</details>
+					</div>
+					<table class="year-data-table" id="temperature-summary" aria-label="Temperature data for selected year" hidden>
+						<thead>
+							<tr>
+								<th scope="col">Measured data</th>
+								<th scope="col">Values</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<th scope="row">Temperature anomaly</th>
+								<td id="temperature-anomaly">Not available</td>
+							</tr>
+						</tbody>
+					</table>
+					<section class="country-chart-card" aria-labelledby="temperature-history-title">
+						<h3 class="country-chart-heading" id="temperature-history-title">Temperature anomaly history</h3>
+						<div class="country-chart-body">
+							<p class="topic-description">Bar chart showing annual temperature anomaly in °C.</p>
+							<div class="country-chart-wrap">
+								<canvas id="CountryTemperatureChart" aria-label="Bar chart showing temperature anomaly by year in degrees Celsius" role="img"></canvas>
+							</div>
+						</div>
+					</section>
+				</section>
+			</div>
+		</section>
+	</main>
+
+
+
+
+
+
+
+
+	<footer id="contact" class="cf-footer">
+		<div class="cf-footer-brand">
+			<img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+			<span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+		</div>
+		<div class="cf-footer-links">
+			<!-- Denver Hepburn – contact and newsletter popup link. -->
+			<a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
+			<a href="Aboutus.html">About us</a>
+			<a href="newspage.html">News</a>
+		</div>
+	</footer>
+	<script src="../js/climate-data.js"></script>
+	<script src="../js/data.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+	<script src="../js/countryinfo.js"></script>
+	<script src="../js/country-co2-chart.js"></script>
+	<script src="../js/country-energy-chart.js"></script>
+	<script src="../js/country-temperature-chart.js"></script>
+	<script src="../js/search.js"></script>
+    <script src="../js/contact-popup.js" defer></script>
+</body>
+</html>

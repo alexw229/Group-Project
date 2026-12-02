@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d42">
+    <title>ClimaFlo | Explore Climate Data</title>
+    <link rel="stylesheet" href="../CSS/Mainpage.css">
+    <!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
+    <link rel="stylesheet" href="../CSS/a11y.css">
+    <script src="../js/lang-de.js"></script>
+    <script src="../js/lang-es.js"></script>
+    <script src="../js/lang-fr.js"></script>
+    <script src="../js/lang-ar.js"></script>
+    <script src="../js/lang-hi.js"></script>
+    <script src="../js/lang-zh.js"></script>
+    <script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
+    <link rel="stylesheet" href="../CSS/countryflags.css">
+</head>
+
+<body class="climaflo-home">
+    <!-- Denver Hepburn – homepage navigation and logo contribution. HOME 01: Full-width navigation, with the existing country search retained. -->
+    <header class="cf-header">
+        <!-- Transparent ClimaFlo logo. -->
+        <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+            <img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120"
+                height="78">
+        </a>
+
+        <!-- Denver Hepburn – original navigation and country dropdown contribution; shared header. -->
+        <nav class="cf-nav" aria-label="Main navigation">
+            <a href="Mainpage.html" aria-current="page">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <!-- Populated by the existing js/search.js from map + climate data. -->
+                <div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+                    <p class="cf-dropdown-status" role="status">Loading countries…</p>
+                </div>
+            </details>
+            <a href="Rank.html">Rankings</a>
+            <a href="VisualComparisions.html">Comparisons</a>
+            <a href="newspage.html">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+
+        <!-- Denver Hepburn – country search layout contribution; shared search form. -->
+        <form class="cf-search" role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions"
+                autocomplete="off">
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
+
+    <main id="MainPage" class="cf-main">
+        <div class="cf-flag-container">
+            <section class="cf-flag-intro" aria-labelledby="cf-flag-title">
+                <h1 id="cf-flag-title">Flags</h1>
+                <p class="cf-flag-intro-text">Select a Flag to view it's country info.</p>
+            </section>
+            <div class="cf-flag-grid" id="flag-grid">
+                <img class="Cimg" src="../assets/flags/ad.svg" data-country-code="ad" alt="Flag of Andorra">
+                <img class="Cimg" src="../assets/flags/ae.svg" data-country-code="ae" alt="Flag of United Arab Emirates">
+                <img class="Cimg" src="../assets/flags/af.svg" data-country-code="af" alt="Flag of Afghanistan">
+                <img class="Cimg" src="../assets/flags/ag.svg" data-country-code="ag" alt="Flag of Antigua and Barbuda">
+                <img class="Cimg" src="../assets/flags/ai.svg" data-country-code="ai" alt="Flag of Anguilla">
+                <img class="Cimg" src="../assets/flags/al.svg" data-country-code="al" alt="Flag of Albania">
+                <img class="Cimg" src="../assets/flags/am.svg" data-country-code="am" alt="Flag of Armenia">
+                <img class="Cimg" src="../assets/flags/ao.svg" data-country-code="ao" alt="Flag of Angola">
+                <img class="Cimg" src="../assets/flags/aq.svg" data-country-code="aq" alt="Flag of Antarctica">
+                <img class="Cimg" src="../assets/flags/ar.svg" data-country-code="ar" alt="Flag of Argentina">
+                <img class="Cimg" src="../assets/flags/as.svg" data-country-code="as" alt="Flag of American Samoa">
+                <img class="Cimg" src="../assets/flags/at.svg" data-country-code="at" alt="Flag of Austria">
+                <img class="Cimg" src="../assets/flags/au.svg" data-country-code="au" alt="Flag of Australia">
+                <img class="Cimg" src="../assets/flags/aw.svg" data-country-code="aw" alt="Flag of Aruba">
+                <img class="Cimg" src="../assets/flags/ax.svg" data-country-code="ax" alt="Flag of Aland Islands">
+                <img class="Cimg" src="../assets/flags/az.svg" data-country-code="az" alt="Flag of Azerbaijan">
+                <img class="Cimg" src="../assets/flags/ba.svg" data-country-code="ba" alt="Flag of Bosnia and Herzegovina">
+                <img class="Cimg" src="../assets/flags/bb.svg" data-country-code="bb" alt="Flag of Barbados">
+                <img class="Cimg" src="../assets/flags/bd.svg" data-country-code="bd" alt="Flag of Bangladesh">
+                <img class="Cimg" src="../assets/flags/be.svg" data-country-code="be" alt="Flag of Belgium">
+                <img class="Cimg" src="../assets/flags/bf.svg" data-country-code="bf" alt="Flag of Burkina Faso">
+                <img class="Cimg" src="../assets/flags/bg.svg" data-country-code="bg" alt="Flag of Bulgaria">
+                <img class="Cimg" src="../assets/flags/bh.svg" data-country-code="bh" alt="Flag of Bahrain">
+                <img class="Cimg" src="../assets/flags/bi.svg" data-country-code="bi" alt="Flag of Burundi">
+                <img class="Cimg" src="../assets/flags/bj.svg" data-country-code="bj" alt="Flag of Benin">
+                <img class="Cimg" src="../assets/flags/bl.svg" data-country-code="bl" alt="Flag of Saint Barthelemy">
+                <img class="Cimg" src="../assets/flags/bm.svg" data-country-code="bm" alt="Flag of Bermuda">
+                <img class="Cimg" src="../assets/flags/bn.svg" data-country-code="bn" alt="Flag of Brunei">
+                <img class="Cimg" src="../assets/flags/bo.svg" data-country-code="bo" alt="Flag of Bolivia">
+                <img class="Cimg" src="../assets/flags/bq.svg" data-country-code="bq" alt="Flag of Bonaire Sint Eustatius and Saba">
+                <img class="Cimg" src="../assets/flags/br.svg" data-country-code="br" alt="Flag of Brazil">
+                <img class="Cimg" src="../assets/flags/bs.svg" data-country-code="bs" alt="Flag of Bahamas">
+                <img class="Cimg" src="../assets/flags/bt.svg" data-country-code="bt" alt="Flag of Bhutan">
+                <img class="Cimg" src="../assets/flags/bv.svg" data-country-code="bv" alt="Flag of Bouvet Island">
+                <img class="Cimg" src="../assets/flags/bw.svg" data-country-code="bw" alt="Flag of Botswana">
+                <img class="Cimg" src="../assets/flags/by.svg" data-country-code="by" alt="Flag of Belarus">
+                <img class="Cimg" src="../assets/flags/bz.svg" data-country-code="bz" alt="Flag of Belize">
+                <img class="Cimg" src="../assets/flags/ca.svg" data-country-code="ca" alt="Flag of Canada">
+                <img class="Cimg" src="../assets/flags/cc.svg" data-country-code="cc" alt="Flag of Cocos (Keeling) Islands">
+                <img class="Cimg" src="../assets/flags/cd.svg" data-country-code="cd" alt="Flag of Democratic Republic of Congo">
+                <img class="Cimg" src="../assets/flags/cf.svg" data-country-code="cf" alt="Flag of Central African Republic">
+                <img class="Cimg" src="../assets/flags/cg.svg" data-country-code="cg" alt="Flag of Congo">
+                <img class="Cimg" src="../assets/flags/ch.svg" data-country-code="ch" alt="Flag of Switzerland">
+                <img class="Cimg" src="../assets/flags/ci.svg" data-country-code="ci" alt="Flag of Cote d'Ivoire">
+                <img class="Cimg" src="../assets/flags/ck.svg" data-country-code="ck" alt="Flag of Cook Islands">
+                <img class="Cimg" src="../assets/flags/cl.svg" data-country-code="cl" alt="Flag of Chile">
+                <img class="Cimg" src="../assets/flags/cm.svg" data-country-code="cm" alt="Flag of Cameroon">
+                <img class="Cimg" src="../assets/flags/cn.svg" data-country-code="cn" alt="Flag of China">
+                <img class="Cimg" src="../assets/flags/co.svg" data-country-code="co" alt="Flag of Colombia">
+                <img class="Cimg" src="../assets/flags/cr.svg" data-country-code="cr" alt="Flag of Costa Rica">
+                <img class="Cimg" src="../assets/flags/cu.svg" data-country-code="cu" alt="Flag of Cuba">
+                <img class="Cimg" src="../assets/flags/cv.svg" data-country-code="cv" alt="Flag of Cape Verde">
+                <img class="Cimg" src="../assets/flags/cw.svg" data-country-code="cw" alt="Flag of Curacao">
+                <img class="Cimg" src="../assets/flags/cx.svg" data-country-code="cx" alt="Flag of Christmas Island">
+                <img class="Cimg" src="../assets/flags/cy.svg" data-country-code="cy" alt="Flag of Cyprus">
+                <img class="Cimg" src="../assets/flags/cz.svg" data-country-code="cz" alt="Flag of Czechia">
+                <img class="Cimg" src="../assets/flags/de.svg" data-country-code="de" alt="Flag of Germany">
+                <img class="Cimg" src="../assets/flags/dj.svg" data-country-code="dj" alt="Flag of Djibouti">
+                <img class="Cimg" src="../assets/flags/dk.svg" data-country-code="dk" alt="Flag of Denmark">
+                <img class="Cimg" src="../assets/flags/dm.svg" data-country-code="dm" alt="Flag of Dominica">
+                <img class="Cimg" src="../assets/flags/do.svg" data-country-code="do" alt="Flag of Dominican Republic">
+                <img class="Cimg" src="../assets/flags/dz.svg" data-country-code="dz" alt="Flag of Algeria">
+                <img class="Cimg" src="../assets/flags/ec.svg" data-country-code="ec" alt="Flag of Ecuador">
+                <img class="Cimg" src="../assets/flags/ee.svg" data-country-code="ee" alt="Flag of Estonia">
+                <img class="Cimg" src="../assets/flags/eg.svg" data-country-code="eg" alt="Flag of Egypt">
+                <img class="Cimg" src="../assets/flags/eh.svg" data-country-code="eh" alt="Flag of Western Sahara">
+                <img class="Cimg" src="../assets/flags/er.svg" data-country-code="er" alt="Flag of Eritrea">
+                <img class="Cimg" src="../assets/flags/es.svg" data-country-code="es" alt="Flag of Spain">
+                <img class="Cimg" src="../assets/flags/et.svg" data-country-code="et" alt="Flag of Ethiopia">
+                <img class="Cimg" src="../assets/flags/fi.svg" data-country-code="fi" alt="Flag of Finland">
+                <img class="Cimg" src="../assets/flags/fj.svg" data-country-code="fj" alt="Flag of Fiji">
+                <img class="Cimg" src="../assets/flags/fk.svg" data-country-code="fk" alt="Flag of Falkland Islands">
+                <img class="Cimg" src="../assets/flags/fm.svg" data-country-code="fm" alt="Flag of Micronesia (country)">
+                <img class="Cimg" src="../assets/flags/fo.svg" data-country-code="fo" alt="Flag of Faroe Islands">
+                <img class="Cimg" src="../assets/flags/fr.svg" data-country-code="fr" alt="Flag of France">
+                <img class="Cimg" src="../assets/flags/ga.svg" data-country-code="ga" alt="Flag of Gabon">
+                <img class="Cimg" src="../assets/flags/gb.svg" data-country-code="gb" alt="Flag of United Kingdom">
+                <img class="Cimg" src="../assets/flags/gb-eng.svg" data-country-code="gb-eng" alt="Flag of England">
+                <img class="Cimg" src="../assets/flags/gb-nir.svg" data-country-code="gb-nir" alt="Flag of Northern Ireland">
+                <img class="Cimg" src="../assets/flags/gb-sct.svg" data-country-code="gb-sct" alt="Flag of Scotland">
+                <img class="Cimg" src="../assets/flags/gb-wls.svg" data-country-code="gb-wls" alt="Flag of Wales">
+                <img class="Cimg" src="../assets/flags/gd.svg" data-country-code="gd" alt="Flag of Grenada">
+                <img class="Cimg" src="../assets/flags/ge.svg" data-country-code="ge" alt="Flag of Georgia">
+                <img class="Cimg" src="../assets/flags/gf.svg" data-country-code="gf" alt="Flag of French Guiana">
+                <img class="Cimg" src="../assets/flags/gg.svg" data-country-code="gg" alt="Flag of Guernsey">
+                <img class="Cimg" src="../assets/flags/gh.svg" data-country-code="gh" alt="Flag of Ghana">
+                <img class="Cimg" src="../assets/flags/gi.svg" data-country-code="gi" alt="Flag of Gibraltar">
+                <img class="Cimg" src="../assets/flags/gl.svg" data-country-code="gl" alt="Flag of Greenland">
+                <img class="Cimg" src="../assets/flags/gm.svg" data-country-code="gm" alt="Flag of Gambia">
+                <img class="Cimg" src="../assets/flags/gn.svg" data-country-code="gn" alt="Flag of Guinea">
+                <img class="Cimg" src="../assets/flags/gp.svg" data-country-code="gp" alt="Flag of Guadeloupe">
+                <img class="Cimg" src="../assets/flags/gq.svg" data-country-code="gq" alt="Flag of Equatorial Guinea">
+                <img class="Cimg" src="../assets/flags/gr.svg" data-country-code="gr" alt="Flag of Greece">
+                <img class="Cimg" src="../assets/flags/gs.svg" data-country-code="gs" alt="Flag of South Georgia and the South Sandwich Islands">
+                <img class="Cimg" src="../assets/flags/gt.svg" data-country-code="gt" alt="Flag of Guatemala">
+                <img class="Cimg" src="../assets/flags/gu.svg" data-country-code="gu" alt="Flag of Guam">
+                <img class="Cimg" src="../assets/flags/gw.svg" data-country-code="gw" alt="Flag of Guinea-Bissau">
+                <img class="Cimg" src="../assets/flags/gy.svg" data-country-code="gy" alt="Flag of Guyana">
+                <img class="Cimg" src="../assets/flags/hk.svg" data-country-code="hk" alt="Flag of Hong Kong">
+                <img class="Cimg" src="../assets/flags/hm.svg" data-country-code="hm" alt="Flag of Heard Island and McDonald Islands">
+                <img class="Cimg" src="../assets/flags/hn.svg" data-country-code="hn" alt="Flag of Honduras">
+                <img class="Cimg" src="../assets/flags/hr.svg" data-country-code="hr" alt="Flag of Croatia">
+                <img class="Cimg" src="../assets/flags/ht.svg" data-country-code="ht" alt="Flag of Haiti">
+                <img class="Cimg" src="../assets/flags/hu.svg" data-country-code="hu" alt="Flag of Hungary">
+                <img class="Cimg" src="../assets/flags/id.svg" data-country-code="id" alt="Flag of Indonesia">
+                <img class="Cimg" src="../assets/flags/ie.svg" data-country-code="ie" alt="Flag of Ireland">
+                <img class="Cimg" src="../assets/flags/il.svg" data-country-code="il" alt="Flag of Israel">
+                <img class="Cimg" src="../assets/flags/im.svg" data-country-code="im" alt="Flag of Isle of Man">
+                <img class="Cimg" src="../assets/flags/in.svg" data-country-code="in" alt="Flag of India">
+                <img class="Cimg" src="../assets/flags/io.svg" data-country-code="io" alt="Flag of British Indian Ocean Territory">
+                <img class="Cimg" src="../assets/flags/iq.svg" data-country-code="iq" alt="Flag of Iraq">
+                <img class="Cimg" src="../assets/flags/ir.svg" data-country-code="ir" alt="Flag of Iran">
+                <img class="Cimg" src="../assets/flags/is.svg" data-country-code="is" alt="Flag of Iceland">
+                <img class="Cimg" src="../assets/flags/it.svg" data-country-code="it" alt="Flag of Italy">
+                <img class="Cimg" src="../assets/flags/je.svg" data-country-code="je" alt="Flag of Jersey">
+                <img class="Cimg" src="../assets/flags/jm.svg" data-country-code="jm" alt="Flag of Jamaica">
+                <img class="Cimg" src="../assets/flags/jo.svg" data-country-code="jo" alt="Flag of Jordan">
+                <img class="Cimg" src="../assets/flags/jp.svg" data-country-code="jp" alt="Flag of Japan">
+                <img class="Cimg" src="../assets/flags/ke.svg" data-country-code="ke" alt="Flag of Kenya">
+                <img class="Cimg" src="../assets/flags/kg.svg" data-country-code="kg" alt="Flag of Kyrgyzstan">
+                <img class="Cimg" src="../assets/flags/kh.svg" data-country-code="kh" alt="Flag of Cambodia">
+                <img class="Cimg" src="../assets/flags/ki.svg" data-country-code="ki" alt="Flag of Kiribati">
+                <img class="Cimg" src="../assets/flags/km.svg" data-country-code="km" alt="Flag of Comoros">
+                <img class="Cimg" src="../assets/flags/kn.svg" data-country-code="kn" alt="Flag of Saint Kitts and Nevis">
+                <img class="Cimg" src="../assets/flags/kp.svg" data-country-code="kp" alt="Flag of North Korea">
+                <img class="Cimg" src="../assets/flags/kr.svg" data-country-code="kr" alt="Flag of South Korea">
+                <img class="Cimg" src="../assets/flags/kw.svg" data-country-code="kw" alt="Flag of Kuwait">
+                <img class="Cimg" src="../assets/flags/ky.svg" data-country-code="ky" alt="Flag of Cayman Islands">
+                <img class="Cimg" src="../assets/flags/kz.svg" data-country-code="kz" alt="Flag of Kazakhstan">
+                <img class="Cimg" src="../assets/flags/la.svg" data-country-code="la" alt="Flag of Laos">
+                <img class="Cimg" src="../assets/flags/lb.svg" data-country-code="lb" alt="Flag of Lebanon">
+                <img class="Cimg" src="../assets/flags/lc.svg" data-country-code="lc" alt="Flag of Saint Lucia">
+                <img class="Cimg" src="../assets/flags/li.svg" data-country-code="li" alt="Flag of Liechtenstein">
+                <img class="Cimg" src="../assets/flags/lk.svg" data-country-code="lk" alt="Flag of Sri Lanka">
+                <img class="Cimg" src="../assets/flags/lr.svg" data-country-code="lr" alt="Flag of Liberia">
+                <img class="Cimg" src="../assets/flags/ls.svg" data-country-code="ls" alt="Flag of Lesotho">
+                <img class="Cimg" src="../assets/flags/lt.svg" data-country-code="lt" alt="Flag of Lithuania">
+                <img class="Cimg" src="../assets/flags/lu.svg" data-country-code="lu" alt="Flag of Luxembourg">
+                <img class="Cimg" src="../assets/flags/lv.svg" data-country-code="lv" alt="Flag of Latvia">
+                <img class="Cimg" src="../assets/flags/ly.svg" data-country-code="ly" alt="Flag of Libya">
+                <img class="Cimg" src="../assets/flags/ma.svg" data-country-code="ma" alt="Flag of Morocco">
+                <img class="Cimg" src="../assets/flags/mc.svg" data-country-code="mc" alt="Flag of Monaco">
+                <img class="Cimg" src="../assets/flags/md.svg" data-country-code="md" alt="Flag of Moldova">
+                <img class="Cimg" src="../assets/flags/me.svg" data-country-code="me" alt="Flag of Montenegro">
+                <img class="Cimg" src="../assets/flags/mf.svg" data-country-code="mf" alt="Flag of Saint Martin">
+                <img class="Cimg" src="../assets/flags/mg.svg" data-country-code="mg" alt="Flag of Madagascar">
+                <img class="Cimg" src="../assets/flags/mh.svg" data-country-code="mh" alt="Flag of Marshall Islands">
+                <img class="Cimg" src="../assets/flags/mk.svg" data-country-code="mk" alt="Flag of North Macedonia">
+                <img class="Cimg" src="../assets/flags/ml.svg" data-country-code="ml" alt="Flag of Mali">
+                <img class="Cimg" src="../assets/flags/mm.svg" data-country-code="mm" alt="Flag of Myanmar">
+                <img class="Cimg" src="../assets/flags/mn.svg" data-country-code="mn" alt="Flag of Mongolia">
+                <img class="Cimg" src="../assets/flags/mo.svg" data-country-code="mo" alt="Flag of Macao">
+                <img class="Cimg" src="../assets/flags/mp.svg" data-country-code="mp" alt="Flag of Northern Mariana Islands">
+                <img class="Cimg" src="../assets/flags/mq.svg" data-country-code="mq" alt="Flag of Martinique">
+                <img class="Cimg" src="../assets/flags/mr.svg" data-country-code="mr" alt="Flag of Mauritania">
+                <img class="Cimg" src="../assets/flags/ms.svg" data-country-code="ms" alt="Flag of Montserrat">
+                <img class="Cimg" src="../assets/flags/mt.svg" data-country-code="mt" alt="Flag of Malta">
+                <img class="Cimg" src="../assets/flags/mu.svg" data-country-code="mu" alt="Flag of Mauritius">
+                <img class="Cimg" src="../assets/flags/mv.svg" data-country-code="mv" alt="Flag of Maldives">
+                <img class="Cimg" src="../assets/flags/mw.svg" data-country-code="mw" alt="Flag of Malawi">
+                <img class="Cimg" src="../assets/flags/mx.svg" data-country-code="mx" alt="Flag of Mexico">
+                <img class="Cimg" src="../assets/flags/my.svg" data-country-code="my" alt="Flag of Malaysia">
+                <img class="Cimg" src="../assets/flags/mz.svg" data-country-code="mz" alt="Flag of Mozambique">
+                <img class="Cimg" src="../assets/flags/na.svg" data-country-code="na" alt="Flag of Namibia">
+                <img class="Cimg" src="../assets/flags/nc.svg" data-country-code="nc" alt="Flag of New Caledonia">
+                <img class="Cimg" src="../assets/flags/ne.svg" data-country-code="ne" alt="Flag of Niger">
+                <img class="Cimg" src="../assets/flags/nf.svg" data-country-code="nf" alt="Flag of Norfolk Island">
+                <img class="Cimg" src="../assets/flags/ng.svg" data-country-code="ng" alt="Flag of Nigeria">
+                <img class="Cimg" src="../assets/flags/ni.svg" data-country-code="ni" alt="Flag of Nicaragua">
+                <img class="Cimg" src="../assets/flags/nl.svg" data-country-code="nl" alt="Flag of Netherlands">
+                <img class="Cimg" src="../assets/flags/no.svg" data-country-code="no" alt="Flag of Norway">
+                <img class="Cimg" src="../assets/flags/np.svg" data-country-code="np" alt="Flag of Nepal">
+                <img class="Cimg" src="../assets/flags/nr.svg" data-country-code="nr" alt="Flag of Nauru">
+                <img class="Cimg" src="../assets/flags/nu.svg" data-country-code="nu" alt="Flag of Niue">
+                <img class="Cimg" src="../assets/flags/nz.svg" data-country-code="nz" alt="Flag of New Zealand">
+                <img class="Cimg" src="../assets/flags/om.svg" data-country-code="om" alt="Flag of Oman">
+                <img class="Cimg" src="../assets/flags/pa.svg" data-country-code="pa" alt="Flag of Panama">
+                <img class="Cimg" src="../assets/flags/pe.svg" data-country-code="pe" alt="Flag of Peru">
+                <img class="Cimg" src="../assets/flags/pf.svg" data-country-code="pf" alt="Flag of French Polynesia">
+                <img class="Cimg" src="../assets/flags/pg.svg" data-country-code="pg" alt="Flag of Papua New Guinea">
+                <img class="Cimg" src="../assets/flags/ph.svg" data-country-code="ph" alt="Flag of Philippines">
+                <img class="Cimg" src="../assets/flags/pk.svg" data-country-code="pk" alt="Flag of Pakistan">
+                <img class="Cimg" src="../assets/flags/pl.svg" data-country-code="pl" alt="Flag of Poland">
+                <img class="Cimg" src="../assets/flags/pm.svg" data-country-code="pm" alt="Flag of Saint Pierre and Miquelon">
+                <img class="Cimg" src="../assets/flags/pn.svg" data-country-code="pn" alt="Flag of Pitcairn Islands">
+                <img class="Cimg" src="../assets/flags/pr.svg" data-country-code="pr" alt="Flag of Puerto Rico">
+                <img class="Cimg" src="../assets/flags/ps.svg" data-country-code="ps" alt="Flag of Palestine">
+                <img class="Cimg" src="../assets/flags/pt.svg" data-country-code="pt" alt="Flag of Portugal">
+                <img class="Cimg" src="../assets/flags/pw.svg" data-country-code="pw" alt="Flag of Palau">
+                <img class="Cimg" src="../assets/flags/py.svg" data-country-code="py" alt="Flag of Paraguay">
+                <img class="Cimg" src="../assets/flags/qa.svg" data-country-code="qa" alt="Flag of Qatar">
+                <img class="Cimg" src="../assets/flags/re.svg" data-country-code="re" alt="Flag of Reunion">
+                <img class="Cimg" src="../assets/flags/ro.svg" data-country-code="ro" alt="Flag of Romania">
+                <img class="Cimg" src="../assets/flags/rs.svg" data-country-code="rs" alt="Flag of Serbia">
+                <img class="Cimg" src="../assets/flags/ru.svg" data-country-code="ru" alt="Flag of Russia">
+                <img class="Cimg" src="../assets/flags/rw.svg" data-country-code="rw" alt="Flag of Rwanda">
+                <img class="Cimg" src="../assets/flags/sa.svg" data-country-code="sa" alt="Flag of Saudi Arabia">
+                <img class="Cimg" src="../assets/flags/sb.svg" data-country-code="sb" alt="Flag of Solomon Islands">
+                <img class="Cimg" src="../assets/flags/sc.svg" data-country-code="sc" alt="Flag of Seychelles">
+                <img class="Cimg" src="../assets/flags/sd.svg" data-country-code="sd" alt="Flag of Sudan">
+                <img class="Cimg" src="../assets/flags/se.svg" data-country-code="se" alt="Flag of Sweden">
+                <img class="Cimg" src="../assets/flags/sg.svg" data-country-code="sg" alt="Flag of Singapore">
+                <img class="Cimg" src="../assets/flags/sh.svg" data-country-code="sh" alt="Flag of Saint Helena">
+                <img class="Cimg" src="../assets/flags/si.svg" data-country-code="si" alt="Flag of Slovenia">
+                <img class="Cimg" src="../assets/flags/sj.svg" data-country-code="sj" alt="Flag of Svalbard and Jan Mayen">
+                <img class="Cimg" src="../assets/flags/sk.svg" data-country-code="sk" alt="Flag of Slovakia">
+                <img class="Cimg" src="../assets/flags/sl.svg" data-country-code="sl" alt="Flag of Sierra Leone">
+                <img class="Cimg" src="../assets/flags/sm.svg" data-country-code="sm" alt="Flag of San Marino">
+                <img class="Cimg" src="../assets/flags/sn.svg" data-country-code="sn" alt="Flag of Senegal">
+                <img class="Cimg" src="../assets/flags/so.svg" data-country-code="so" alt="Flag of Somalia">
+                <img class="Cimg" src="../assets/flags/sr.svg" data-country-code="sr" alt="Flag of Suriname">
+                <img class="Cimg" src="../assets/flags/ss.svg" data-country-code="ss" alt="Flag of South Sudan">
+                <img class="Cimg" src="../assets/flags/st.svg" data-country-code="st" alt="Flag of Sao Tome and Principe">
+                <img class="Cimg" src="../assets/flags/sv.svg" data-country-code="sv" alt="Flag of El Salvador">
+                <img class="Cimg" src="../assets/flags/sx.svg" data-country-code="sx" alt="Flag of Sint Maarten (Dutch part)">
+                <img class="Cimg" src="../assets/flags/sy.svg" data-country-code="sy" alt="Flag of Syria">
+                <img class="Cimg" src="../assets/flags/sz.svg" data-country-code="sz" alt="Flag of Eswatini">
+                <img class="Cimg" src="../assets/flags/tc.svg" data-country-code="tc" alt="Flag of Turks and Caicos Islands">
+                <img class="Cimg" src="../assets/flags/td.svg" data-country-code="td" alt="Flag of Chad">
+                <img class="Cimg" src="../assets/flags/tf.svg" data-country-code="tf" alt="Flag of French Southern Territories">
+                <img class="Cimg" src="../assets/flags/tg.svg" data-country-code="tg" alt="Flag of Togo">
+                <img class="Cimg" src="../assets/flags/th.svg" data-country-code="th" alt="Flag of Thailand">
+                <img class="Cimg" src="../assets/flags/tj.svg" data-country-code="tj" alt="Flag of Tajikistan">
+                <img class="Cimg" src="../assets/flags/tk.svg" data-country-code="tk" alt="Flag of Tokelau">
+                <img class="Cimg" src="../assets/flags/tl.svg" data-country-code="tl" alt="Flag of East Timor">
+                <img class="Cimg" src="../assets/flags/tm.svg" data-country-code="tm" alt="Flag of Turkmenistan">
+                <img class="Cimg" src="../assets/flags/tn.svg" data-country-code="tn" alt="Flag of Tunisia">
+                <img class="Cimg" src="../assets/flags/to.svg" data-country-code="to" alt="Flag of Tonga">
+                <img class="Cimg" src="../assets/flags/tr.svg" data-country-code="tr" alt="Flag of Turkey">
+                <img class="Cimg" src="../assets/flags/tt.svg" data-country-code="tt" alt="Flag of Trinidad and Tobago">
+                <img class="Cimg" src="../assets/flags/tv.svg" data-country-code="tv" alt="Flag of Tuvalu">
+                <img class="Cimg" src="../assets/flags/tw.svg" data-country-code="tw" alt="Flag of Taiwan">
+                <img class="Cimg" src="../assets/flags/tz.svg" data-country-code="tz" alt="Flag of Tanzania">
+                <img class="Cimg" src="../assets/flags/ua.svg" data-country-code="ua" alt="Flag of Ukraine">
+                <img class="Cimg" src="../assets/flags/ug.svg" data-country-code="ug" alt="Flag of Uganda">
+                <img class="Cimg" src="../assets/flags/um.svg" data-country-code="um" alt="Flag of United States Minor Outlying Islands">
+                <img class="Cimg" src="../assets/flags/us.svg" data-country-code="us" alt="Flag of United States">
+                <img class="Cimg" src="../assets/flags/uy.svg" data-country-code="uy" alt="Flag of Uruguay">
+                <img class="Cimg" src="../assets/flags/uz.svg" data-country-code="uz" alt="Flag of Uzbekistan">
+                <img class="Cimg" src="../assets/flags/va.svg" data-country-code="va" alt="Flag of Vatican">
+                <img class="Cimg" src="../assets/flags/vc.svg" data-country-code="vc" alt="Flag of Saint Vincent and the Grenadines">
+                <img class="Cimg" src="../assets/flags/ve.svg" data-country-code="ve" alt="Flag of Venezuela">
+                <img class="Cimg" src="../assets/flags/vg.svg" data-country-code="vg" alt="Flag of British Virgin Islands">
+                <img class="Cimg" src="../assets/flags/vi.svg" data-country-code="vi" alt="Flag of U.S. Virgin Islands">
+                <img class="Cimg" src="../assets/flags/vn.svg" data-country-code="vn" alt="Flag of Vietnam">
+                <img class="Cimg" src="../assets/flags/vu.svg" data-country-code="vu" alt="Flag of Vanuatu">
+                <img class="Cimg" src="../assets/flags/wf.svg" data-country-code="wf" alt="Flag of Wallis and Futuna">
+                <img class="Cimg" src="../assets/flags/ws.svg" data-country-code="ws" alt="Flag of Samoa">
+                <img class="Cimg" src="../assets/flags/xk.svg" data-country-code="xk" alt="Flag of Kosovo">
+                <img class="Cimg" src="../assets/flags/ye.svg" data-country-code="ye" alt="Flag of Yemen">
+                <img class="Cimg" src="../assets/flags/yt.svg" data-country-code="yt" alt="Flag of Mayotte">
+                <img class="Cimg" src="../assets/flags/za.svg" data-country-code="za" alt="Flag of South Africa">
+                <img class="Cimg" src="../assets/flags/zm.svg" data-country-code="zm" alt="Flag of Zambia">
+                <img class="Cimg" src="../assets/flags/zw.svg" data-country-code="zw" alt="Flag of Zimbabwe">
+            </div>
+        </div>
+
+
+
+    </main>
+    <footer id="contact" class="cf-footer">
+		<div class="cf-footer-brand">
+			<img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+			<span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+		</div>
+		<div class="cf-footer-links">
+			<!-- Denver Hepburn – contact and newsletter popup link. -->
+			<a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
+			<a href="Aboutus.html">About us</a>
+			<a href="newspage.html">News</a>
+		</div>
+	</footer>
+</body>
+
+    <script src="../js/climate-data.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="../js/countryflags.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/newsbar.js" defer></script>
+    <script src="../js/contact-popup.js" defer></script>
+</html>

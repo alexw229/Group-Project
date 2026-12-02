@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#102d42">
+    <title>ClimaFlo | Visual Comparisons</title>
+    <link rel="stylesheet" href="../CSS/VisualComparisions.css">
+    <!-- Accessibility menu (colours, text size, font, language). Scripts stay in <head> so saved settings apply before the page draws. -->
+    <link rel="stylesheet" href="../CSS/a11y.css">
+    <script src="../js/lang-de.js"></script>
+    <script src="../js/lang-es.js"></script>
+    <script src="../js/lang-fr.js"></script>
+    <script src="../js/lang-ar.js"></script>
+    <script src="../js/lang-hi.js"></script>
+    <script src="../js/lang-zh.js"></script>
+    <script src="../js/a11y.js"></script>
+    <link rel="stylesheet" href="../CSS/contact-popup.css">
+</head>
+<body class="climaflo-home">
+    <!-- HOME 01: Full-width navigation, with the existing country search retained. -->
+    <header class="cf-header">
+        <!-- Transparent ClimaFlo logo. -->
+        <a class="cf-logo" href="Mainpage.html" aria-label="ClimaFlo home">
+            <img class="cf-header-logo-img" src="../assets/logos/climaflo-header.png" alt="ClimaFlo" width="120" height="78">
+        </a>
+
+        <nav class="cf-nav" aria-label="Main navigation">
+            <a href="Mainpage.html">Home</a>
+            <details class="cf-country-menu">
+                <summary>Countries</summary>
+                <!-- Populated by the existing js/search.js from map + climate data. -->
+                <div class="cf-dropdown" id="cf-country-dropdown" aria-label="Available countries">
+                    <p class="cf-dropdown-status" role="status">Loading countries…</p>
+                </div>
+            </details>
+            <a href="Rank.html">Rankings</a>
+            <a href="VisualComparisions.html" aria-current="page">Comparisons</a>
+            <a href="newspage.html">News</a>
+            <a href="Aboutus.html">About us</a>
+        </nav>
+
+        <form class="cf-search" role="search" action="#" method="get">
+            <label class="cf-visually-hidden" for="site-search">Search for a country</label>
+            <input type="search" id="site-search" name="q" placeholder="Search countries..." list="country-suggestions" autocomplete="off">
+            <datalist id="country-suggestions"></datalist>
+            <button type="submit">Search</button>
+            <p id="search-message" role="status" aria-live="polite"></p>
+        </form>
+    </header>
+
+
+
+
+
+
+    <main id="VisualComparisonsPage">
+        <section class="cf-comparisons-hero" aria-labelledby="visual-comparisons-title">
+            <p class="cf-comparisons-eyebrow">Country Comparisons</p>
+            <h1 id="visual-comparisons-title">Visual Comparisons</h1>
+            <p class="cf-comparisons-intro">Compare emissions and energy across years. Choose up to eight countries from the suggestions; your choices apply to all charts. Scroll down to view different charts <br> <b>WARNING:</b> some countries may not have recorded data for certian metrics</p>
+        </section>
+        <section id="Chart">
+        <div class="ontop">
+            <div class="comparison-country-controls">
+                <div>
+                    <label for="comparison-country-1">Country 1</label>
+                    <input type="search" id="comparison-country-1" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-2">Country 2</label>
+                    <input type="search" id="comparison-country-2" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-3">Country 3</label>
+                    <input type="search" id="comparison-country-3" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-4">Country 4</label>
+                    <input type="search" id="comparison-country-4" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-5">Country 5</label>
+                    <input type="search" id="comparison-country-5" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-6">Country 6</label>
+                    <input type="search" id="comparison-country-6" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-7">Country 7</label>
+                    <input type="search" id="comparison-country-7" class="comparison-country" autocomplete="off">
+                </div>
+                <div hidden>
+                    <label for="comparison-country-8">Country 8</label>
+                    <input type="search" id="comparison-country-8" class="comparison-country" autocomplete="off">
+                </div>
+            </div>
+            <div class="comparison-actions">
+                <button type="button" id="comparison-add-country" disabled>Add country</button>
+                <button type="button" id="comparison-reset" disabled>Reset</button>
+            </div>
+        </div>
+            
+            <p id="comparison-message" class="cf-visually-hidden" role="status" aria-live="polite">Loading country suggestions…</p>
+            <div id="comparison-charts" hidden>
+        
+                <div class="comparison-chart-card">
+                    <h2>CO₂ emissions</h2>
+                    <div class="comparison-chart-body">
+                        <p>Total CO₂ emissions in million tonnes.</p>
+                        <div class="visual-comparison-chart" data-comparison-metric="co2Total">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="CO2ComparisonTable">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="CO2ComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Total CO₂ emissions by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Total CO₂</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in total CO₂</th><td id="CO2AverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="Mychart" aria-label="Line chart comparing total CO₂ emissions by country and year"
+                                    role="img"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-chart-card">
+                    <h2>Primary energy</h2>
+                    <div class="comparison-chart-body">
+                        <p>Primary energy consumption, measured in TWh.</p>
+                        <div class="visual-comparison-chart" data-comparison-metric="primaryEnergy">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="PrimaryEnergyComparisonTable" aria-pressed="false">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="PrimaryEnergyComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Primary energy by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Primary energy</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in primary energy</th><td id="PrimaryEnergyAverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="PrimaryEnergyChart" aria-label="Line chart comparing primary energy consumption by country and year"
+                                    role="img"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-chart-card">
+                    <h2>Renewable energy share</h2>
+                    <div class="comparison-chart-body">
+                        <p>Renewable energy as a percentage of total energy.</p>
+                        <div class="visual-comparison-chart" data-comparison-metric="renewableShare">
+                            <div class="comparison-chart-view-toggle">
+                                <button type="button" aria-controls="RenewableShareComparisonTable" aria-pressed="false">View data table</button>
+                            </div>
+                            <div class="comparison-metric-table-wrap" id="RenewableShareComparisonTable" hidden>
+                                <table class="comparison-metric-table" aria-label="Renewable energy share by country">
+                                    <thead>
+                                        <tr><th scope="col">Country name</th><th scope="col">Renewable energy share</th></tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                    <tfoot>
+                                        <tr><th scope="row">Average difference in renewable energy share</th><td id="RenewableShareAverageDifference">—</td></tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                            <div class="comparison-line-chart-wrap">
+                                <canvas id="RenewableShareChart" aria-label="Line chart comparing renewable energy share by country and year"
+                                    role="img"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="comparison-pie-charts">
+                    <div class="comparison-chart-card comparison-pie-card">
+                        <h2>Average yearly CO₂ emissions</h2>
+                        <div class="comparison-chart-body">
+                            <div class="visual-comparison-chart comparison-pie-chart">
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageEmissionsPieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageEmissionsPieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="CO₂ emissions pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">Average Yearly emissions</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageEmissionsPieChart"
+                                        aria-label="Pie chart comparing average annual global and selected-country CO₂ emissions added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-chart-card comparison-pie-card">
+                        <h2>Average yearly primary energy</h2>
+                        <div class="comparison-chart-body">
+                            <div class="visual-comparison-chart comparison-pie-chart">
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageEnergyPieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageEnergyPieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="Primary energy pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">Average Yearly Primary energy</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageEnergyPieChart"
+                                        aria-label="Pie chart comparing average annual global and selected-country primary energy added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="comparison-chart-card comparison-pie-card">
+                        <h2> Compare average renewable share</h2>
+                        <div class="comparison-chart-body">
+                            <div class="visual-comparison-chart comparison-pie-chart">
+                                <div class="comparison-chart-view-toggle">
+                                    <button type="button" aria-controls="AverageRenewablePieChartTable" aria-pressed="false">View data table</button>
+                                </div>
+                                <div class="comparison-metric-table-wrap" id="AverageRenewablePieChartTable" hidden>
+                                    <table class="comparison-metric-table" aria-label="Renewable share pie chart data by country">
+                                        <thead>
+                                            <tr><th scope="col">Country</th><th scope="col">Average Renewable share</th></tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                                <div class="comparison-pie-canvas-wrap">
+                                    <canvas id="AverageRenewablePieChart"
+                                        aria-label="Pie chart comparing selected countries' average renewable energy shares added up from 1990 to 2024"
+                                        role="img"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+
+
+
+
+
+
+    <footer id="contact" class="cf-footer">
+        <div class="cf-footer-brand">
+            <img class="cf-footer-logo-img" src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" width="236" height="72">
+            <span class="cf-footer-credit">© 2026 · Group 8 · University project</span>
+        </div>
+        <div class="cf-footer-links">
+            <!-- Denver Hepburn – contact and newsletter popup link. -->
+            <a href="mailto:ClimaFlo@caledonian.ac.uk" data-contact-popup aria-haspopup="dialog">Contact us</a>
+            <a href="Aboutus.html">About us</a>
+            <a href="newspage.html">News</a>
+        </div>
+    </footer>
+    <script src="../js/climate-data.js"></script>
+    <script src="../js/data.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <script src="../js/VisualComparisons.js"></script>
+    <script src="../js/search.js"></script>
+    <script src="../js/contact-popup.js" defer></script>
+</body>
+
+</html>

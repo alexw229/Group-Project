@@ -1,0 +1,680 @@
+/* VisualComparisions.css - styles for HTML/VisualComparisions.html
+   Sections marked SHARED are copied into other page stylesheets;
+   if you change one, change every copy. */
+/* =====================================================================
+   SHARED - CLIMAFLO BASE + HEADER. Identical copy in Mainpage, Aboutus,
+   VisualComparisions, countryinfo and newspage .css: keep them in sync.
+   Colours can be adjusted using the variables directly below.
+   ===================================================================== */
+body.climaflo-home {
+    --cf-navy: #14294c;
+    --cf-accent: #92b6ef;
+    --cf-ink: #1c365c;
+    --cf-muted: #697f9e;
+    --cf-soft-border: rgba(139, 169, 219, .32);
+    --cf-shadow: 0 20px 42px rgba(9, 31, 47, .24), 0 4px 10px rgba(8, 28, 46, .10);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cf-ink);
+    background: linear-gradient(180deg, #e9eef7 0%, #f3f6fb 53%, #e9eef7 100%);
+}
+.climaflo-home *,
+.climaflo-home *::before,
+.climaflo-home *::after { box-sizing: border-box; }
+.climaflo-home a:focus-visible,
+.climaflo-home button:focus-visible,
+.climaflo-home summary:focus-visible,
+.climaflo-home input:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 3px;
+}
+
+/* Header: search bar with navigation to its right */
+/*
+REVIEW E07 - Test T11
+- The flex layout has no wrapping rules. Check narrow screens before changing it.
+*/
+/* HOME 01 – Full-width navy navbar with the ClimaFlo logo */
+.climaflo-home .cf-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 26px;
+    min-height: 82px;
+    padding: 13px clamp(20px, 3vw, 54px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    color: #f4f7ff;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    border-bottom: 1px solid rgba(153, 180, 231, .35);
+    box-shadow: 0 6px 22px rgba(6, 30, 48, .26);
+}
+.climaflo-home .cf-logo {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    /* Transparent logo presentation keeps the uploaded PNG backgrounds invisible. */
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transition: transform .2s ease, filter .2s ease;
+}
+.climaflo-home .cf-logo:hover {
+    transform: translateY(-1px);
+    filter: drop-shadow(0 6px 16px rgba(0, 8, 24, .20));
+}
+.climaflo-home .cf-header-logo-img {
+    display: block;
+    width: 120px;
+    height: 78px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .18));
+}
+.climaflo-home .cf-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    flex: 1;
+    gap: clamp(6px, .65vw, 12px);
+}
+.climaflo-home .cf-nav a,
+.climaflo-home .cf-country-menu > summary {
+    color: #e4ecff;
+    font-size: .8125rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .15s ease;
+}
+.climaflo-home .cf-nav > a[aria-current="page"],
+.climaflo-home .cf-nav a:hover,
+.climaflo-home .cf-country-menu > summary:hover { color: var(--cf-accent); }
+/* Denver Hepburn – rounded navigation buttons, including the country menu. */
+.climaflo-home .cf-nav > a,
+.climaflo-home .cf-nav > .cf-country-menu > summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    padding: 6px clamp(9px, .8vw, 15px);
+    border: 1px solid rgba(173, 201, 255, .30);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .08);
+    line-height: 1.3;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+.climaflo-home .cf-nav > a:hover,
+.climaflo-home .cf-nav > .cf-country-menu > summary:hover {
+    color: #fff;
+    background: rgba(146, 182, 239, .20);
+    border-color: rgba(173, 201, 255, .65);
+}
+.climaflo-home .cf-nav > a[aria-current="page"],
+.climaflo-home .cf-nav > .cf-country-menu[open] > summary {
+    color: #fff;
+    background: #2d56a2;
+    border-color: #92b6ef;
+}
+.climaflo-home .cf-nav > a:focus-visible,
+.climaflo-home .cf-nav > .cf-country-menu > summary:focus-visible {
+    outline: 3px solid #92b6ef;
+    outline-offset: 3px;
+}
+.climaflo-home .cf-nav > .cf-country-menu > summary { gap: 5px; }
+@media (prefers-reduced-motion: reduce) {
+    .climaflo-home .cf-nav > a,
+    .climaflo-home .cf-nav > .cf-country-menu > summary { transition: none; }
+}
+.climaflo-home .cf-country-menu { position: relative; color: white; }
+.climaflo-home .cf-country-menu > summary { list-style: none; }
+.climaflo-home .cf-country-menu > summary::-webkit-details-marker { display: none; }
+.climaflo-home .cf-country-menu > summary::after { content: ' ▾'; }
+.climaflo-home .cf-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    left: -12px;
+    z-index: 30;
+    display: block;
+    width: 260px;
+    max-width: calc(100vw - 30px);
+    max-height: min(65vh, 480px);
+    padding: 9px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #becde8;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 34px rgba(8, 31, 47, .28);
+}
+.climaflo-home .cf-dropdown-status {
+    position: sticky;
+    top: -9px;
+    z-index: 1;
+    margin: -9px -9px 5px;
+    padding: 13px 18px 10px;
+    border-bottom: 1px solid #dce5f5;
+    background: #f3f6fc;
+    color: #3a5680;
+    font-size: .75rem;
+    font-weight: 700;
+}
+.climaflo-home .cf-dropdown a {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #29456c;
+    font-size: .8125rem;
+    text-decoration: none;
+}
+.climaflo-home .cf-dropdown a:hover,
+.climaflo-home .cf-dropdown a:focus-visible {
+    outline: none;
+    background: #edf2ff;
+    color: #294e9d;
+    box-shadow: inset 0 0 0 2px #b8cbed;
+}
+.climaflo-home .cf-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex: 0 1 290px;
+    min-width: 190px;
+    gap: 7px;
+}
+.climaflo-home .cf-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.climaflo-home .cf-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid rgba(188, 208, 242, .68);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, .97);
+    color: #1d3356;
+    font-size: .8125rem;
+}
+.climaflo-home .cf-search button {
+    padding: 11px 15px;
+    border: 1px solid #7e9fda;
+    border-radius: 8px;
+    background: #2d56a2;
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s ease;
+}
+.climaflo-home .cf-search button:hover { background: #23478c; }
+.climaflo-home #search-message {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin: 5px 0 0;
+    padding: 4px 7px;
+    border-radius: 5px;
+    background: #fff;
+    color: #922828;
+    font-size: .75rem;
+}
+.climaflo-home #search-message:empty { display: none; }
+
+#VisualComparisonsPage {
+    flex: 1;
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 34px clamp(18px, 3vw, 58px) 48px;
+}
+
+#VisualComparisonsPage .cf-comparisons-hero {
+    margin-bottom: 27px;
+    padding: clamp(24px, 3vw, 38px);
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at 88% 5%, rgba(91, 128, 214, .27), transparent 36%),
+        linear-gradient(111deg, #0e2346 0%, #183762 65%, #2b528d 100%);
+    box-shadow: var(--cf-shadow), inset 0 1px 0 rgba(255,255,255,.12);
+}
+
+#VisualComparisonsPage .cf-comparisons-eyebrow {
+    display: inline-block;
+    width: fit-content;
+    margin: 0 0 10px;
+    padding: 5px 9px;
+    border: 1px solid rgba(161, 193, 255, .30);
+    border-radius: 6px;
+    background: linear-gradient(145deg, rgba(116, 155, 232, .22), rgba(116, 155, 232, .07));
+    color: #d0e1ff;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+#VisualComparisonsPage .cf-comparisons-hero h1 {
+    margin: 0 0 12px;
+    color: #f8faff;
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -.5px;
+    text-shadow: 1px 2px 0 rgba(4, 22, 33, .84), 2px 4px 6px rgba(3, 18, 30, .51);
+}
+
+#VisualComparisonsPage .cf-comparisons-intro {
+    max-width: 850px;
+    margin: 0;
+    color: #d1dcf1;
+    line-height: 1.65;
+}
+
+#Chart {
+    padding: clamp(20px, 3vw, 36px);
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 17px;
+    background: #fff;
+    box-shadow: var(--cf-shadow);
+}
+
+.comparison-country-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 24px 0 12px;
+}
+
+.ontop {
+    position: sticky;
+    top: var(--cf-header-height, 0px);
+    z-index: 20;
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .10);
+}
+
+.ontop .comparison-country-controls {
+    margin: 0 0 12px;
+}
+
+.comparison-country-controls > div {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+}
+
+.comparison-country-controls > div[hidden] {
+    display: none;
+}
+
+.comparison-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.comparison-actions button {
+    padding: 10px 15px;
+    border: 1px solid #2d56a2;
+    border-radius: 8px;
+    background: #2d56a2;
+    color: #fff;
+    font: inherit;
+    font-size: .8125rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.comparison-actions button:hover:not(:disabled) { background: #23478c; }
+.comparison-actions button:disabled { opacity: .55; cursor: not-allowed; }
+
+.comparison-country-controls label {
+    display: flex;
+    flex: 0 0 88px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
+    border: 1px solid #2d56a2;
+    border-radius: 8px 0 0 8px;
+    background: #2d56a2;
+    color: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.comparison-country-controls input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid #becde8;
+    border-left: 0;
+    border-radius: 0 8px 8px 0;
+    background: #f9fbff;
+    color: #1d3356;
+    font: inherit;
+    font-size: .875rem;
+}
+
+.comparison-country-menu {
+    top: calc(100% + 8px);
+    left: 0;
+    width: max(100%, 260px);
+    max-width: calc(100vw - 30px);
+}
+
+.comparison-country-menu[hidden] {
+    display: none;
+}
+
+.comparison-country-menu [role="option"] {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: #29456c;
+    font-size: .8125rem;
+    cursor: pointer;
+}
+
+.comparison-country-menu [role="option"]:hover,
+.comparison-country-menu [role="option"].is-active {
+    background: #edf2ff;
+    color: #294e9d;
+    box-shadow: inset 0 0 0 2px #b8cbed;
+}
+
+#comparison-message {
+    min-height: 1.5em;
+    margin: 12px 0 28px;
+    color: var(--cf-muted);
+    font-size: .8125rem;
+    line-height: 1.5;
+}
+
+.comparison-chart-card {
+    margin-top: 20px;
+    overflow: hidden;
+    border: 1px solid var(--cf-soft-border);
+    border-radius: 10px;
+    background: #edf3fc;
+    box-shadow: 0 6px 16px rgba(20, 41, 76, .08);
+    transition: opacity 1.5s ease, transform 1.5s ease;
+    transition-delay: 0.1 ;
+}
+.comparison-chart-card.is-reveal-pending {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.comparison-chart-card.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .comparison-chart-card {
+        transition: none;
+    }
+}
+.comparison-pie-charts > :nth-child(2) {
+    transition-delay: 0.15s;
+}
+.comparison-pie-charts > :nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+.comparison-chart-card h2 {
+    margin: 0;
+    padding: 14px 18px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font-size: clamp(1.125rem, 1.15vw, 1.375rem);
+    text-align: center;
+}
+
+.comparison-chart-body {
+    padding: 14px 18px 18px;
+    
+}
+
+.comparison-chart-body > p {
+    margin: 0 0 12px;
+    color: var(--cf-muted);
+    font-size: .875rem;
+    line-height: 1.5;
+}
+
+
+.visual-comparison-chart[data-comparison-metric] {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+}
+
+.comparison-chart-view-toggle {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+.comparison-chart-view-toggle button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: min(100%, 224px);
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+    font: inherit;
+    font-size: .9375rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(20, 41, 76, .2);
+}
+
+.comparison-chart-view-toggle button:hover {
+    filter: brightness(1.12);
+}
+
+.comparison-chart-view-toggle button::after {
+    margin-left: 12px;
+    content: "\25BC";
+    font-size: .75rem;
+}
+
+.comparison-chart-view-toggle button[aria-pressed="true"]::after {
+    content: "\25B2";
+}
+
+.comparison-line-chart-wrap {
+    position: relative;
+    width: 90%;
+    max-width: 1100px;
+    height: clamp(190px, 15vw, 300px);
+    margin: 0 auto;
+}
+
+.comparison-line-chart-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.comparison-metric-table-wrap[hidden] {
+    display: none;
+}
+
+.comparison-metric-table-wrap {
+    max-height: 280px;
+    margin-bottom: 12px;
+    overflow: auto;
+}
+
+.comparison-metric-table {
+    width: 100%;
+    border: 1px solid var(--cf-soft-border);
+    border-spacing: 0;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--cf-navy);
+}
+
+.comparison-metric-table th,
+.comparison-metric-table td {
+    padding: 9px 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.comparison-metric-table thead th {
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #fff;
+}
+
+.comparison-metric-table tbody th,
+.comparison-metric-table tfoot th {
+    font-weight: 700;
+}
+
+.comparison-metric-table tbody tr + tr > *,
+.comparison-metric-table tfoot > tr > * {
+    border-top: 1px solid var(--cf-soft-border);
+}
+
+.comparison-metric-table tfoot td {
+    font-weight: 700;
+}
+
+.comparison-pie-charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.comparison-pie-card {
+    min-width: 0;
+    margin-top: 0;
+}
+
+.comparison-pie-chart {
+    height: auto;
+}
+
+.comparison-pie-canvas-wrap {
+    position: relative;
+    height: clamp(270px, 24vw, 340px);
+}
+
+.comparison-pie-canvas-wrap canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* =====================================================================
+   SHARED - CLIMAFLO FOOTER. Matches Mainpage, countryinfo and newspage.
+   ===================================================================== */
+.climaflo-home #contact.cf-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    padding: 23px clamp(20px, 3vw, 54px);
+    border-top: 1px solid rgba(153, 180, 231, .35);
+    background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
+    color: #dae6f8;
+    font-size: .75rem;
+    text-align: left;
+    box-shadow: 0 -5px 22px rgba(8, 28, 44, .11);
+}
+.climaflo-home .cf-footer-brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+.climaflo-home .cf-footer-logo-img {
+    display: block;
+    width: 236px;
+    height: 72px;
+    object-fit: contain;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 2px 8px rgba(0, 12, 34, .14));
+}
+.climaflo-home .cf-footer-credit {
+    color: #e0e9fa;
+    font-size: .75rem;
+}
+.climaflo-home .cf-footer-links { display: flex; flex-wrap: wrap; gap: 22px; }
+.climaflo-home .cf-footer a { color: #eaf1ff; text-decoration: none; }
+.climaflo-home .cf-footer a:hover { color: var(--cf-accent); text-decoration: underline; }
+
+@media (max-width: 900px) {
+    .comparison-country-controls {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .comparison-pie-charts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================================================
+   SHARED - RESPONSIVE HEADER. The header lines are in every ClimaFlo page
+   stylesheet; footer lines are shared by Mainpage, countryinfo and newspage.
+   ===================================================================== */
+@media (max-width: 1250px) {
+    .climaflo-home .cf-header { flex-wrap: wrap; justify-content: center; }
+}
+@media (max-width: 680px) {
+    /* Keep the long country list within a narrow phone screen. */
+    .climaflo-home .cf-country-menu .cf-dropdown {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    .climaflo-home .cf-header { align-items: stretch; padding: 15px; gap: 15px; }
+    .climaflo-home .cf-logo { justify-content: center; }
+    .climaflo-home .cf-nav { width: 100%; gap: 8px; }
+    .climaflo-home .cf-search { flex: 1 1 100%; }
+    .climaflo-home .cf-header-logo-img { width: 110px; height: 72px; }
+    #VisualComparisonsPage { padding: 20px 12px 30px; }
+    #Chart { padding: 20px 16px; }
+    #VisualComparisonsPage .cf-comparisons-hero { padding: 22px 19px; }
+    .comparison-country-controls { grid-template-columns: minmax(0, 1fr); }
+    .comparison-pie-charts { grid-template-columns: minmax(0, 1fr); }
+    .climaflo-home #contact.cf-footer { justify-content: center; text-align: center; }
+    .climaflo-home .cf-footer-brand { justify-content: center; }
+    .climaflo-home .cf-footer-logo-img { width: min(236px, 85vw); }
+    .cf-footer-links { justify-content: center; }
+}
