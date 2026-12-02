@@ -12,16 +12,24 @@
       <img src="../assets/logos/climaflo-footer.png" alt="ClimaFlo" class="cf-contact-logo">
       <p class="cf-contact-label">GET IN TOUCH</p>
       <h2 id="cf-contact-title">Contact us</h2>
-      <p class="cf-contact-intro">Questions about ClimaFlo? You can reach our team here.</p>
+      <p class="cf-contact-intro">Have a question, suggestion or feedback about ClimaFlo? Get in touch with our project team.</p>
       <dl class="cf-contact-details">
         <div><dt>Email</dt><dd><a href="mailto:ClimaFlo@caledonian.ac.uk">ClimaFlo@caledonian.ac.uk</a></dd></div>
-        <div><dt>Phone</dt><dd>Not provided</dd></div>
       </dl>
+      <div class="cf-contact-preview">
+        <p class="cf-contact-label">IN YOUR NEWSLETTER</p>
+        <ul>
+          <li>Country climate and energy briefing</li>
+          <li>Global emissions impact rating</li>
+          <li>Historical charts and comparisons</li>
+          <li>Selected climate news and sources</li>
+        </ul>
+      </div>
     </section>
     <section class="cf-contact-bottom" aria-labelledby="cf-newsletter-title">
       <p class="cf-contact-label">STAY CONNECTED</p>
       <h2 id="cf-newsletter-title">ClimaFlo newsletter</h2>
-      <p class="cf-newsletter-intro">Get climate news and country updates emailed to you as a PDF.</p>
+      <p class="cf-newsletter-intro">Choose a country to receive a personalised climate briefing, with emissions ratings, charts and news.</p>
       <div class="cf-newsletter-notice" role="status" aria-live="polite" hidden></div>
       <form>
         <div class="cf-newsletter-field">
@@ -29,7 +37,7 @@
           <input id="cf-newsletter-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required aria-describedby="cf-newsletter-help">
         </div>
         <div class="cf-newsletter-field">
-          <label for="cf-newsletter-country">Choose a country</label>
+          <label for="cf-newsletter-country">Country briefing</label>
           <select id="cf-newsletter-country" name="country" required><option value="">Loading countries…</option></select>
         </div>
         <div class="cf-newsletter-options">
@@ -39,8 +47,8 @@
           </label>
         </div>
         <p id="cf-newsletter-help" class="cf-contact-help">Your email is used only to send this newsletter. We don't save it or sign you up for monthly emails.</p>
-        <button type="submit" class="cf-newsletter-submit">Email my newsletter</button>
-        <a class="cf-newsletter-download" href="/api/newsletter/pdf?country=gb" download="ClimaFlo-newsletter.pdf">Download PDF instead</a>
+        <button type="submit" class="cf-newsletter-submit" disabled>Email my newsletter</button>
+        <a class="cf-newsletter-download" aria-disabled="true" download="ClimaFlo-newsletter.pdf">Download PDF instead</a>
         <p class="cf-contact-help cf-download-help">You can download the PDF without entering an email address.</p>
         <p class="cf-newsletter-status" role="status" aria-live="polite"></p>
       </form>
@@ -56,6 +64,7 @@
       event.preventDefault();
       opener = trigger;
       status.textContent = "";
+      status.removeAttribute("data-result");
       notice.hidden = false;
       notice.textContent = "Checking email service…";
       if (!dialog.open) dialog.showModal();
@@ -96,22 +105,31 @@
       downloadLink.removeAttribute('aria-disabled');
     }
   }
-  countries.addEventListener('change', updateDownloadLink);
+  countries.addEventListener('change', () => { updateDownloadLink(); updateSendButton(); });
   let sending = false;
+  let emailReady = false;
+  function updateSendButton() {
+    sendButton.disabled = sending || !emailReady || !countries.value;
+  }
   // Denver Hepburn – check newsletter backend availability.
   async function checkServer() {
+    emailReady = false;
+    updateSendButton();
     try {
       const response = await fetch('/api/newsletter/status', {
         cache: 'no-store', signal: AbortSignal.timeout(5000)
       });
       if (!response.ok) throw new Error('offline');
       const settings = await response.json();
-      notice.hidden = Boolean(settings.emailReady);
+      emailReady = Boolean(settings.emailReady);
+      notice.hidden = emailReady;
       notice.textContent = settings.emailReady
-        ? '' : 'Email is not connected. Check the ClimaFlo terminal.';
+        ? '' : 'Email delivery is currently unavailable. You can still download your PDF.';
     } catch (error) {
       notice.hidden = false;
-      notice.textContent = 'Could not check the email service. Start ClimaFlo with npm start and try again.';
+      notice.textContent = 'The newsletter service is unavailable. Please try again later.';
+    } finally {
+      updateSendButton();
     }
   }
   // Remove the old demo's plaintext value when upgrading this form.
@@ -138,6 +156,7 @@
       countries.value = list.find(c => c.countryCode === selected)?.countryCode
         || list.find(c => c.countryCode === 'gb')?.countryCode || list[0]?.countryCode || '';
       updateDownloadLink();
+      updateSendButton();
     } catch (error) {
       countries.replaceChildren(new Option("Countries unavailable", ""));
       updateDownloadLink();
@@ -149,9 +168,10 @@
   // Denver Hepburn – validate and submit newsletter requests.
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
-    if (sending || !form.reportValidity()) return;
+    if (sending || !emailReady || !countries.value || !form.reportValidity()) return;
     sending = true;
-    sendButton.disabled = true;
+    updateSendButton();
+    status.removeAttribute("data-result");
     sendButton.textContent = "Creating and sending…";
     status.textContent = "Please wait while your newsletter is prepared.";
     try {
@@ -168,23 +188,25 @@
       const result = await response
         .json()
         .catch(() => ({
-          error: "Open the project using npm start at http://localhost:3000.",
+          error: "The newsletter service is unavailable. Please try again later.",
         }));
       if (!response.ok)
         throw new Error(result.error || "Newsletter request failed.");
       email.value = "";
       email.placeholder = "xxxxxx";
       consent.checked = false;
+      status.dataset.result = "success";
       status.textContent = result.message;
     } catch (error) {
+      status.dataset.result = "error";
       status.textContent =
         error.name === "TimeoutError" ? "The request timed out. Check your inbox before trying again." :
         error.message === "Failed to fetch"
-          ? "Could not reach the newsletter server. Start it with npm start and try again."
+          ? "Could not reach the newsletter service. Please try again later."
           : error.message;
     } finally {
       sending = false;
-      sendButton.disabled = false;
+      updateSendButton();
       sendButton.textContent = "Email my newsletter";
     }
   });

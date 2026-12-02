@@ -116,6 +116,50 @@ function buildSpotlight(data, research) {
   return { ...research, years, energyYear, countries };
 }
 
+// Denver Hepburn – newsletter impact summary, matching getMapImpactCategory in js/data.js.
+const impactCategories = {
+  bad: { label: 'Bad', colour: '#A80000' },
+  'not-good': { label: 'Not Good', colour: '#D9A400' },
+  okay: { label: 'Okay', colour: '#2055ED' },
+  good: { label: 'Good', colour: '#459900' }
+};
+
+function impactCategory(record) {
+  if (!record || record.score == null || !Number.isFinite(Number(record.score))) return null;
+  if (record.rating === 'Poor') return 'bad';
+  if (record.rating === 'Good') return 'good';
+  if (record.rating === 'Fair') return Number(record.score) < 50 ? 'not-good' : 'okay';
+  return null;
+}
+
+function buildImpact(data, country) {
+  const records = data.climate || [];
+  const years = records.map(row => Number(row.recorded_year)).filter(Number.isFinite);
+  const year = years.length ? Math.max(...years) : null;
+  const byCountry = new Map(records.filter(row => Number(row.recorded_year) === year)
+    .map(row => [row.iso_code, row]));
+  const counts = Object.fromEntries(Object.keys(impactCategories).map(key => [key, 0]));
+  for (const item of data.country) {
+    const category = impactCategory(byCountry.get(item.iso_code));
+    if (category) counts[category]++;
+  }
+  const record = byCountry.get(country.iso_code);
+  const category = impactCategory(record);
+  const emissions = new Map((data.emission || [])
+    .filter(row => Number(row.recorded_year) === year)
+    .map(row => [row.iso_code, row.co2_per_capita]));
+  // Compare only rated country records with a measurement in the same year.
+  const values = data.country.filter(item => impactCategory(byCountry.get(item.iso_code)))
+    .map(item => emissions.get(item.iso_code)).filter(validNumber).map(Number)
+    .sort((a, b) => a - b);
+  const middle = Math.floor(values.length / 2);
+  const median = !values.length ? null : values.length % 2
+    ? values[middle] : (values[middle - 1] + values[middle]) / 2;
+  return { year, category, score: category ? Number(record.score) : null,
+    perPerson: emissions.get(country.iso_code), median, comparisonCount: values.length,
+    counts, total: data.country.length };
+}
+
 // Denver Hepburn – extract climate data for the newsletter.
 async function readContent(code) {
   const source = await fs.readFile(
@@ -147,13 +191,15 @@ async function readContent(code) {
       title: clean($(element).find('.cf-entry-title').text()).slice(0, 180),
       summary: clean($(element).find('.cf-news-summary').text()).slice(0, 1200),
       label: clean($(element).find('.cf-story-meta').text()).slice(0, 200),
-      category: clean($(element).find('.cf-page-tag').text()).slice(0, 100)
+      category: clean($(element).find('.cf-page-tag').text()).slice(0, 100),
+      url: $(element).find('.cf-entry-title').attr('href')
     }));
   const research = JSON.parse(
     await fs.readFile(path.join(__dirname, 'climate-spotlight.json'), 'utf8')
   );
   return {
     country,
+    impact: buildImpact(data, country),
     emissionHistory,
     energyHistory,
     spotlight: buildSpotlight(data, research),
@@ -175,7 +221,7 @@ function createPdf(content) {
       size: 'A4',
       margin: 45,
       bufferPages: true,
-      info: { Title: 'ClimaFlo country and climate newsletter' }
+      info: { Title: 'ClimaFlo country and climate newsletter', Author: 'ClimaFlo', Subject: 'Climate, emissions and energy country briefing' }
     });
     const regular = path.join(__dirname, 'fonts/DejaVuSans.ttf');
     const bold = path.join(__dirname, 'fonts/DejaVuSans-Bold.ttf');
@@ -186,16 +232,17 @@ function createPdf(content) {
     doc.on('error', reject);
     doc.on('end', () => resolve(Buffer.concat(chunks)));
     const navy = '#14294c',
-      green = '#21834c',
+      green = '#315b9e',
       muted = '#526985',
       width = 505;
     let y = 130;
     // Denver Hepburn – PDF page layout and branding.
     function page(section, first = false) {
       if (!first) doc.addPage();
-      doc.rect(0, 0, 596, 100).fill(navy);
+      doc.rect(0, 0, doc.page.width, 100).fill(doc.linearGradient(0, 0, doc.page.width, 100).stop(0, '#102142').stop(1, '#234574'));
+      doc.rect(0, 99, doc.page.width, 2).fill('#92b6ed');
       doc.image(path.join(root, 'assets/logos/climaflo-footer.png'), 45, 20, {
-        fit: [160, 55]
+        fit: [174, 62]
       });
       doc
         .font('Regular')
@@ -249,8 +296,11 @@ function createPdf(content) {
       title,
       unit,
       caption = 'Latest five recorded years',
-      height = 135
+      height = 135,
+      highlightYear = null,
+      highlightColour = green
     ) {
+      ensure(height + 100);
       heading(title);
       text(unit + ' | ' + caption, 9, false, muted);
       rows = rows.slice(-5);
@@ -261,15 +311,19 @@ function createPdf(content) {
         );
         return;
       }
-      ensure(190);
+      ensure(height + 48);
       const chartTop = y + 8,
         chartHeight = height,
         left = 110,
         chartWidth = 390;
+      doc.roundedRect(45, chartTop - 8, width, chartHeight + 37, 5).fill('#f7f9fc');
       const values = available.map((r) => Number(r[key]));
       let max = Math.max(0, ...values),
         min = Math.min(0, ...values);
       if (max === min) max = min + 1;
+      const headroom = (max - min) * .12;
+      if (max > 0) max += headroom;
+      if (min < 0) min -= headroom;
       const valueToY = (v) =>
         chartTop + chartHeight - ((v - min) / (max - min)) * chartHeight;
       for (let i = 0; i <= 4; i++) {
@@ -306,7 +360,10 @@ function createPdf(content) {
                 step * 0.56,
                 Math.abs(valueToY(value) - valueToY(0))
               )
-              .fill(green);
+              .fill(Number(r.recorded_year) === highlightYear ? highlightColour : green);
+          doc.font('Regular').fontSize(8).fillColor(navy)
+            .text(amount(value), x, valueToY(value) + (value < 0 ? 2 : -11),
+              { width: step, align: 'center', lineBreak: false });
         } else
           doc
             .font('Regular')
@@ -324,6 +381,19 @@ function createPdf(content) {
       });
       y = chartTop + chartHeight + 40;
     }
+    // Denver Hepburn – compact impact overview and consistent metric cards.
+    function impactCard(label, value, detail, x, top, cardWidth, colour = navy) {
+      doc.roundedRect(x, top, cardWidth, 66, 6).fill('#f0f4fa');
+      doc.rect(x, top, cardWidth, 3).fill(colour);
+      doc.font('Regular').fontSize(8.5).fillColor(muted)
+        .text(label, x + 10, top + 10, { width: cardWidth - 20 });
+      doc.font('Bold').fontSize(17).fillColor(navy)
+        .text(value, x + 10, top + 25, { width: cardWidth - 20 });
+      doc.font('Regular').fontSize(8).fillColor(muted)
+        .text(detail, x + 10, top + 47, { width: cardWidth - 20 });
+    }
+    const impact = content.impact;
+    const rating = impactCategories[impact.category];
     const metric = (r, key, unit) =>
       validNumber(r?.[key])
         ? `${amount(r[key])}${unit ? ' ' + unit : ''}`
@@ -347,6 +417,16 @@ function createPdf(content) {
       `Capital: ${content.country.capital || 'Not available'}   |   Region: ${content.country.region || 'Not available'}`,
       11
     );
+    ensure(43);
+    doc.roundedRect(45, y, width, 38, 5).fill('#edf3fb');
+    doc.rect(45, y, 4, 38).fill(rating?.colour || muted);
+    doc.font('Bold').fontSize(11).fillColor(navy)
+      .text(`Global emissions impact: ${rating?.label || 'Not available'}`, 57, y + 7, { width: 320 });
+    doc.font('Regular').fontSize(9).fillColor(muted)
+      .text(impact.score === null ? 'No score for the latest rating year' : `Score ${amount(impact.score)}/100 | ${impact.year}`, 57, y + 21, { width: 320 });
+    doc.font('Regular').fontSize(8.5).fillColor(green)
+      .text('Full impact analysis follows', 385, y + 14, { width: 153, align: 'right' });
+    y += 50;
     heading('Your country at a glance');
     table(
       ['Measure', 'Latest recorded value', 'Year'],
@@ -406,6 +486,42 @@ function createPdf(content) {
       false,
       muted
     );
+
+    // Denver Hepburn – global emissions impact briefing and category distribution.
+    page('GLOBAL EMISSIONS IMPACT');
+    text('Global emissions impact', 23, true);
+    const rated = Object.values(impact.counts).reduce((sum, count) => sum + count, 0);
+    text(`${content.country.name} | Latest map rating year: ${impact.year ?? 'Not available'}`, 10, false, muted);
+    const cardWidth = (width - 20) / 3;
+    impactCard('Impact rating', rating?.label || 'N/A',
+      impact.score === null ? 'No recorded score' : `Score: ${amount(impact.score)}/100`, 45, y, cardWidth, rating?.colour || muted);
+    impactCard('CO2 per person', validNumber(impact.perPerson) ? amount(impact.perPerson) : 'N/A',
+      'Tonnes per person', 45 + cardWidth + 10, y, cardWidth);
+    impactCard('Rated-country median', validNumber(impact.median) ? amount(impact.median) : 'N/A',
+      'Tonnes per person', 45 + 2 * (cardWidth + 10), y, cardWidth);
+    y += 78;
+    if (rating && validNumber(impact.perPerson) && validNumber(impact.median)) {
+      const difference = Number(impact.perPerson) - impact.median;
+      text(difference === 0
+        ? `This country's emissions per person equal the median of ${impact.comparisonCount} rated countries with data.`
+        : `This country emits ${amount(Math.abs(difference))} tonnes per person ${difference > 0 ? 'more' : 'less'} than the median of ${impact.comparisonCount} rated countries with data.`, 10, true);
+    }
+    text('The median gives each country equal weight; it is not the global population-weighted average. Higher impact scores are more favourable. The rating measures relative CO2 per person, not overall climate policy.', 9, false, muted);
+    heading('How countries compare');
+    text(`${rated} of ${impact.total} country records have an impact rating for this year. This includes countries outside the interactive map.`, 9, false, muted);
+    for (const [key, item] of Object.entries(impactCategories)) {
+      const count = impact.counts[key];
+      const share = rated ? count / rated : 0;
+      doc.font('Bold').fontSize(10).fillColor(navy).text(item.label, 45, y, { width: 85 });
+      doc.roundedRect(135, y, 300, 13, 3).fill('#e3eaf4');
+      if (share) doc.rect(135, y, 300 * share, 13).fill(item.colour);
+      doc.font('Regular').fontSize(10).fillColor(navy)
+        .text(`${count} (${rated ? (share * 100).toFixed(1) : '0'}%)`, 445, y, { width: 105, align: 'right' });
+      y += 24;
+    }
+    text(`${impact.total - rated} country records have no rating for this year. Percentages use rated records only.`, 9, false, muted);
+    text('Map ratings: Poor = Bad; Fair below 50 = Not Good; Fair from 50 = Okay; Good = Good. Missing ratings remain unavailable.', 8.5, false, muted);
+    chart(content.emissionHistory, 'co2_per_capita', 'CO2 per person over time', 'Tonnes per person', rating ? 'Latest five recorded years | Rating year highlighted' : 'Latest five recorded years', 105, impact.year, rating?.colour || green);
 
     page('EMISSIONS IN FOCUS');
     text('How emissions have changed', 23, true);
@@ -492,7 +608,7 @@ function createPdf(content) {
     page('FROM THE NEWS PAGE');
     text('Climate stories to explore', 23, true);
     text(
-      'The following entries are extracted from the ClimaFlo News page when you request the newsletter. The current page uses sample stories, not a connected live news feed.',
+      'These stories are taken from the ClimaFlo News page when you request the newsletter. They are selected articles, not a live news feed. Publication details are shown below each story.',
       10,
       false,
       muted
@@ -508,7 +624,13 @@ function createPdf(content) {
         navy,
         8
       );
-      text(story.label || 'Source: ClimaFlo News page', 8.5, false, muted, 8);
+      text(story.label || 'Source: ClimaFlo News page', 8.5, false, muted, 5);
+      if (/^https?:\/\//i.test(story.url || '')) {
+        ensure(20);
+        doc.font('Regular').fontSize(9).fillColor(green)
+          .text('Read the original article', 45, y, { width, link: story.url, underline: true });
+        y = doc.y + 12;
+      }
     }
     if (!content.stories.length)
       text('There are no news entries available at the moment.');
@@ -613,11 +735,12 @@ function createPdf(content) {
     const pages = doc.bufferedPageRange();
     for (let i = 0; i < pages.count; i++) {
       doc.switchToPage(i);
+      doc.moveTo(45, 768).lineTo(550, 768).lineWidth(0.5).strokeColor('#d8e1ee').stroke();
       doc
         .font('Regular')
         .fontSize(8)
         .fillColor(muted)
-        .text(`ClimaFlo | ClimaFlo@caledonian.ac.uk | 0123456789`, 45, 780, {
+        .text(`ClimaFlo | ClimaFlo@caledonian.ac.uk`, 45, 780, {
           width: 440,
           lineBreak: false
         })
@@ -635,5 +758,7 @@ module.exports = {
   readContent,
   createPdf,
   changeSummary,
-  buildSpotlight
+  buildSpotlight,
+  buildImpact,
+  impactCategory
 };
