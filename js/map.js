@@ -541,3 +541,10 @@ if (document.readyState === "loading") {
 } else {
     startMap();
 }
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduceMotion) {
+if (!sessionStorage.getItem("mapAnimated")) {
+        document.documentElement.classList.add("cf-map-intro");
+        sessionStorage.setItem("mapAnimated", "true");
+    }
+}

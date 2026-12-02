@@ -536,6 +536,18 @@ html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a
 
 /* Yousif Fekri*/
 
+
+.cf-map-intro .climaflo-home #Map #world-map {
+    mask-image:
+        linear-gradient(to right, #000 60%, transparent),
+        linear-gradient(to left,  #000 60%, transparent);
+    mask-repeat: no-repeat;
+    mask-position: left, right;
+    mask-size: 0% 100%, 0% 100%;
+    animation: cf-fade-from-sides 2s ease forwards;
+}
+
+
 @keyframes cf-fade-from-sides {
     to { mask-size: 100% 100%, 100% 100%; }
 }
@@ -549,13 +561,7 @@ html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a
     border-radius: 10px;
     background: #3879ad;
     box-shadow: 0 5px 15px rgba(16, 53, 74, .19);
-    mask-image:
-        linear-gradient(to right, #000 60%, transparent),
-        linear-gradient(to left,  #000 60%, transparent);
-    mask-repeat: no-repeat;
-    mask-position: left, right;
-    mask-size: 0% 100%, 0% 100%;
-    animation: cf-fade-from-sides 2s ease forwards;
+    
 }
 .climaflo-home #Map .map-zoom-controls {
     position: absolute;
