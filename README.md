@@ -153,7 +153,7 @@ The News page holds the article cards and links to the original publishers. The 
 
 The carousel can move between stories, pause and automatically refresh its source while the page is open. `js/newsbar.js` handles this.
 
-**Worth knowing:** This is **not a live news API**. The News page currently contains selected/sample stories in the HTML file. If the team updates those stories, the carousel picks up the revised page. The PDF newsletter reads from the same News page too.
+**Worth knowing:** This is **not a live news API**. The News page currently contains selected, sourced stories in the HTML file. If the team updates those stories, the carousel picks up the revised page. The PDF newsletter reads from the same News page too.
 
 ### About Us
 
@@ -196,6 +196,8 @@ The PDF includes country details, emissions and energy information, charts, stor
 - The project doesn't maintain a saved mailing list. The email service still processes the recipient's address to deliver the message.
 - There's a limit of **one successful email request per minute per IP address**. Wait a minute between repeat email tests.
 - `Gmail authentication verified` means the account logged in successfully. It doesn't prove a particular email arrived — always check the receiving inbox.
+
+The PDF includes a Global Emissions Impact section for the latest map rating year, the selected country score and a breakdown of rated country records. It uses the same four categories as the map; missing ratings remain unavailable. The impact briefing also compares CO2 per person with the median of rated countries that have measurements for that same year (each country has equal weight; this is not a global population-weighted average).
 
 The form is in `js/contact-popup.js`, email sending and download routes are in `server.js`, and PDF creation is in `server/newsletter.js`.
 

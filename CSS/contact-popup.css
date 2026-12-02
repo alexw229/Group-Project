@@ -4,19 +4,19 @@ body.cf-contact-open { overflow: hidden; }
 .cf-contact-dialog,
 .cf-contact-dialog * { box-sizing: border-box; }
 .cf-contact-dialog {
-  width: min(860px, calc(100% - 28px));
-  max-width: 860px;
+  width: min(900px, calc(100% - 28px));
+  max-width: 900px;
   max-height: calc(100dvh - 28px);
   margin: auto;
   padding: 0;
   display: none;
   grid-template-columns: minmax(240px, 0.78fr) minmax(0, 1.4fr);
   border: 1px solid #a3b7d6;
-  border-radius: 18px;
+  border-radius: 12px;
   overflow: auto;
   background: #f8fafd;
   color: #182f50;
-  box-shadow: 0 26px 80px rgba(3, 17, 38, .42);
+  box-shadow: 0 16px 48px rgba(3, 17, 38, .25);
   font: 0.875rem/1.45 Arial, Helvetica, sans-serif;
 }
 .cf-contact-dialog[open] { display: grid; }
@@ -24,11 +24,12 @@ body.cf-contact-open { overflow: hidden; }
 /* Denver Hepburn – contact information panel. */
 .cf-contact-top {
   padding: 30px 26px;
-  background: linear-gradient(155deg, #102546, #1d3e71 78%, #29518a);
+  background: linear-gradient(145deg, #102142, #234574);
   color: #f3f7ff;
   min-width: 0;
 }
-.cf-contact-logo { display: block; width: 156px; height: 58px; object-fit: contain; object-position: left center; margin: 0 0 32px; }
+/* Denver Hepburn – retain the original ClimaFlo branding in the popup. */
+.cf-contact-dialog .cf-contact-logo { display: block; width: min(220px, 100%); height: auto; object-fit: contain; object-position: left center; margin: 0 0 24px; }
 .cf-contact-dialog .cf-contact-label { margin: 0 0 6px; color: #96bdf5; font-size: 0.625rem; line-height: 1.35; font-weight: 800; letter-spacing: 1.5px; }
 .cf-contact-dialog h2 { margin: 0 0 10px; font-size: 1.562rem; line-height: 1.2; letter-spacing: -.4px; }
 .cf-contact-dialog .cf-contact-intro { margin: 0 0 27px; color: #e0ebfe; line-height: 1.5; }
@@ -62,16 +63,16 @@ body.cf-contact-open { overflow: hidden; }
 .cf-contact-dialog select:hover { border-color: #6289c0; }
 /* Denver Hepburn – newsletter consent controls. */
 .cf-newsletter-options {
-  padding: 12px 14px 8px; margin-top: 3px;
+  padding: 12px 14px; margin-top: 3px;
   border: 1px solid #e0e8f4; border-radius: 10px; background: #f1f5fb;
 }
 .cf-contact-dialog .cf-newsletter-consent {
   display: flex; gap: 10px; align-items: flex-start;
-  margin-bottom: 11px; font-size: 0.75rem; line-height: 1.45; font-weight: 400;
+  margin-bottom: 0; font-size: 0.8125rem; line-height: 1.45; font-weight: 400;
   cursor: pointer;
 }
-.cf-newsletter-consent input { flex: none; margin: 2px 0 0; width: 15px; height: 15px; accent-color: #2957a0; }
-.cf-contact-dialog .cf-contact-help { margin: 12px 0 14px; color: #5e718e; font-size: 0.6875rem; line-height: 1.5; }
+.cf-newsletter-consent input { flex: none; margin: 2px 0 0; width: 19px; height: 19px; accent-color: #2957a0; }
+.cf-contact-dialog .cf-contact-help { margin: 12px 0 14px; color: #5e718e; font-size: 0.8125rem; line-height: 1.5; }
 /* Denver Hepburn – newsletter submit button. */
 .cf-newsletter-submit {
   display: block; width: 100%; min-height: 44px; padding: 10px 16px;
@@ -79,7 +80,7 @@ body.cf-contact-open { overflow: hidden; }
   background: #2c56a1; color: #fff; font: inherit; font-weight: 700; cursor: pointer;
 }
 .cf-newsletter-submit:hover { background: #22478c; }
-.cf-newsletter-submit:disabled { opacity: .65; cursor: wait; }
+.cf-newsletter-submit:disabled { opacity: .65; cursor: not-allowed; }
 .cf-contact-dialog .cf-newsletter-notice {
   margin: 0 0 14px; padding: 9px 11px; border-radius: 8px;
   background: #eaf0f9; border: 1px solid #cddbee;
@@ -94,7 +95,7 @@ body.cf-contact-open { overflow: hidden; }
 @media (max-width: 720px) {
   .cf-contact-dialog { width: min(520px, calc(100% - 24px)); max-height: calc(100dvh - 24px); grid-template-columns: minmax(0, 1fr); }
   .cf-contact-top { padding: 20px 24px 17px; }
-  .cf-contact-logo { width: 132px; height: 45px; margin: 0 0 8px; }
+  .cf-contact-dialog .cf-contact-logo { width: min(180px, 100%); margin: 0 0 14px; }
   .cf-contact-top h2 { font-size: 1.312rem; margin-bottom: 4px; }
   .cf-contact-dialog .cf-contact-intro { margin: 0 0 9px; font-size: 0.75rem; }
   .cf-contact-details { display: flex; flex-wrap: wrap; gap: 10px 22px; }
@@ -132,3 +133,16 @@ body.cf-contact-open { overflow: hidden; }
 .cf-contact-dialog .cf-download-help { text-align: center; margin: 5px 0 0; }
 
 
+
+/* Denver Hepburn – newsletter contents and request feedback. */
+.cf-contact-preview { margin-top: 32px; padding-top: 20px; border-top: 1px solid #ffffff40; }
+.cf-contact-preview ul { margin: 12px 0 0; padding-left: 18px; color: #e0ebfe; }
+.cf-contact-preview li { margin-bottom: 9px; }
+.cf-contact-dialog .cf-newsletter-status:not(:empty) { padding: 11px 13px; border: 1px solid #cddbee; border-radius: 8px; background: #edf3fb; }
+.cf-contact-dialog .cf-newsletter-status[data-result="success"] { color: #175c37; border-color: #a8d1b7; background: #edf7f0; }
+.cf-contact-dialog .cf-newsletter-status[data-result="error"] { color: #8f2525; border-color: #e8b9b9; background: #fff1f1; }
+@media (max-width: 720px) {
+  .cf-contact-preview { margin-top: 15px; padding-top: 12px; }
+  .cf-contact-preview ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 4px 18px; font-size: .8125rem; }
+  .cf-contact-preview li { margin-bottom: 4px; }
+}

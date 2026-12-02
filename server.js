@@ -92,7 +92,7 @@ function createApp({
     if (!ready())
       return res.status(503).json({
         error:
-          'Gmail is not connected. Check the server terminal.'
+          'Email delivery is currently unavailable. You can still download the PDF.'
       });
     let content;
     try {
@@ -117,8 +117,17 @@ function createApp({
       const result = await transport.sendMail({
         from: mailFrom,
         to: email.trim(),
-        subject: 'Your ClimaFlo newsletter',
-        text: 'Here is your requested ClimaFlo newsletter, with country data, an emissions chart and stories from our News page. Any sample articles are labelled in the PDF.',
+        subject: 'ClimaFlo | Your climate briefing',
+        text: 'Thank you for exploring ClimaFlo. Your requested PDF is attached. It includes your selected country, its global emissions impact rating, historical charts and selected climate news. This is a one-off email; you have not been subscribed to a mailing list.\n\nThe ClimaFlo team',
+        html: `<div style="font-family:Arial,sans-serif;color:#182f50;max-width:580px;margin:auto;border:1px solid #cddbee;border-radius:8px;overflow:hidden">
+          <div style="background:#14294c;color:white;padding:22px 26px;font-size:22px;font-weight:bold">ClimaFlo</div>
+          <div style="padding:26px;background:#f8fafd">
+            <h1 style="font-size:22px;margin:0 0 14px">Your climate briefing is ready</h1>
+            <p>Thank you for exploring ClimaFlo. Your requested PDF is attached to this email.</p>
+            <p>Inside you will find your selected country's global emissions impact rating, historical charts, energy data and selected climate news.</p>
+            <p style="font-size:13px;color:#526985">This is a one-off email. You have not been subscribed to a mailing list.</p>
+            <p>ClimaFlo team</p>
+          </div></div>`,
         attachments: [
           {
             filename: 'ClimaFlo-newsletter.pdf',
@@ -146,7 +155,7 @@ function createApp({
       });
       recent.delete(req.ip); // Allow another attempt if Gmail rejected the email.
       res.status(502).json({
-        error: 'The email could not be sent. Check the ClimaFlo terminal for the error code.'
+        error: 'The email could not be sent. Please try again later or download the PDF.'
       });
     }
   });
