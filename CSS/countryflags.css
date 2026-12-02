@@ -13,19 +13,15 @@
     box-shadow: 0 20px 42px rgba(9, 31, 47, .24), 0 4px 10px rgba(8, 28, 46, .10);
     color: #f8faff;
 }
-.Cimg.is-reveal-pending {
+.climaflo-home .cf-flag-grid > .flag-btn.is-reveal-pending {
     opacity: 0;
     transform: translateY(24px);
 }
 
-.Cimg.is-revealed {
+.climaflo-home .cf-flag-grid > .flag-btn.is-revealed {
     opacity: 1;
     transform: translateY(0);
 }
-.Cimg{
-    transition: opacity 1.5s ease, transform 1.5s ease;
-}
-
 .climaflo-home .cf-flag-eyebrow {
     display: inline-block;
     width: fit-content;
@@ -68,17 +64,18 @@
 
 .climaflo-home .cf-flag-grid > .flag-btn {
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     width: 100%;
     min-width: 0;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 4 / 3;
     padding: 8px;
     border: 1px solid #d5deed;
     border-radius: 8px;
     background: #fff;
     cursor: pointer;
-    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+    transition: opacity 1.5s ease, transform 1.5s ease, border-color .2s ease, box-shadow .2s ease;
 }
 
 .climaflo-home .cf-flag-grid > .flag-btn:hover {
@@ -90,11 +87,24 @@
 .climaflo-home .cf-flag-grid .Cimg {
     display: block;
     width: 100%;
-    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
     margin: 0;
     border: 0;
     border-radius: 3px;
     object-fit: contain;
+}
+
+.climaflo-home .cf-flag-grid .country-name {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    color: #183762;
+    font-size: clamp(.65rem, .75vw, .75rem);
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
 }
 
 @media (max-width: 520px) {

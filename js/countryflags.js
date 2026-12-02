@@ -1,34 +1,5 @@
-const aboutSections = document.querySelectorAll("#MainPage .Cimg");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const innertext = "Error: Country Unavalible. \n Please select another flag.";
-
-if (aboutSections.length && !reduceMotion) {
-    const revealSection = section => {
-        section.classList.remove("is-reveal-pending");
-        section.classList.add("is-revealed");
-    };
-    const revealTriggers = new Map();
-    aboutSections.forEach(section => {
-        section.classList.add("is-reveal-pending");
-        revealTriggers.set(section, section);
-    });
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (!entry.isIntersecting) return;
-
-                const section = revealTriggers.get(entry.target);
-                if (section) revealSection(section);
-                observer.unobserve(entry.target);
-            });
-        }, { threshold: 0.5 });
-
-        revealTriggers.forEach((section, trigger) => observer.observe(trigger));
-    }
-
-}
-
 
 async function gotoCountryPage(code) {
     if (!code) return;
@@ -47,8 +18,61 @@ document.querySelectorAll(".Cimg").forEach(img => {
     btn.type = "button";
     btn.className = "flag-btn";
     btn.dataset.countryCode = img.dataset.countryCode;
+
+    const countryName = img.alt.replace(/^Flag of\s+/i, "");
+    const nameLabel = document.createElement("span");
+    nameLabel.className = "country-name";
+    nameLabel.textContent = countryName;
+    btn.setAttribute("aria-label", countryName);
+
     img.replaceWith(btn);
     btn.appendChild(img);
+    btn.appendChild(nameLabel);
 
     btn.addEventListener("click", () => gotoCountryPage(btn.dataset.countryCode));
 });
+
+const flagButtons = document.querySelectorAll("#MainPage .flag-btn");
+if (flagButtons.length && !reduceMotion) {
+    const revealButton = button => {
+        button.classList.remove("is-reveal-pending");
+        button.classList.add("is-revealed");
+    };
+
+    if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                revealButton(entry.target);
+                observer.unobserve(entry.target);
+            });
+        }, { threshold: 0.5 });
+
+        flagButtons.forEach(button => {
+            button.classList.add("is-reveal-pending");
+            observer.observe(button);
+        });
+    } else {
+        flagButtons.forEach(revealButton);
+    }
+}
+
+if (typeof getCountryList === "function") {
+    getCountryList().then(countries => {
+        const namesByCode = new Map(countries.map(country => [
+            country.countryCode.toLowerCase(),
+            country.countryName
+        ]));
+
+        document.querySelectorAll(".flag-btn").forEach(btn => {
+            const countryName = namesByCode.get(btn.dataset.countryCode.toLowerCase());
+            if (!countryName) return;
+
+            const nameLabel = btn.querySelector(".country-name");
+            if (nameLabel) nameLabel.textContent = countryName;
+            btn.setAttribute("aria-label", countryName);
+        });
+    }).catch(error => {
+        console.error("Could not add country names to flags.", error);
+    });
+}
