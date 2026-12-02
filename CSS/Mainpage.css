@@ -532,65 +532,15 @@ html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a
     
 }
 
-@keyframes cf-fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(240px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+
+
+/* Yousif Fekri*/
+
+@keyframes cf-fade-from-left {
+    
+        to { mask-position: 0 0; }
 
 }
-
-@keyframes cf-fade-down {
-    from {
-        opacity: 0;
-        transform: translateY(-240px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-@keyframes cf-fade-left {
-    from {
-        opacity: 0;
-        transform: translateX(-240px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes cf-fade-right {
-    from {
-        opacity: 0;
-        transform: translateX(240px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-.climaflo-home .cf-explore {
-    animation: cf-fade-left 1.5s ease both;
-}
-
-.climaflo-home .cf-news {
-    animation: cf-fade-right 1.5s ease both;
-}
-.climaflo-home .cf-hero { 
-    animation: cf-fade-down 1.5s ease both;
-}
-.climaflo-home #Map {
-    animation: cf-fade-up 1.5s ease both;
-}
-
 .climaflo-home #Map #world-map {
     display: block;
     width: 100%;
@@ -601,6 +551,10 @@ html[data-palette="blueyellow"] .climaflo-home .impact-good { --impact-start: #a
     border-radius: 10px;
     background: #3879ad;
     box-shadow: 0 5px 15px rgba(16, 53, 74, .19);
+    mask-image: linear-gradient(to right, #000 33%, transparent 66%);
+    mask-size: 300% 100%;
+    mask-position: 100% 0;
+    animation: cf-fade-from-left 4s ease forwards;
 }
 .climaflo-home #Map .map-zoom-controls {
     position: absolute;
