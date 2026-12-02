@@ -95,6 +95,8 @@ async function showCountryTemperatureChart() {
 					borderColor: records.map(record =>
 						record.temperatureAnomaly < 0 ? colors.line : colors.bar
 					),
+					// Lets the accessibility menu recolour each bar when the colour palette changes.
+					cfColors: records.map(record => (record.temperatureAnomaly < 0 ? "line" : "bar")),
 					borderWidth: 1
 				}]
 			},

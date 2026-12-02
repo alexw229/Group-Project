@@ -188,6 +188,8 @@ async function showCountryCO2Chart() {
 				return;
 			}
 
+			// Main chart colour from the accessibility menu's palette (js/a11y.js): green by default.
+			const lineColour = (window.cfColors ? window.cfColors() : { bar: "#16803c" }).bar;
 			new Chart(targetCanvas, {
 				type: "line",
 				data: {
@@ -195,9 +197,10 @@ async function showCountryCO2Chart() {
 					datasets: [{
 						label: `${country.countryName} ${translate(label)}`,
 						data: records.map(record => record[key]),
-						borderColor: "#16803c",
-						backgroundColor: "rgba(22, 128, 60, 0.12)",
-						pointBackgroundColor: "#16803c",
+						borderColor: lineColour,
+						backgroundColor: `${lineColour}1f`,
+						pointBackgroundColor: lineColour,
+						cfColor: "bar", // lets the accessibility menu recolour this line when the palette changes
 						pointBorderColor: "#ffffff",
 						pointBorderWidth: 1,
 						pointRadius: 2,

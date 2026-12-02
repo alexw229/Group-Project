@@ -124,6 +124,8 @@ async function showCountryEnergyCharts() {
 		if (!primaryRecords.length) {
 			showUnavailableMessage(primaryCanvas, "Primary energy data is unavailable");
 		} else {
+			// Main chart colour from the accessibility menu's palette (js/a11y.js): green by default.
+			const lineColour = (window.cfColors ? window.cfColors() : { bar: "#16803c" }).bar;
 			new Chart(primaryCanvas, {
 				type: "line",
 				data: {
@@ -131,9 +133,10 @@ async function showCountryEnergyCharts() {
 					datasets: [{
 						label: `${country.countryName} ${translate("primary energy")}`,
 						data: primaryRecords.map(record => record.primaryEnergy),
-						borderColor: "#16803c",
-						backgroundColor: "rgba(22, 128, 60, 0.12)",
-						pointBackgroundColor: "#16803c",
+						borderColor: lineColour,
+						backgroundColor: `${lineColour}1f`,
+						pointBackgroundColor: lineColour,
+						cfColor: "bar", // lets the accessibility menu recolour this line when the palette changes
 						pointBorderColor: "#ffffff",
 						pointBorderWidth: 1,
 						pointRadius: 2,
