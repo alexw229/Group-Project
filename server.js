@@ -12,7 +12,13 @@ function createApp({
 } = {}) {
   const app = express();
   const publicOrigin = publicUrl ? new URL(publicUrl).origin : null;
+  // On Vercel, only requests for this project's own domains reach the app, so the
+  // localhost-only host check below is for local runs only.
+  const onVercel = Boolean(process.env.VERCEL);
   app.disable('x-powered-by');
+  // Vercel sits in front of the app, so the visitor's IP (used by the email rate limit)
+  // comes from the X-Forwarded-For header it sets.
+  if (onVercel) app.set('trust proxy', true);
   const recent = new Map();
   const ready = () => Boolean(transport);
   let generating = 0;
@@ -21,17 +27,28 @@ function createApp({
     res.set('Referrer-Policy', 'same-origin');
     const host = req.headers.host || '';
     if (
+      !onVercel &&
       !/^(localhost|127\.0\.0\.1):\d+$/.test(host) &&
       (!publicOrigin || host !== new URL(publicOrigin).host)
     )
       return res.status(403).json({ error: 'Open this project on localhost.' });
     next();
   });
+  // The form must be sent from a page on the same site (http locally, https on Vercel).
+  const sameSite = (origin, host) => {
+    try {
+      return new URL(origin).host === host;
+    } catch {
+      return false;
+    }
+  };
   app.use('/api', (req, res, next) => {
     res.set('Cache-Control', 'no-store');
+    const origin = req.get('origin');
     if (
       req.method === 'POST' &&
-      req.get('origin') !== (publicOrigin || `http://${req.headers.host}`)
+      origin !== publicOrigin &&
+      !sameSite(origin, req.headers.host)
     )
       return res
         .status(403)
@@ -174,19 +191,22 @@ function createApp({
   );
   return app;
 }
-// Denver Hepburn – local newsletter server and Gmail setup contribution.
-async function startServer() {
-  // Read the local Gmail settings. No extra unlock code is needed.
-  // Keep .env private; it is excluded from Git using .gitignore.
+// Read the local Gmail settings. No extra unlock code is needed.
+// Keep .env private; it is excluded from Git using .gitignore.
+// On Vercel there is no .env file: the same settings come from the project's Environment Variables.
+function loadSettings() {
   try {
     process.loadEnvFile(path.join(__dirname, '.env'));
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
+  return process.env;
+}
 
-  const config = process.env;
+// Gmail connection, or null when the SMTP settings are missing (PDF download still works).
+function createMailTransport(config) {
   const mailPort = Number(config.SMTP_PORT || 587);
-  const transport = config.SMTP_HOST && config.SMTP_USER && config.SMTP_PASS
+  return config.SMTP_HOST && config.SMTP_USER && config.SMTP_PASS
     ? nodemailer.createTransport({
         host: config.SMTP_HOST,
         port: mailPort,
@@ -200,6 +220,12 @@ async function startServer() {
         tls: { servername: config.SMTP_HOST }
       })
     : null;
+}
+
+// Denver Hepburn – local newsletter server and Gmail setup contribution.
+async function startServer() {
+  const config = loadSettings();
+  const transport = createMailTransport(config);
   const port = Number(config.PORT || 3000);
   const server = createApp({
     transport,
@@ -231,5 +257,17 @@ async function startServer() {
   });
 }
 
-if (require.main === module) startServer();
-module.exports = { createApp };
+if (require.main === module) {
+  // Local: `npm start` runs this file and listens on localhost:3000.
+  startServer();
+} else {
+  // Vercel: imports this file and serves the exported app (pages come from public/, see
+  // scripts/build-public.js). createApp stays available for tests.
+  const config = loadSettings();
+  module.exports = createApp({
+    transport: createMailTransport(config),
+    mailFrom: config.SMTP_FROM || config.SMTP_USER,
+    publicUrl: config.PUBLIC_URL || null
+  });
+  module.exports.createApp = createApp;
+}

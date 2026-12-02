@@ -11,7 +11,8 @@
     "test:break": "node tests/break-the-data.js",
     "test:a11y": "node tests/unit-a11y.js",
     "compare": "node tests/compare-snapshots.js",
-    "start": "node server.js"
+    "start": "node server.js",
+    "build": "node scripts/build-public.js"
   },
   "repository": {
     "type": "git",
