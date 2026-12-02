@@ -3,6 +3,21 @@ const message = document.getElementById("comparison-message");
 const chartContainer = document.getElementById("comparison-charts");
 const addCountryButton = document.getElementById("comparison-add-country");
 const resetButton = document.getElementById("comparison-reset");
+const siteHeader = document.querySelector(".cf-header");
+if (siteHeader) {
+	const updateStickyHeaderHeight = () => {
+		document.documentElement.style.setProperty(
+			"--cf-header-height",
+			`${siteHeader.getBoundingClientRect().height}px`
+		);
+	};
+	updateStickyHeaderHeight();
+	if ("ResizeObserver" in window) {
+		new ResizeObserver(updateStickyHeaderHeight).observe(siteHeader);
+	} else {
+		window.addEventListener("resize", updateStickyHeaderHeight);
+	}
+}
 // Fallback colours; the accessibility menu (js/a11y.js) supplies colour-blind-safe ones when chosen.
 const COLORS = ["#16803c", "#2563eb", "#d97706", "#9333ea", "#dc2626", "#0891b2", "#854d0e", "#be185d"];
 const seriesColor = index => (window.cfColors ? window.cfColors().series : COLORS)[index];

@@ -45,7 +45,8 @@ REVIEW E07 - Test T11
     gap: 26px;
     min-height: 82px;
     padding: 13px clamp(20px, 3vw, 54px);
-    position: relative;
+    position: sticky;
+    top: 0;
     z-index: 10;
     color: #f4f7ff;
     background: linear-gradient(106deg, #0e2243, #1a3567 72%, #254679);
@@ -265,7 +266,7 @@ REVIEW E07 - Test T11
 
 .ontop {
     position: sticky;
-    top: 0;
+    top: var(--cf-header-height, 0px);
     z-index: 20;
     margin-bottom: 18px;
     padding: 16px 18px;
