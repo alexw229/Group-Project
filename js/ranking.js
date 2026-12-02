@@ -13,6 +13,36 @@ const scoreHigh = document.getElementById("score-high");
 const scoreRangeLabel = document.getElementById("score-range-label");
 const clearFiltersButton = document.getElementById("clear-filters");
 
+
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let rowObserver = null;
+
+function revealRankingRows() {
+	if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+	// Stop watching the old rows from the previous render
+	if (rowObserver) rowObserver.disconnect();
+
+	rowObserver = new IntersectionObserver(entries => {
+		const visible = entries.filter(entry => entry.isIntersecting);
+		visible.forEach((entry, i) => {
+			entry.target.style.transitionDelay = `${Math.min(i, 15) * 0.04}s`;
+			entry.target.classList.remove("is-reveal-pending");
+			entry.target.classList.add("is-revealed");
+			rowObserver.unobserve(entry.target);
+		});
+	}, { threshold: 0.1 });
+
+	rankingRows.querySelectorAll("tr").forEach(row => {
+		row.classList.add("is-reveal-pending");
+		rowObserver.observe(row);
+	});
+}
+
+
+
+
 const sortComparators = {
 	"score-desc": (a, b) => a.rank - b.rank,
 	"score-asc": (a, b) => b.rank - a.rank,
@@ -94,7 +124,9 @@ function renderRankings(year) {
 		ratingCell.classList.add(`rating-${country.rating.toLowerCase()}`);
 		row.append(rankCell, countryCell, scoreCell, ratingCell);
 		rankingRows.appendChild(row);
+		
 	}
+	revealRankingRows();
 
 	if (!rankings.length) {
 		rankingMessage.textContent = `No rankings available for ${year}.`;

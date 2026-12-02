@@ -314,6 +314,22 @@
    text-align: left;
 }
 
+#ranking-rows tr {
+    transition: opacity .5s ease, transform .5s ease;
+}
+
+#ranking-rows tr.is-reveal-pending {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: none;
+}
+
+#ranking-rows tr.is-revealed {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
 /* =====================================================================
    RANK ONLY - hero
    ===================================================================== */
@@ -445,6 +461,8 @@ header nav .cf-country-menu > summary::-webkit-details-marker {
 header nav .cf-country-menu > summary::after {
     content: " ▾";
 }
+
+
 
 .cf-dropdown {
     position: absolute;
