@@ -9,6 +9,7 @@
     position: relative;
     flex: 0 0 auto;
     font-family: inherit;
+    z-index: 1100; /* above the header's z-index: 1000 */
 }
 .cf-a11y-menu > summary {
     display: inline-flex;

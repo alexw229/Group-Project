@@ -303,7 +303,7 @@ REVIEW E07 - Test T11
 .ontop {
     position: sticky;
     top: var(--cf-header-height, 0px);
-    z-index: 20;
+    z-index: 5;
     margin-bottom: 18px;
     padding: 16px 18px;
     border: 1px solid var(--cf-soft-border);
